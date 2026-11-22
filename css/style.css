@@ -1,0 +1,112 @@
+/* Grajdół 2027 – landing page (faza 1). */
+
+.hp-wrap { max-width: 1240px; margin: 0 auto; padding-inline: max(16px, 4vw); }
+.hp-section { padding-block: var(--space-28); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.skip { position: absolute; left: var(--space-4); top: -60px; z-index: 10; background: var(--accent); color: var(--on-accent); padding: var(--space-2) var(--space-4); }
+.skip:focus { top: var(--space-4); }
+
+/* Nagłówek */
+.hp-header { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1.5px solid var(--line); }
+.hp-header-in { display: flex; align-items: center; gap: var(--space-6); padding-block: var(--space-3); flex-wrap: wrap; }
+.hp-logo { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1; color: var(--accent); text-decoration: none; }
+.hp-logo img { display: block; height: 40px; width: auto; }
+.hp-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); flex: 1 1 auto; justify-content: center; }
+.hp-nav a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; padding-block: var(--space-2); }
+.hp-nav a:hover { color: var(--accent); }
+
+/* Hero */
+.hp-hero { position: relative; display: grid; grid-template-columns: 96px 1fr; min-height: min(720px, 88vh); background: var(--surface-band); color: var(--on-band); overflow: hidden; }
+.hp-hero-strip { display: flex; justify-content: center; background: var(--oliwka-ciemna); }
+.hp-hero-strip i { display: block; width: 64px; background-color: var(--zolc); -webkit-mask: var(--orn) top center / 64px auto repeat-y; mask: var(--orn) top center / 64px auto repeat-y; }
+.hp-hero-media { position: relative; min-width: 0; }
+.hp-hero-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hp-hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(67, 40, 58, .9) 0%, rgba(67, 40, 58, .4) 55%, rgba(67, 40, 58, .1) 100%); }
+.hp-hero-copy { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); height: 100%; padding: var(--space-12) max(16px, 4vw); max-width: 900px; }
+.hp-hero-kicker { margin: 0; font-family: var(--font-display); font-size: 32px; line-height: 1; color: var(--ochra); }
+.hp-hero-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(64px, 10vw, 128px); line-height: .9; color: var(--krem); }
+.hp-hero-date { margin: 0; font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; color: var(--zolc); }
+.hp-countdown { margin: var(--space-2) 0 0; display: flex; align-items: baseline; gap: var(--space-3); color: var(--krem); }
+.hp-countdown-num { font-family: var(--font-display); font-size: 48px; line-height: 1; font-weight: 700; color: var(--ochra); }
+.hp-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+.hp-btn-ghost { background: transparent; color: var(--krem); border-color: var(--krem); }
+
+/* Aktualność */
+.hp-news { margin-top: calc(var(--space-12) * -1); position: relative; z-index: 2; }
+.hp-news-text { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.hp-news-text p:last-child { margin: 0; max-width: 60ch; }
+
+/* O festiwalu */
+.hp-about { background: var(--krem) url("../assets/img/papier.webp") center / cover; position: relative; overflow: hidden; }
+.hp-about::before { content: ""; position: absolute; right: -140px; top: 40px; width: 520px; height: 540px; background: url("../assets/img/wycinanka.webp") center / contain no-repeat; opacity: .3; mix-blend-mode: multiply; pointer-events: none; }
+.hp-about .hp-wrap { position: relative; }
+.hp-about-body { max-width: 65ch; margin-top: var(--space-8); }
+.hp-about-body p { margin: 0 0 var(--space-4); }
+.hp-pillars { list-style: none; margin: var(--space-12) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-6); }
+.hp-pillar { padding: var(--space-6); border: 1.5px solid var(--line-strong); background: rgba(237, 227, 181, .75); }
+.hp-pillar h3 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 32px; line-height: 1.05; font-weight: 650; color: var(--accent); }
+.hp-pillar p { margin: 0; font-size: 15px; line-height: 1.55; }
+
+/* Edycja 2027 */
+.hp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-12); align-items: start; }
+.hp-cal .gd-event:last-child { border-bottom: 1.5px solid var(--line); }
+
+/* Tak było */
+.hp-past { padding-top: 0; }
+.hp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-6); margin: var(--space-12) 0 0; }
+.hp-stats > div { display: flex; flex-direction: column-reverse; gap: var(--space-1); border-top: 1.5px solid var(--line); padding-top: var(--space-4); }
+.hp-stats dt { font-size: 15px; color: var(--ink-muted); }
+.hp-stats dd { margin: 0; font-family: var(--font-display); font-size: 56px; line-height: 1; font-weight: 700; color: var(--accent); }
+.hp-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 220px; gap: var(--space-4); margin-top: var(--space-12); }
+.hp-gallery > * { margin: 0; overflow: hidden; background: var(--oliwka); }
+.hp-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hp-g-wide { grid-column: span 2; grid-row: span 2; }
+.hp-g-ph { display: grid; place-items: center; color: var(--krem); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; background: var(--oliwka) url("../assets/img/tekstura-zaslepka.webp") center / cover; background-blend-mode: multiply; }
+
+/* Bądź na bieżąco + kontakt */
+.hp-hill { display: block; width: 100%; height: 120px; object-fit: cover; object-position: top; margin-bottom: -2px; }
+.hp-band { background: var(--surface-band); color: var(--on-band); position: relative; padding-top: var(--space-18); }
+.hp-band::after { content: ""; position: absolute; inset: 0; background: url("../assets/img/tekstura-pas.webp") center / cover; mix-blend-mode: multiply; opacity: .25; pointer-events: none; }
+.hp-band .hp-wrap { position: relative; z-index: 1; }
+.hp-follow { display: flex; flex-direction: column; gap: var(--space-4); }
+.hp-follow .gd-heading { color: var(--band-accent); font-size: 40px; font-weight: 700; line-height: 1.05; }
+.hp-follow p { margin: 0; max-width: 50ch; }
+.hp-follow-links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.hp-band a:focus-visible { outline-color: var(--zolc); }
+.hp-contact { background: var(--surface); color: var(--ink); padding: var(--space-8); }
+.hp-contact h2 { margin: 0 0 var(--space-4); font-family: var(--font-display); font-size: 36px; line-height: 1.04; font-weight: 650; color: var(--accent); }
+.hp-contact dl { margin: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.hp-contact dt { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.hp-contact dd { margin: 0; font-size: 18px; overflow-wrap: anywhere; }
+
+/* Stopka */
+.hp-footer-logo { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--krem); font-weight: 700; }
+.hp-footer-ka { display: inline-block; background: var(--krem); padding: var(--space-2) var(--space-3); margin-top: var(--space-3); }
+.hp-footer-ka img { display: block; height: 32px; width: auto; }
+
+/* Telefon */
+@media (max-width: 720px) {
+  .hp-section { padding-block: var(--space-18); }
+  .hp-header-in { gap: var(--space-2) var(--space-3); }
+  .hp-logo { font-size: 28px; }
+  .hp-nav { order: 3; flex-basis: 100%; justify-content: flex-start; gap: var(--space-4); overflow-x: auto; flex-wrap: nowrap; }
+  .hp-nav a { white-space: nowrap; font-size: 14px; }
+  .hp-header-cta { margin-left: auto; padding: 8px 14px; font-size: 14px; }
+  .hp-hero { grid-template-columns: 40px 1fr; min-height: 600px; }
+  .hp-hero-strip i { width: 28px; -webkit-mask-size: 28px auto; mask-size: 28px auto; }
+  .hp-hero-kicker { font-size: 26px; }
+  .hp-countdown-num { font-size: 40px; }
+  .hp-news { margin-top: 0; padding-inline: 0; }
+  .hp-news .gd-news { padding: var(--space-6) var(--space-4); }
+  .hp-news .gd-heading { font-size: 26px; }
+  .hp-about::before { width: 300px; height: 320px; right: -160px; }
+  .hp-stats dd { font-size: 44px; }
+  .hp-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; }
+  .hp-contact { padding: var(--space-6) var(--space-4); }
+  .gd-footer { grid-template-columns: 40px 1fr; }
+  .gd-footer-strip .gd-strip-fill { width: 26px; -webkit-mask-size: 26px auto; mask-size: 26px auto; }
+  .gd-footer-main { padding: var(--space-6) var(--space-4); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

@@ -1,0 +1,43 @@
+/* Grajdół 2027 – tokeny identyfikacji (motyw jasny).
+   Źródło: system „Grajdół 2027” z makiety w Claude Design.
+   Zmieniasz kolor marki? Zmień go tylko tutaj. */
+:root {
+  /* paleta */
+  --czerwien: #8f0010;
+  --sliwka: #43283a;
+  --ochra: #e6a312;
+  --krem: #ede3b5;
+  --oliwka: #8e8a5f;
+  --oliwka-ciemna: #5e5c2d;
+  --zolc: #d8d03e;
+
+  /* role */
+  --surface: var(--krem);
+  --surface-band: var(--oliwka-ciemna);
+  --surface-deep: var(--sliwka);
+  --ink: var(--sliwka);
+  --ink-muted: var(--oliwka-ciemna);
+  --accent: var(--czerwien);
+  --on-accent: var(--krem);
+  --on-band: var(--krem);
+  --band-accent: var(--ochra);
+  --line: var(--oliwka);
+  --line-strong: var(--oliwka-ciemna);
+  --ornament: var(--oliwka);
+  --focus: var(--czerwien);
+
+  --shadow-paper: 0 1px 0 rgba(67, 40, 58, 0.18), 0 14px 28px -18px rgba(67, 40, 58, 0.55);
+
+  /* typografia */
+  --font-display: "Ojuju", "Rubik", system-ui, sans-serif;
+  --font-body: "Rubik", system-ui, sans-serif;
+
+  /* odstępy */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-18: 72px; --space-28: 112px;
+
+  --radius-0: 0; --radius-sm: 3px; --radius-pill: 999px;
+
+  /* ozdobnik ludowy używany jako maska */
+  --orn: url("../assets/img/ornament.svg");
+}
