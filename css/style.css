@@ -229,3 +229,43 @@ main [id] { scroll-margin-top: 130px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* =====================================================================
+   TŁA Z FILMÓW I ZDJĘĆ (aftermovie 2025, zdjęcia 2023 i 2025)
+   .gd-media leży pod treścią sekcji; ::after przyciemnia, żeby tekst był czytelny.
+   ===================================================================== */
+.gd-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--oliwka-ciemna); pointer-events: none; }
+.gd-media video, .gd-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.gd-media::after { content: ""; position: absolute; inset: 0; }
+
+/* Hero – prawa strona: przelot nad polem namiotowym */
+.hp-hero-paper .gd-media::after { background: linear-gradient(100deg, rgba(67, 40, 58, .86) 0%, rgba(67, 40, 58, .62) 50%, rgba(67, 40, 58, .25) 100%); }
+.hp-hero-paper::before { z-index: 1; background-color: var(--krem); opacity: .16; }
+.hp-hero-copy, .hp-hero-hills { z-index: 2; }
+.hp-hero-kicker { color: var(--ochra); }
+.hp-hero-lead, .hp-countdown { color: var(--krem); }
+.hp-countdown-num { color: var(--ochra); }
+.hp-hero-paper .gd-btn-secondary { color: var(--krem); border-color: var(--krem); }
+.hp-hero-paper .gd-btn-secondary:hover { background: rgba(237, 227, 181, .15); }
+
+/* Pas „Bądź na bieżąco” – tańce na łące */
+.hp-band { position: relative; overflow: hidden; }
+.hp-band > .hp-wrap { position: relative; z-index: 1; }
+.hp-band .gd-media::after { background: linear-gradient(90deg, rgba(67, 40, 58, .88) 0%, rgba(67, 40, 58, .6) 60%, rgba(67, 40, 58, .4) 100%); }
+.hp-band .hp-follow .gd-heading { color: var(--ochra); }
+.hp-band .hp-follow p { color: var(--krem); }
+.hp-band .hp-btn-ghost { color: var(--krem); border-color: var(--krem); }
+.hp-band .hp-btn-ghost:hover { background: rgba(237, 227, 181, .15); }
+
+/* Nagłówki podstron – zdjęcia z poprzednich edycji */
+.pg-hero .gd-media::after { background: linear-gradient(100deg, rgba(48, 46, 22, .9) 0%, rgba(67, 40, 58, .62) 55%, rgba(67, 40, 58, .3) 100%); }
+.pg-hero .hp-hero-strip { position: relative; z-index: 1; border-right-color: rgba(237, 227, 181, .35); }
+.pg-hero .hp-hero-strip i { background-color: var(--krem); }
+.pg-hero::after { z-index: 1; }
+.pg-hero h1 { color: var(--krem); }
+.pg-hero .gd-eyebrow { color: var(--ochra); }
+.pg-hero p { color: var(--krem); }
+.pg-hero .pg-subnav a { color: var(--sliwka); background: rgba(237, 227, 181, .88); border-color: var(--krem); }
+.pg-hero .gd-media img[src*="trabka"] { object-position: 50% 25%; }
+.pg-hero .gd-media img[src*="scena"] { object-position: 50% 40%; }
+.hp-hero-paper .hp-hero-hills { height: clamp(80px, 11vw, 170px); }

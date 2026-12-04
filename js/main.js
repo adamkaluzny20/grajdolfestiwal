@@ -27,3 +27,18 @@
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+// Tła wideo: wczytaj dopiero na szerszym ekranie i bez ograniczonego ruchu – inaczej zostaje kadr (poster).
+(function () {
+  var vids = document.querySelectorAll(".gd-media video[data-src]");
+  if (!vids.length) return;
+  var spokoj = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var waski = window.matchMedia("(max-width: 720px)").matches;
+  var oszczedny = navigator.connection && navigator.connection.saveData;
+  if (spokoj || waski || oszczedny) return;
+  vids.forEach(function (v) {
+    v.autoplay = true;
+    v.src = v.getAttribute("data-src");
+    v.play().catch(function () {});
+  });
+})();
