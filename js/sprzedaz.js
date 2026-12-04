@@ -16,7 +16,7 @@ window.GRAJDOL_SPRZEDAZ = {
 
   // Rodzaje biletów. cena: np. "250 zł" (puste = „wkrótce”).
   // link: osobny link do danej puli (puste = linkSprzedazy). widoczny: false chowa bilet.
-  // makieta: "tekst" lub "parafraza" – opis tymczasowy, do podmiany (pokazuje etykietę „makieta”).
+  // makieta: "tekst" lub "parafraza" – opis tymczasowy, do podmiany (niewidoczny znacznik data-makieta).
   bilety: [
     { nazwa: "pierwsza pula", opis: "Dla Grajdołowych wyjadaczy.", cena: "", link: "", widoczny: true, makieta: "parafraza" },
     { nazwa: "karnet", opis: "Cały festiwal, w cenie nocleg na polu namiotowym przy Bacówce.", cena: "", link: "", widoczny: true },
@@ -59,7 +59,7 @@ window.GRAJDOL_SPRZEDAZ = {
     S.bilety.filter(function (b) { return b.widoczny !== false; }).forEach(function (b) {
       var li = el('li', 'pg-ticket');
       li.appendChild(el('h3', '', b.nazwa));
-      li.appendChild(el('p', b.makieta ? (b.makieta === 'parafraza' ? 'mock mock-para' : 'mock') : '', b.opis));
+      var op = el('p', '', b.opis); if (b.makieta) op.setAttribute('data-makieta', b.makieta); li.appendChild(op);
       var cena = trwa ? (b.cena || 'sprawdź cenę') : (stan === 'zapowiedz' ? 'od ' + S.dataStartu : 'wkrótce');
       li.appendChild(el('span', 'pg-ticket-price', cena));
       if (trwa) {

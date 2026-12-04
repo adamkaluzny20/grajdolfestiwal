@@ -186,17 +186,6 @@ main [id] { scroll-margin-top: 130px; }
 .pg-card .gd-tag { margin-top: auto; align-self: flex-start; }
 .pg-faq-list { margin-top: var(--space-12); }
 
-/* ---------- MAKIETA: teksty tymczasowe do zastąpienia ----------
-   Usuń klasę "mock" z elementu, gdy tekst zostanie podmieniony.
-   Gdy nie będzie już żadnego class="mock", usuń ten blok i baner z partials/header.html. */
-.mock { position: relative; outline: 2px dashed var(--makieta); outline-offset: 4px; background-image: repeating-linear-gradient(-45deg, rgba(230, 163, 18, .16) 0 10px, transparent 10px 20px); }
-.mock::before { content: "makieta"; position: absolute; top: -14px; right: 6px; z-index: 2; padding: 3px 7px; background: var(--makieta); color: #fff; font: 600 11px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
-.mock-para::before { content: "makieta · parafraza"; }
-span.mock { outline-offset: 2px; }
-span.mock::before { top: -18px; right: auto; left: 0; }
-.mock-banner { margin: 0; background: var(--sliwka); color: var(--krem); font-size: 14px; line-height: 1.4; padding: var(--space-2) max(16px, 4vw); text-align: center; }
-.mock-banner b { font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochra); }
-
 .pg-note { margin: var(--space-8) 0 0; font-size: 14px; color: var(--ink-muted); }
 .pg-cta-row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
 

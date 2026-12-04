@@ -48,7 +48,4 @@
   /* ozdobnik ludowy jako maska – kolor nadaje background-color; 9 wzorów: ozdobnik-1 … ozdobnik-9 */
   --orn: url("../assets/img/2027/ozdobnik-1.png");
   --orn-2: url("../assets/img/2027/ozdobnik-9.png");
-
-  /* kolor oznaczeń makiety (celowo spoza palety, żeby było widać) */
-  --makieta: #b3261e;
 }

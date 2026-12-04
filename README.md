@@ -70,16 +70,14 @@ Do sprawdzenia po wdrożeniu:
 - https i przekierowanie `grajdolfestiwal.pl` → `www.grajdolfestiwal.pl` (albo odwrotnie – adres w `og:url` w `index.html` trzeba dopasować),
 - podgląd linku na Facebooku (Sharing Debugger).
 
-## Teksty-makiety
+## Teksty do podmiany
 
-Teksty tymczasowe mają klasę `mock`. Na stronie są widoczne: przerywana czerwona ramka, paski i etykieta, a na górze każdej strony jest baner „Wersja robocza”.
+Na stronie nie ma już widocznych oznaczeń wersji roboczej. Teksty tymczasowe mają niewidoczny atrybut:
 
-- etykieta **„makieta”** (`mock`) – tekst napisany od zera przez Claude,
-- etykieta **„makieta · parafraza”** (`mock mock-para`) – tekst przepisany przez Claude z naszych materiałów (posty o powrocie i o odwołaniu edycji 2026, sprawozdanie z Etnopolski 2025, stara informacja prasowa).
+- `data-makieta="tekst"` – tekst napisany od zera przez Claude,
+- `data-makieta="parafraza"` – tekst przepisany przez Claude z naszych materiałów (posty o powrocie i o odwołaniu edycji 2026, sprawozdanie z Etnopolski 2025, stara informacja prasowa).
 
-Bez oznaczeń zostały tylko cytaty z naszych tekstów i suche fakty (daty, miejsca, adresy, linki).
-
-Po podmianie tekstu usuń z elementu klasy `mock` / `mock-para`. Gdy w plikach `.html` nie będzie już `mock` (wyszukaj `mock`), usuń baner z `partials/header.html`, uruchom `node tools/sync-partials.mjs` i skasuj blok „MAKIETA” w `css/style.css`.
+Żeby znaleźć wszystkie, wyszukaj `data-makieta` w plikach `.html` (i `makieta:` w `js/sprzedaz.js`). Po podmianie tekstu usuń atrybut.
 
 ## Podmiana grafik i treści
 
