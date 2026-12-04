@@ -3,18 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grajdół Festiwal 2027 – wracamy 19 sierpnia</title>
-  <meta name="description" content="Grajdół Festiwal wraca w 2027 roku. Widzimy się na górze od 19 sierpnia: koncerty, warsztaty i spotkania w sercu Beskidu Sądeckiego. Organizator: Fundacja KarpatArt.">
+  <title>Grajdół Festiwal 2027 – 19–22 sierpnia, Bacówka nad Wierchomlą</title>
+  <meta name="description" content="Grajdół Festiwal wraca: 19–22 sierpnia 2027 przy Bacówce nad Wierchomlą. Muzyka inspirowana tradycją, warsztaty i spotkania w beskidzkim lesie z widokiem na Tatry. Organizator: Fundacja KarpatArt.">
   <meta name="theme-color" content="#8f0010">
-
-  <!-- Podgląd linku na FB / Messengerze / WhatsAppie -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Grajdół Festiwal 2027 – wracamy!">
-  <meta property="og:description" content="Widzimy się na górze od 19 sierpnia 2027. Koncerty, warsztaty i spotkania w sercu Beskidu Sądeckiego.">
+  <meta property="og:description" content="19–22 sierpnia 2027 · Bacówka nad Wierchomlą. Muzyka, warsztaty i spotkania w beskidzkim lesie z widokiem na Tatry.">
   <meta property="og:url" content="https://www.grajdolfestiwal.pl/">
   <meta property="og:image" content="https://www.grajdolfestiwal.pl/assets/img/hero-laka.webp">
   <meta property="og:locale" content="pl_PL">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ojuju:wght@200..800&amp;family=Rubik:wght@300..800&amp;display=swap">
@@ -24,27 +21,31 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
+<!-- @header -->
 <a class="skip" href="#tresc">Przejdź do treści</a>
-
+<!-- MAKIETA: usuń ten baner, gdy na stronie nie będzie już elementów class="mock" -->
+<p class="mock-banner"><b>Wersja robocza.</b> Fragmenty oznaczone „makieta” to teksty tymczasowe – zostaną zastąpione.</p>
 <header class="hp-header">
   <div class="hp-wrap hp-header-in">
-    <a class="hp-logo" href="#top" aria-label="Grajdół – początek strony">
-      <!-- TODO(logo): podmień na <img src="assets/img/logo-grajdol.svg" alt="Grajdół"> gdy Pawi odda logo -->
-      grajdół
+    <a class="hp-logo" href="index.html">
+      <!-- Logo robocze od Pawiego (25.11.2026) – docelowe będzie „porysowane”, kolory do ustalenia -->
+      <img src="assets/img/logo-grajdol.svg" alt="Grajdół – strona główna" width="776" height="339">
     </a>
     <nav class="hp-nav" aria-label="Główne menu">
-      <a href="#o-festiwalu">O festiwalu</a>
-      <a href="#2027">Edycja 2027</a>
-      <a href="#tak-bylo">Tak było</a>
-      <a href="#kontakt">Kontakt</a>
+      <a href="o-festiwalu.html">O festiwalu</a>
+      <a href="edycja-2027.html">Edycja 2027</a>
+      <a href="poprzednie-edycje.html">Poprzednie edycje</a>
+      <a href="poznaj-nas.html">Poznaj nas</a>
+      <a href="dzialaj-z-nami.html">Działaj z nami</a>
     </nav>
-    <a class="gd-btn gd-btn-primary hp-header-cta" href="#na-biezaco">Bądź na bieżąco</a>
+    <a class="gd-btn gd-btn-primary hp-header-cta" href="edycja-2027.html#bilety">Bilety</a>
   </div>
 </header>
+<!-- /@header -->
 
 <main id="tresc">
 
-<section class="hp-hero" id="top" aria-labelledby="hero-h">
+<section class="hp-hero" aria-labelledby="hero-h">
   <div class="hp-hero-strip" aria-hidden="true"><i></i></div>
   <div class="hp-hero-media">
     <img src="assets/img/hero-laka.webp" alt="Uczestnicy Grajdołu odpoczywają na górskiej łące podczas warsztatów" fetchpriority="high">
@@ -52,14 +53,14 @@
     <div class="hp-hero-copy">
       <p class="hp-hero-kicker">wracamy!</p>
       <h1 class="hp-hero-title" id="hero-h">grajdół 2027</h1>
-      <p class="hp-hero-date">od 19 sierpnia 2027 · widzimy się na górze</p>
+      <p class="hp-hero-date">19–22 sierpnia 2027 · Bacówka nad Wierchomlą</p>
       <p class="hp-countdown" data-countdown="2027-08-19T00:00:00+02:00" hidden>
         <span class="hp-countdown-num" data-countdown-days>…</span>
         <span data-countdown-label>dni do festiwalu</span>
       </p>
       <div class="hp-hero-actions">
-        <a class="gd-btn gd-btn-band" href="#2027">Co nas czeka</a>
-        <a class="gd-btn gd-btn-secondary hp-btn-ghost" href="#o-festiwalu">Czym jest Grajdół?</a>
+        <a class="gd-btn gd-btn-band" href="edycja-2027.html">Edycja 2027</a>
+        <a class="gd-btn gd-btn-secondary hp-btn-ghost" href="o-festiwalu.html">Czym jest Grajdół?</a>
       </div>
     </div>
   </div>
@@ -70,72 +71,73 @@
     <div class="hp-news-text">
       <p class="gd-eyebrow">Ważne</p>
       <h2 class="gd-heading" id="news-h">w 2027 widzimy się w sierpniu, nie w czerwcu</h2>
-      <p>Bilety ruszą końcem listopada, a nabór dla artystów, muzyków i warsztatowców – na przełomie listopada i grudnia.</p>
+      <p class="mock mock-para">Sprzedaż biletów i pierwsze nabory współtwórców ruszą na przełomie listopada i grudnia. Rekrutacja wolontariuszy – od nowego roku.</p>
     </div>
     <a class="gd-btn gd-btn-band" href="#na-biezaco">Nie przegap startu</a>
   </aside>
 </div>
 
-<section class="hp-section hp-about" id="o-festiwalu" aria-labelledby="about-h">
+<section class="hp-section hp-about" aria-labelledby="about-h">
   <div class="hp-wrap">
     <header class="gd-section-heading">
       <span class="gd-ornament" aria-hidden="true"></span>
       <div>
         <p class="gd-eyebrow">O festiwalu</p>
         <h2 class="gd-heading" id="about-h">czym jest grajdół?</h2>
-        <p class="gd-lead">Górskie święto muzyki, warsztatów i spotkań w samym sercu Beskidu Sądeckiego, z panoramą Tatr w tle. Kameralnie, w atmosferze pikniku z przyjaciółmi.</p>
+        <p class="gd-lead mock mock-para">Przestrzenią dobrych spotkań, z kulturą i naturą w tle. Trzy dni muzyki, warsztatów i inspirujących spotkań w otoczeniu beskidzkiego lasu, z widokiem na Tatry.</p>
       </div>
     </header>
-
     <div class="hp-about-body">
-      <p>Grajdół to efekt zderzenia młodych, chętnych do działania ludzi. Każdemu z nas w sercu gra podobna melodia: kultura lokalna, rozmowy o ważnych dla nas tematach i kilka akordów folkowej muzyki.</p>
-      <p>Robimy go oddolnie, po godzinach i razem z ludźmi, którzy na niego przyjeżdżają. Organizatorem jest <a class="gd-link" href="https://karpatart.org">Fundacja KarpatArt</a>.</p>
+      <p class="mock">Grajdół łączy kulturę niezależną, sztukę inspirowaną tradycją, outdoor i społeczną wrażliwość. Zaczęło się w czasie pandemii od sceny z palet, kilku zaprzyjaźnionych zespołów i ogniska. Pięć edycji później (2021–2025) wciąż robimy go oddolnie – po godzinach, razem z ludźmi, którzy na niego przyjeżdżają.</p>
+      <p><a class="gd-link" href="o-festiwalu.html">Poznaj naszą historię i to, po co to robimy</a></p>
     </div>
-
-    <!-- TODO(treść): filary do potwierdzenia przez zespół – alternatywa: „kultura · natura · wspólnota” -->
-    <ul class="hp-pillars" aria-label="Filary Grajdołu">
-      <li class="hp-pillar">
-        <h3>ludzie</h3>
-        <p>Grajdół to przede wszystkim ludzie: ekipa, artyści, wolontariusze i goście, którzy wracają co roku.</p>
-      </li>
-      <li class="hp-pillar">
-        <h3>natura</h3>
-        <p>Festiwal dzieje się na górze, pod gołym niebem. Góry to nie tło, tylko część programu.</p>
-      </li>
-      <li class="hp-pillar">
-        <h3>kultura</h3>
-        <p>Folk, muzyka świata, warsztaty i spotkania – blisko tradycji pogranicza i otwarte na nowe.</p>
-      </li>
-    </ul>
   </div>
 </section>
 
-<section class="hp-section" id="2027" aria-labelledby="cal-h">
-  <div class="hp-wrap hp-two">
+<section class="hp-section" aria-labelledby="y27-h">
+  <div class="hp-wrap">
     <header class="gd-section-heading">
       <span class="gd-ornament" aria-hidden="true"></span>
       <div>
         <p class="gd-eyebrow">Edycja 2027</p>
-        <h2 class="gd-heading" id="cal-h">co nas czeka</h2>
-        <p class="gd-lead">Program, line-up i szczegóły będziemy ogłaszać krok po kroku. Ta strona będzie rosła razem z festiwalem.</p>
+        <h2 class="gd-heading" id="y27-h">grajdół w 2027 roku to</h2>
       </div>
     </header>
+    <ul class="pg-cards">
+      <li class="pg-card mock mock-para"><h3>nowa data</h3><p>Spotykamy się 19–22 sierpnia 2027, a nie jak dotąd w czerwcu.</p></li>
+      <li class="pg-card mock mock-para"><h3>muzyczna różnorodność</h3><p>Program zostaje zbudowany wokół muzyki inspirowanej tradycją, ale otwieramy się szerzej na jej interpretacje i kierunki geograficzne.</p></li>
+      <li class="pg-card mock mock-para"><h3>interdyscyplinarność</h3><p>Nie tylko muzyka i literatura dobrze smakują z szumem karpackiego lasu w tle.</p></li>
+      <li class="pg-card mock mock-para"><h3>oddolność i współtworzenie</h3><p>Jesteśmy inicjatywą grupy przyjaciół, a nasza formuła jest otwarta dla wszystkich, którzy chcą ją z nami tworzyć.</p></li>
+    </ul>
+    <div class="pg-cta-row"><a class="gd-btn gd-btn-primary" href="edycja-2027.html">Wszystko o edycji 2027</a></div>
+  </div>
+</section>
 
+<section class="hp-section pg-band" aria-labelledby="cal-h">
+  <div class="hp-wrap hp-two">
+    <header class="gd-section-heading">
+      <span class="gd-ornament" aria-hidden="true"></span>
+      <div>
+        <p class="gd-eyebrow">Kalendarium</p>
+        <h2 class="gd-heading" id="cal-h">co przed nami</h2>
+        <p class="gd-lead mock">Między festiwalami też się spotykamy: na Grajdołkach, zlotach i warsztatach.</p>
+      </div>
+    </header>
     <div class="hp-cal">
       <article class="gd-event">
-        <div class="gd-event-date"><b>XI</b><span>koniec</span></div>
+        <div class="gd-event-date"><b>XI</b><span>przełom xi/xii</span></div>
         <div class="gd-event-body">
-          <div class="gd-row"><span class="gd-tag">bilety</span></div>
-          <h3>start sprzedaży biletów</h3>
-          <p class="gd-event-meta">Koniec listopada 2026 · szczegóły na naszych socialach</p>
+          <div class="gd-row"><span class="gd-tag">bilety</span><span class="gd-tag">nabory</span></div>
+          <h3>start sprzedaży i naborów</h3>
+          <p class="gd-event-meta">Bilety na Grajdół 2027 i pierwsze open calle – zaczynamy od muzycznego</p>
         </div>
       </article>
       <article class="gd-event">
-        <div class="gd-event-date"><b>XII</b><span>przełom xi/xii</span></div>
+        <div class="gd-event-date"><b>19</b><span>grudnia</span></div>
         <div class="gd-event-body">
-          <div class="gd-row"><span class="gd-tag">open call</span></div>
-          <h3>nabór dla artystów</h3>
-          <p class="gd-event-meta">Muzycy, artyści, warsztatowcy – będzie można się zgłosić przez formularz</p>
+          <div class="gd-row"><span class="gd-tag">grajdołek</span></div>
+          <h3>grajdołowa wigilia i grajdołek świąteczny</h3>
+          <p class="gd-event-meta">Kraków · od 12:00 w ŻyWej Pracowni (wstęp wolny), wieczorem koncerty w Klubie RE</p>
         </div>
       </article>
       <article class="gd-event">
@@ -143,14 +145,14 @@
         <div class="gd-event-body">
           <div class="gd-row"><span class="gd-tag gd-tag-accent">festiwal</span></div>
           <h3>grajdół 2027</h3>
-          <p class="gd-event-meta">Od 19 sierpnia 2027 · na górze w Beskidzie Sądeckim</p>
+          <p class="gd-event-meta">19–22 sierpnia 2027 · Bacówka nad Wierchomlą</p>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="hp-section hp-past" id="tak-bylo" aria-labelledby="past-h">
+<section class="hp-section" aria-labelledby="past-h">
   <div class="hp-wrap">
     <header class="gd-section-heading">
       <span class="gd-ornament" aria-hidden="true"></span>
@@ -160,21 +162,20 @@
         <p class="gd-lead">Ostatni Grajdół odbył się w czerwcu 2025 przy Bacówce nad Wierchomlą.</p>
       </div>
     </header>
-
     <dl class="hp-stats">
-      <div><dt>edycje za nami</dt><dd>4</dd></div>
+      <div><dt>edycji za nami</dt><dd>5</dd></div>
       <div><dt>osób na górze w 2025</dt><dd>600+</dd></div>
-      <div><dt>zespołów na dwóch scenach</dt><dd>16</dd></div>
+      <div><dt>zespołów na dwóch scenach w 2025</dt><dd>16</dd></div>
     </dl>
-
     <div class="hp-gallery">
       <figure class="hp-g-wide"><img src="assets/img/hero-laka.webp" alt="Relaksacja na łące podczas warsztatów" loading="lazy"></figure>
       <figure><img src="assets/img/warsztaty-ruchu.webp" alt="Warsztaty ruchu pod zadaszeniem" loading="lazy"></figure>
-      <!-- TODO(zdjęcia): podmień zaślepki na zdjęcia z edycji 2021–2025 (assets/img/galeria-3.webp … galeria-5.webp, ok. 800×600) -->
+      <!-- TODO(zdjęcia): podmień zaślepki na zdjęcia z poprzednich edycji (assets/img/galeria-3.webp … galeria-5.webp, ok. 800×600) -->
       <div class="hp-g-ph" role="img" aria-label="Miejsce na zdjęcie z festiwalu">zdjęcie</div>
       <div class="hp-g-ph" role="img" aria-label="Miejsce na zdjęcie z festiwalu">zdjęcie</div>
       <div class="hp-g-ph" role="img" aria-label="Miejsce na zdjęcie z festiwalu">zdjęcie</div>
     </div>
+    <div class="pg-cta-row"><a class="gd-btn gd-btn-secondary" href="poprzednie-edycje.html">Wszystkie edycje</a></div>
   </div>
 </section>
 
@@ -183,7 +184,7 @@
   <div class="hp-wrap hp-two">
     <div class="hp-follow">
       <h2 class="gd-heading" id="follow-h">bądź na bieżąco</h2>
-      <p>Bilety, line-up, open call i Grajdołki – wszystko ogłaszamy najpierw na naszych kanałach.</p>
+      <p class="mock">Bilety, line-up, nabory i Grajdołki – wszystko ogłaszamy najpierw na naszych kanałach.</p>
       <div class="hp-follow-links">
         <a class="gd-btn gd-btn-band" href="https://linktr.ee/grajdol.karpatart">Wszystkie linki</a>
         <!-- TODO(linki): wstaw adresy profilu IG i FB Grajdołu -->
@@ -203,33 +204,48 @@
 
 </main>
 
+<!-- @footer -->
 <footer class="gd-footer">
   <div class="gd-footer-strip" aria-hidden="true"><div class="gd-strip-fill"></div></div>
   <div class="gd-footer-main">
     <div>
-      <div class="hp-footer-logo">grajdół</div>
+      <!-- Na ciemnym tle stopki fioletowe logo znika – tu wersja pomarańczowa -->
+      <img class="hp-footer-logo" src="assets/img/logo-grajdol-pomaranczowe.svg" alt="Grajdół" width="779" height="341" loading="lazy">
+      <p class="hp-footer-date">19–22 sierpnia 2027<br>Bacówka nad Wierchomlą</p>
       <a class="hp-footer-ka" href="https://karpatart.org"><img src="assets/img/logo-karpatart.png" alt="Fundacja KarpatArt" loading="lazy"></a>
     </div>
     <div>
       <h2>festiwal</h2>
       <ul>
-        <li><a href="#o-festiwalu">O festiwalu</a></li>
-        <li><a href="#2027">Edycja 2027</a></li>
-        <li><a href="#tak-bylo">Tak było</a></li>
+        <li><a href="o-festiwalu.html">O festiwalu</a></li>
+        <li><a href="edycja-2027.html">Edycja 2027</a></li>
+        <li><a href="poprzednie-edycje.html">Poprzednie edycje</a></li>
+        <li><a href="o-festiwalu.html#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>ekipa</h2>
+      <ul>
+        <li><a href="poznaj-nas.html">Poznaj nas</a></li>
+        <li><a href="dzialaj-z-nami.html">Działaj z nami</a></li>
+        <li><a href="dzialaj-z-nami.html#wolontariat">Wolontariat</a></li>
+        <li><a href="dzialaj-z-nami.html#wesprzyj">Wesprzyj nas</a></li>
       </ul>
     </div>
     <div>
       <h2>kontakt</h2>
       <ul>
         <li><a href="mailto:kontakt@grajdolfestiwal.pl">kontakt@grajdolfestiwal.pl</a></li>
-        <li><a href="https://linktr.ee/grajdol.karpatart">Linktree</a></li>
+        <li><a href="mailto:fundacja@karpatart.org">fundacja@karpatart.org</a></li>
+        <li><a href="https://linktr.ee/grajdol.karpatart">Instagram, Facebook i reszta linków</a></li>
       </ul>
     </div>
     <div class="gd-footer-note">
-      <span>Organizator: Fundacja KarpatArt</span>
+      <span>Organizator: Fundacja KarpatArt, Nowy Sącz</span>
       <span>© <span data-year>2026</span> Fundacja KarpatArt</span>
     </div>
   </div>
 </footer>
+<!-- /@footer -->
 </body>
 </html>

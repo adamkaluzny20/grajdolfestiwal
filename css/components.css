@@ -48,6 +48,21 @@ img { max-width: 100%; }
 .gd-news .gd-heading { color: var(--band-accent); font-size: 32px; line-height: 1.05; font-weight: 700; }
 .gd-news .gd-btn-band:focus-visible { box-shadow: 0 0 0 2px var(--surface-deep); outline-color: var(--zolc); }
 
+/* FAQ (rozwijane pytania) */
+.gd-faq { border-top: 1.5px solid var(--line); max-width: 760px; }
+.gd-faq:last-child { border-bottom: 1.5px solid var(--line); }
+.gd-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) 0; font-weight: 600; font-size: 18px; color: var(--ink); }
+.gd-faq summary::-webkit-details-marker { display: none; }
+.gd-faq summary::after { content: "+"; font-family: var(--font-display); font-size: 28px; line-height: .8; color: var(--accent); transition: transform .2s ease; }
+.gd-faq[open] summary::after { transform: rotate(45deg); }
+.gd-faq summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.gd-faq p { margin: 0 0 var(--space-4); max-width: 65ch; }
+
+/* Zdjęcie w papierowej ramce */
+.gd-photo-frame { margin: 0; padding: var(--space-4); background: var(--krem); box-shadow: var(--shadow-paper); }
+.gd-photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.gd-photo-frame figcaption { margin-top: var(--space-3); font-family: var(--font-display); font-size: 20px; line-height: 1.2; color: var(--oliwka-ciemna); }
+
 /* Stopka */
 .gd-footer { background: var(--surface-deep); color: var(--on-band); display: grid; grid-template-columns: 72px 1fr; }
 .gd-footer-strip { background: var(--oliwka-ciemna); display: flex; justify-content: center; }

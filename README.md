@@ -1,23 +1,47 @@
 # grajdolfestiwal.pl
 
-Strona Grajdół Festiwalu (Fundacja KarpatArt). Teraz to **faza 1: landing page** na edycję 2027. Kolejne fazy (zakładki, wersja pełna) będą dokładane w tym repo.
+Strona Grajdół Festiwalu (Fundacja KarpatArt). Statyczny HTML, CSS i odrobina JS – bez WordPressa, bazy danych i kroku budowania.
 
-Strona jest w pełni statyczna: czysty HTML, CSS i odrobina JS. Nie ma WordPressa, bazy danych ani kroku budowania.
+## Drzewko strony
 
-## Struktura
+Na podstawie „Pomysł na nową stronę – Adam” i makiety w Claude Design.
+
+| Plik | Zakładka | Sekcje |
+|---|---|---|
+| `index.html` | Strona główna | hero z licznikiem, ważne, czym jest Grajdół, Grajdół 2027 to…, kalendarium, tak było, bądź na bieżąco + kontakt |
+| `edycja-2027.html` | Edycja 2027 | kiedy i gdzie, idea, program, bilety |
+| `o-festiwalu.html` | O festiwalu | skąd się wziął, czemu to robimy, jak to robimy, FAQ |
+| `poprzednie-edycje.html` | Poprzednie edycje | oś czasu edycji, galeria |
+| `poznaj-nas.html` | Poznaj nas | fundacja, ekipa, załoga, inne projekty |
+| `dzialaj-z-nami.html` | Działaj z nami | nasza praca, wolontariat, nabory, współpraca, wesprzyj nas |
+
+## Struktura plików
 
 ```
-index.html            cała strona (faza 1)
-css/tokens.css        kolory, fonty, odstępy z identyfikacji 2027 – zmiany marki tylko tutaj
-css/components.css    komponenty identyfikacji (przyciski, tagi, ozdobniki, stopka…)
-css/style.css         układ landing page'a
-js/main.js            licznik dni do festiwalu + rok w stopce
-assets/img/           grafiki i zdjęcia
-tools/serve.mjs       mini serwer do podglądu lokalnego (nie wgrywać na serwer)
-BRAKUJE.md            lista brakujących grafik i treści
+*.html                 podstrony
+partials/header.html   wspólny nagłówek z menu
+partials/footer.html   wspólna stopka
+css/tokens.css         kolory, fonty, odstępy z identyfikacji 2027 – zmiany marki tylko tutaj
+css/components.css     komponenty identyfikacji (przyciski, tagi, ozdobniki, FAQ, stopka…)
+css/style.css          układ stron
+js/main.js             licznik dni do festiwalu + rok w stopce
+assets/img/            grafiki i zdjęcia
+tools/serve.mjs        podgląd lokalny
+tools/sync-partials.mjs  wstawia nagłówek i stopkę do podstron
+BRAKUJE.md             lista brakujących grafik i treści
 ```
 
-Fonty (Ojuju, Rubik) ładują się z Google Fonts.
+## Zmiana menu albo stopki
+
+Edytuj `partials/header.html` lub `partials/footer.html`, a potem:
+
+```
+node tools/sync-partials.mjs
+```
+
+Skrypt wstawia je do każdej podstrony między znaczniki `<!-- @header -->` / `<!-- @footer -->` i podświetla bieżącą zakładkę. Strony zostają zwykłymi plikami HTML – na hostingu nic się nie buduje.
+
+Nowa podstrona: skopiuj dowolną istniejącą, zmień treść w `<main>`, dodaj link w `partials/header.html` i uruchom skrypt.
 
 ## Podgląd lokalny
 
@@ -31,21 +55,32 @@ Potem otwórz http://localhost:8080.
 
 ## Wdrożenie (dla Wojtka)
 
-Na hosting wgrywamy **tylko** te pliki i foldery:
+Na hosting wgrywamy **tylko**:
 
 ```
-index.html
+*.html
 css/
 js/
 assets/
 ```
 
-Wystarczy podmienić nimi zawartość katalogu strony (np. `public_html` na Hostingerze). Nic nie trzeba instalować ani budować. Pozostałych plików (`README.md`, `BRAKUJE.md`, `tools/`, `.claude/`, `.git/`) nie wgrywamy.
+Nie wgrywamy: `README.md`, `BRAKUJE.md`, `partials/`, `tools/`, `.claude/`, `.git/`.
 
 Do sprawdzenia po wdrożeniu:
-- czy działa https i przekierowanie `grajdolfestiwal.pl` → `www.grajdolfestiwal.pl` (albo odwrotnie – adres w `og:url` w `index.html` trzeba dopasować),
-- podgląd linku na Facebooku (Sharing Debugger), bo obrazek podglądu to `assets/img/hero-laka.webp`.
+- https i przekierowanie `grajdolfestiwal.pl` → `www.grajdolfestiwal.pl` (albo odwrotnie – adres w `og:url` w `index.html` trzeba dopasować),
+- podgląd linku na Facebooku (Sharing Debugger).
 
-## Podmiana grafik
+## Teksty-makiety
 
-Miejsca do podmiany są oznaczone w kodzie komentarzami `TODO(...)`. Lista z wymiarami jest w [BRAKUJE.md](BRAKUJE.md).
+Teksty tymczasowe mają klasę `mock`. Na stronie są widoczne: przerywana czerwona ramka, paski i etykieta, a na górze każdej strony jest baner „Wersja robocza”.
+
+- etykieta **„makieta”** (`mock`) – tekst napisany od zera przez Claude,
+- etykieta **„makieta · parafraza”** (`mock mock-para`) – tekst przepisany przez Claude z naszych materiałów (posty o powrocie i o odwołaniu edycji 2026, sprawozdanie z Etnopolski 2025, stara informacja prasowa).
+
+Bez oznaczeń zostały tylko cytaty z naszych tekstów i suche fakty (daty, miejsca, adresy, linki).
+
+Po podmianie tekstu usuń z elementu klasy `mock` / `mock-para`. Gdy w plikach `.html` nie będzie już `mock` (wyszukaj `mock`), usuń baner z `partials/header.html`, uruchom `node tools/sync-partials.mjs` i skasuj blok „MAKIETA” w `css/style.css`.
+
+## Podmiana grafik i treści
+
+Miejsca do uzupełnienia są oznaczone w kodzie komentarzami `TODO(...)`. Lista z wymiarami jest w [BRAKUJE.md](BRAKUJE.md).

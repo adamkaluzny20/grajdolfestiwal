@@ -1,27 +1,44 @@
-# Czego brakuje do landing page'a
+# Czego brakuje
 
-W kodzie każde takie miejsce ma komentarz `TODO(...)`.
+W kodzie każde takie miejsce ma komentarz `TODO(...)` – wyszukaj `TODO(` w plikach `.html`.
+
+Teksty pochodzą z dokumentu „Baza tekstów – sociale Grajdół i Fundacja” (posty o powrocie i o odwołaniu edycji 2026), starej informacji prasowej i sprawozdania z Etnopolski 2025. Krótkie opisy kart (filary, inne projekty, działki) napisał Claude na ich podstawie – do przeczytania przez zespół.
 
 ## Grafiki (od Pawiego)
 
-| Co | Plik do wrzucenia | Format / rozmiar | Gdzie na stronie |
+| Co | Plik | Format / rozmiar | Gdzie |
 |---|---|---|---|
-| Logo Grajdół 2027 | `assets/img/logo-grajdol.svg` | SVG, wersja pozioma, czytelna na kremie | nagłówek (zamiast napisu „grajdół”), opcjonalnie stopka w wersji kremowej |
+| Logo Grajdół 2027 – **jest wersja robocza** (Pawi, 25.11) | `assets/img/logo-grajdol.svg` (fiolet, nagłówek), `assets/img/logo-grajdol-pomaranczowe.svg` (stopka) | podmienić na docelowe „porysowane” logo, gdy będzie gotowe | `partials/header.html`, `partials/footer.html` |
+| Nowe tła akwarelowe (Pawi) | `assets/img/…` | obecne tekstury to placeholdery | tła sekcji |
 | Favicon | `assets/img/favicon.svg` + `favicon-32.png` | kwadrat, znak z logo | karta przeglądarki |
 | Obrazek do podglądu linku | `assets/img/og-2027.jpg` | JPG 1200×630, z datą i logo | podgląd na FB / Messengerze / WhatsAppie |
-| Zdjęcia z poprzednich edycji | `assets/img/galeria-3.webp` … `galeria-5.webp` | ok. 800×600, WebP lub JPG | sekcja „tak było” (3 zaślepki) |
-| (opcjonalnie) lepsze zdjęcie do hero | `assets/img/hero-laka.webp` | min. 1920 px szerokości | góra strony |
 
-## Treści (do potwierdzenia przez zespół)
+## Zdjęcia
 
-- [ ] Filary: „ludzie · natura · kultura” czy „kultura · natura · wspólnota”? Krótkie opisy filarów napisał Claude – do przeczytania i poprawy.
-- [ ] Miejsce festiwalu 2027 – na razie „na górze w Beskidzie Sądeckim”.
-- [ ] Data zakończenia festiwalu – na razie „od 19 sierpnia 2027”.
-- [ ] Linki do profilu Grajdołu na Instagramie i Facebooku – na razie oba prowadzą do Linktree.
-- [ ] Liczby w „tak było” (4 edycje, 600+ osób, 16 zespołów) wzięte ze sprawozdania z Etnopolski 2025 – do potwierdzenia.
-- [ ] Polityka prywatności – stara strona ją miała; jeśli dojdzie formularz albo analityka, trzeba ją dodać.
+| Co | Plik | Rozmiar | Gdzie |
+|---|---|---|---|
+| Bacówka / panorama Tatr | `assets/img/bacowka.webp` | ok. 1200×900 | Edycja 2027 → kiedy i gdzie |
+| Zdjęcie grupowe ekipy | `assets/img/ekipa.webp` | ok. 1200×900 | Poznaj nas → fundacja |
+| Portrety ekipy | `assets/img/ekipa-<imie>.webp` | kwadrat ok. 600×600 | Poznaj nas → ekipa (tylko za zgodą osób) |
+| Galeria z poprzednich edycji | `assets/img/galeria-<rok>-<n>.webp` | ok. 800×600 | strona główna, Poprzednie edycje |
 
-## Gdy ruszą bilety i open call
+## Treści do potwierdzenia przez zespół
 
-- [ ] Link do sprzedaży biletów (GoOut?) – nowy przycisk w hero i w sekcji „co nas czeka”.
-- [ ] Link do formularza open callu.
+- [x] **Liczba edycji** – potwierdzone przez Adama: edycje 2021–2025, przerwa w 2026, 2027 to szósta edycja.
+- [ ] **Początek historii**: post o odwołaniu edycji 2026 mówi o „pandemicznym lecie 2020”. Na stronie rok usunięty z opowieści – czy pierwsze spotkanie było w 2020, a 1. edycja w 2021?
+- [ ] **Filary**: „ludzie · natura · kultura” czy „kultura · natura · wspólnota”? Na stronie (O festiwalu) jest wersja z posta o odwołaniu: kultura, natura, wspólnota.
+- [ ] **Edycje 2021–2024**: dokładne daty, line-up, co je wyróżniało (Poprzednie edycje). Miesiące i miejsca są już wpisane – z nazw folderów ze zdjęciami: 2021.09 i 2022.06 Magóry, 2023.06 i 2024.06 Wierchomla.
+- [ ] **Dojazd i mapa terenu** (Edycja 2027, FAQ).
+- [ ] **FAQ**: parking, jedzenie na miejscu, psy, co zabrać, pogoda, zasady dot. alkoholu.
+- [ ] **Fundacja**: 2–3 zdania o misji i działaniach (Poznaj nas).
+- [ ] **Ekipa**: imiona i działki osób, które chcą być na stronie.
+- [ ] **1,5% podatku** – czy fundacja ma status OPP? Jeśli tak, dodać KRS na Działaj z nami.
+- [ ] **Linki do IG i FB Grajdołu** – na razie wszędzie Linktree.
+- [ ] **Polityka prywatności** – potrzebna, jeśli dojdą formularze albo analityka.
+
+## Gdy ruszą bilety, nabory i wolontariat
+
+- [ ] Ceny pul i link do sprzedaży biletów (Edycja 2027 → bilety, przycisk „Bilety” w menu).
+- [ ] Linki do formularzy open calli (Działaj z nami → nabory).
+- [ ] Link do formularza wolontariatu (Działaj z nami → wolontariat).
+- [ ] Line-up i program (Edycja 2027 → program).

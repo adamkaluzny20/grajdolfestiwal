@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ściągawka komponentów – Grajdół 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ojuju:wght@200..800&amp;family=Rubik:wght@300..800&amp;display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Tylko dla ściągawki – nie jest częścią strony. */
+    .sg { padding: var(--space-12) max(16px, 4vw); max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-18); }
+    .sg-title { margin: 0; font-family: var(--font-display); font-size: 76px; line-height: .92; font-weight: 700; color: var(--accent); }
+    .sg-block { display: flex; flex-direction: column; gap: var(--space-6); }
+    .sg-label { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); border-bottom: 1.5px solid var(--line); padding-bottom: var(--space-2); }
+    .sg-row { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; }
+    .sg-swatch { width: 150px; display: flex; flex-direction: column; gap: var(--space-2); font-size: 14px; }
+    .sg-swatch i { display: block; height: 96px; border: 1.5px solid rgba(67, 40, 58, .2); }
+    .sg-swatch b { font-weight: 600; }
+    .sg-swatch code { font-size: 13px; color: var(--ink-muted); }
+    .sg-type { display: grid; grid-template-columns: 160px 1fr; gap: var(--space-6); align-items: baseline; border-bottom: 1px solid rgba(142, 138, 95, .4); padding-bottom: var(--space-4); }
+    .sg-type span { font-size: 13px; color: var(--ink-muted); }
+    .sg-dark { background: var(--surface-band); padding: var(--space-8); }
+    .sg-deep { background: var(--surface-deep); padding: var(--space-8); }
+    .sg-w320 { width: 320px; }
+    .sg-orn { display: flex; gap: var(--space-8); align-items: center; }
+    .sg-orn .gd-ornament { width: 56px; }
+    .sg-orn-strip { width: 96px; height: 360px; display: flex; justify-content: center; background: var(--oliwka-ciemna); }
+    .sg-orn-strip i { display: block; width: 64px; background-color: var(--zolc); -webkit-mask: var(--orn) top center / 64px auto repeat-y; mask: var(--orn) top center / 64px auto repeat-y; }
+  </style>
+</head>
+<body>
+<main class="sg">
+  <header>
+    <p class="gd-eyebrow">Grajdół 2027 · identyfikacja na stronie</p>
+    <h1 class="sg-title">ściągawka komponentów</h1>
+  </header>
+
+  <section class="sg-block">
+    <h2 class="sg-label">Paleta</h2>
+    <div class="sg-row">
+      <div class="sg-swatch"><i style="background:#8f0010"></i><b>czerwień</b><code>#8f0010</code></div>
+      <div class="sg-swatch"><i style="background:#43283a"></i><b>śliwka</b><code>#43283a</code></div>
+      <div class="sg-swatch"><i style="background:#e6a312"></i><b>ochra</b><code>#e6a312</code></div>
+      <div class="sg-swatch"><i style="background:#ede3b5"></i><b>krem</b><code>#ede3b5</code></div>
+      <div class="sg-swatch"><i style="background:#8e8a5f"></i><b>oliwka</b><code>#8e8a5f</code></div>
+      <div class="sg-swatch"><i style="background:#5e5c2d"></i><b>oliwka ciemna</b><code>#5e5c2d</code></div>
+      <div class="sg-swatch"><i style="background:#d8d03e"></i><b>żółć</b><code>#d8d03e</code></div>
+    </div>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-label">Typografia – Ojuju (nagłówki) i Rubik (tekst)</h2>
+    <div class="sg-type"><span>display · 76/0.92 · 700</span><div style="font-family:var(--font-display);font-size:76px;line-height:.92;font-weight:700;color:var(--accent)">grajdół 2027</div></div>
+    <div class="sg-type"><span>h1 · 52/0.98 · 700</span><div style="font-family:var(--font-display);font-size:52px;line-height:.98;font-weight:700;color:var(--accent)">edycja 2027</div></div>
+    <div class="sg-type"><span>h2 · 36/1.04 · 650</span><div style="font-family:var(--font-display);font-size:36px;line-height:1.04;font-weight:650;color:var(--accent)">program muzyczny</div></div>
+    <div class="sg-type"><span>h3 · 26/1.12 · 600</span><div style="font-family:var(--font-display);font-size:26px;line-height:1.12;font-weight:600">warsztaty i spotkania</div></div>
+    <div class="sg-type"><span>meta · 20/1.2</span><div style="font-family:var(--font-display);font-size:20px;line-height:1.2;color:var(--oliwka-ciemna)">19–22 sierpnia · Bacówka nad Wierchomlą</div></div>
+    <div class="sg-type"><span>lead · 20/1.55</span><p style="margin:0;font-size:20px;line-height:1.55">Oddolny festiwal w Karpatach: muzyka, warsztaty i spotkania.</p></div>
+    <div class="sg-type"><span>body · 17/1.65</span><p style="margin:0">Grajdół robimy po godzinach, cały rok i razem z ludźmi, którzy na niego przyjeżdżają.</p></div>
+    <div class="sg-type"><span>small · 14/1.5</span><p style="margin:0;font-size:14px">Organizator: Fundacja KarpatArt.</p></div>
+    <div class="sg-type"><span>label · 13 · 600 · wersaliki</span><p class="gd-eyebrow">aktualności</p></div>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-label">Przyciski, linki i tagi</h2>
+    <div class="sg-row">
+      <a class="gd-btn gd-btn-primary" href="#">Kup bilet</a>
+      <a class="gd-btn gd-btn-secondary" href="#">Zobacz program</a>
+      <a class="gd-btn gd-btn-band" href="#">Edycja 2027</a>
+      <a class="gd-link" href="#" style="align-self:center">Dowiedz się więcej</a>
+    </div>
+    <div class="sg-row sg-dark">
+      <a class="gd-btn gd-btn-band" href="#">Wszystkie linki</a>
+      <a class="gd-btn hp-btn-ghost" href="#">Instagram</a>
+    </div>
+    <div class="sg-row">
+      <span class="gd-tag">grajdołek</span>
+      <span class="gd-tag">open call</span>
+      <span class="gd-tag gd-tag-accent">festiwal</span>
+    </div>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-label">Nagłówek sekcji z ozdobnikiem</h2>
+    <header class="gd-section-heading">
+      <span class="gd-ornament" aria-hidden="true"></span>
+      <div>
+        <p class="gd-eyebrow">Edycja 2027</p>
+        <h2 class="gd-heading">co nas czeka</h2>
+        <p class="gd-lead">Program, line-up i szczegóły będziemy ogłaszać krok po kroku.</p>
+      </div>
+    </header>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-label">Karty</h2>
+    <ul class="pg-cards" style="margin-top:0">
+      <li class="pg-card"><h3>muzyczna różnorodność</h3><p>Program budujemy wokół muzyki inspirowanej tradycją.</p><a class="gd-link" href="#">Więcej</a></li>
+      <li class="pg-card"><h3>z tagiem</h3><p>Karta z etykietą statusu na dole.</p><span class="gd-tag">wkrótce</span></li>
+      <li class="pg-card"><h3>z przyciskiem</h3><p>Karta z głównym działaniem.</p><a class="gd-btn gd-btn-primary" href="#">Wesprzyj</a></li>
+    </ul>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-label">Bilety</h2>
+    <ul class="pg-tickets" style="margin-top:0">
+      <li class="pg-ticket"><h3>karnet</h3><p>Cały festiwal, w cenie nocleg na polu namiotowym.</p><span class="pg-ticket-price">[cena] zł</span></li>
+      <li class="pg-ticket"><h3>bilet ulgowy</h3><p>Dla dzieci i młodzieży.</p><span class="pg-ticket-price">[cena] zł</span></li>
+    </ul>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-label">Baner aktualności</h2>
+    <aside class="gd-news">
+      <div class="hp-news-text">
+        <p class="gd-eyebrow">Ważne</p>
+        <h2 class="gd-heading">w 2027 widzimy się w sierpniu</h2>
+      </div>
+      <a class="gd-btn gd-btn-band" href="#">Nie przegap startu</a>
+    </aside>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-label">Wydarzenie w kalendarium</h2>
+    <div class="hp-cal sg-w320" style="width:560px">
+      <article class="gd-event">
+        <div class="gd-event-date"><b>19</b><span>sierpnia</span></div>
+        <div class="gd-event-body">
+          <div class="gd-row"><span class="gd-tag gd-tag-accent">festiwal</span></div>
+          <h3>grajdół 2027</h3>
+          <p class="gd-event-meta">19–22 sierpnia 2027 · Bacówka nad Wierchomlą</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-label">FAQ</h2>
+    <div>
+      <details class="gd-faq" open><summary>Gdzie będę spać?</summary><p>Karnet obejmuje nocleg na polu namiotowym przy Bacówce.</p></details>
+      <details class="gd-faq"><summary>Czy mogę przyjechać z dziećmi?</summary><p>Tak.</p></details>
+    </div>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-label">Statystyki</h2>
+    <dl class="hp-stats" style="margin:0">
+      <div><dt>edycji za nami</dt><dd>5</dd></div>
+      <div><dt>osób na górze w 2025</dt><dd>600+</dd></div>
+      <div><dt>zespołów w 2025</dt><dd>16</dd></div>
+    </dl>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-label">Ozdobniki, zdjęcia i zaślepki</h2>
+    <div class="sg-orn">
+      <span class="gd-ornament" aria-hidden="true"></span>
+      <div class="sg-orn-strip" aria-hidden="true"><i></i></div>
+      <figure class="gd-photo-frame" style="width:320px"><img src="assets/img/warsztaty-ruchu.webp" alt="Warsztaty ruchu"><figcaption>zdjęcie w ramce</figcaption></figure>
+      <div class="ph" style="width:240px">zaślepka zdjęcia</div>
+    </div>
+    <img src="assets/img/pagorek.webp" alt="" style="width:100%;height:120px;object-fit:cover;object-position:top">
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-label">Oznaczenia makiety (tymczasowe)</h2>
+    <div class="sg-row">
+      <p class="mock" style="max-width:320px;margin:12px 0 0">Tekst napisany od zera przez Claude.</p>
+      <p class="mock mock-para" style="max-width:320px;margin:12px 0 0">Tekst przepisany z naszych materiałów.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
