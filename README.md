@@ -84,3 +84,25 @@ Po podmianie tekstu usuń z elementu klasy `mock` / `mock-para`. Gdy w plikach `
 ## Podmiana grafik i treści
 
 Miejsca do uzupełnienia są oznaczone w kodzie komentarzami `TODO(...)`. Lista z wymiarami jest w [BRAKUJE.md](BRAKUJE.md).
+
+## Warstwa wizualna 2027
+
+Wygląd opiera się na tablicy Pawiego w Canvie („Grajdół 2027 – Elementy graficzne, identyfikacja”), a kompozycja hero na planszy „zasłona_info_2027”.
+
+- **Kolory, fonty, ścieżki do grafik** – tylko w `css/tokens.css`.
+- **Grafiki** – `assets/img/2027/`:
+  - `tlo-papier.jpg`, `tlo-papier-obrobiony.jpg`, `tlo-akwarela.jpg` – tła,
+  - `pagorek-*.jpg` + `pagorek-*-maska.png` – pagórki (kolor + kształt),
+  - `ozdobnik-1…9.png` – ozdobniki ludowe jako maski (kolor nadaje CSS); zmiana wzoru: `--orn` w tokens.css,
+  - `sloje-*.png` – słoje drewna jako maski.
+- Żeby podmienić grafikę na lepszą wersję od Pawiego, wgraj plik o tej samej nazwie.
+
+## Sprzedaż biletów
+
+Stan sprzedaży na całej stronie zmienia się w jednym miejscu: górny blok `js/sprzedaz.js`.
+
+- `stan: 'wkrotce'` – „bilety już wkrótce”,
+- `stan: 'zapowiedz'` – „sprzedaż rusza 13 grudnia” (data w `dataStartu`),
+- `stan: 'trwa'` + `linkSprzedazy: 'https://…ekobilet…'` – przyciski „Kup bilet” w menu, na stronie głównej i przy każdej puli.
+
+Ceny wpisuje się w `bilety[].cena`, pulę chowa `widoczny: false`.

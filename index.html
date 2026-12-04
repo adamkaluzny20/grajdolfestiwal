@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grajdół Festiwal 2027 – 19–22 sierpnia, Bacówka nad Wierchomlą</title>
   <meta name="description" content="Grajdół Festiwal wraca: 19–22 sierpnia 2027 przy Bacówce nad Wierchomlą. Muzyka inspirowana tradycją, warsztaty i spotkania w beskidzkim lesie z widokiem na Tatry. Organizator: Fundacja KarpatArt.">
-  <meta name="theme-color" content="#8f0010">
+  <meta name="theme-color" content="#5e5c2d">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Grajdół Festiwal 2027 – wracamy!">
   <meta property="og:description" content="19–22 sierpnia 2027 · Bacówka nad Wierchomlą. Muzyka, warsztaty i spotkania w beskidzkim lesie z widokiem na Tatry.">
@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/sprzedaz.js" defer></script>
 </head>
 <body>
 <!-- @header -->
@@ -38,31 +39,42 @@
       <a href="poznaj-nas.html">Poznaj nas</a>
       <a href="dzialaj-z-nami.html">Działaj z nami</a>
     </nav>
-    <a class="gd-btn gd-btn-primary hp-header-cta" href="edycja-2027.html#bilety">Bilety</a>
+    <a class="gd-btn gd-btn-primary hp-header-cta" href="edycja-2027.html#bilety" data-sprzedaz-przycisk>Bilety</a>
   </div>
 </header>
 <!-- /@header -->
 
 <main id="tresc">
 
+<!-- Hero wg planszy „zasłona_info_2027” (Canva): lewo – akwarela z logo, miejscem i datą; prawo – papier, słoje, pagórki -->
 <section class="hp-hero" aria-labelledby="hero-h">
-  <div class="hp-hero-strip" aria-hidden="true"><i></i></div>
-  <div class="hp-hero-media">
-    <img src="assets/img/hero-laka.webp" alt="Uczestnicy Grajdołu odpoczywają na górskiej łące podczas warsztatów" fetchpriority="high">
-    <div class="hp-hero-shade" aria-hidden="true"></div>
+  <div class="hp-hero-poster">
+    <span class="gd-ornament hp-orn hp-orn-l" aria-hidden="true"></span>
+    <span class="gd-ornament hp-orn hp-orn-r" aria-hidden="true"></span>
+    <h1 class="hp-hero-title" id="hero-h">
+      <img src="assets/img/logo-grajdol.svg" alt="Grajdół" width="776" height="339">
+      <span>festiwal 2027</span>
+    </h1>
+    <p class="hp-hero-place"><span>bacówka</span> <span>nad</span> <span>Wierchomlą</span></p>
+    <p class="hp-hero-date">19–22 sierpnia <span>2027</span></p>
+    <span class="gd-ornament gd-ornament-2 hp-orn hp-orn-bl" aria-hidden="true"></span>
+    <span class="gd-ornament gd-ornament-2 hp-orn hp-orn-br" aria-hidden="true"></span>
+  </div>
+  <div class="hp-hero-paper">
     <div class="hp-hero-copy">
       <p class="hp-hero-kicker">wracamy!</p>
-      <h1 class="hp-hero-title" id="hero-h">grajdół 2027</h1>
-      <p class="hp-hero-date">19–22 sierpnia 2027 · Bacówka nad Wierchomlą</p>
+      <!-- Cytat z planszy „zasłona_info_2027” (Canva, folder Grajdół 2027) -->
+      <p class="hp-hero-lead">Będą ulubieni ludzie, muzyka, tańce, harce, figle. Tam, gdzie zawsze – Bacówka nad Wierchomlą.</p>
       <p class="hp-countdown" data-countdown="2027-08-19T00:00:00+02:00" hidden>
         <span class="hp-countdown-num" data-countdown-days>…</span>
         <span data-countdown-label>dni do festiwalu</span>
       </p>
       <div class="hp-hero-actions">
-        <a class="gd-btn gd-btn-band" href="edycja-2027.html">Edycja 2027</a>
-        <a class="gd-btn gd-btn-secondary hp-btn-ghost" href="o-festiwalu.html">Czym jest Grajdół?</a>
+        <a class="gd-btn gd-btn-primary" href="edycja-2027.html#bilety" data-sprzedaz-przycisk>Bilety</a>
+        <a class="gd-btn gd-btn-secondary" href="o-festiwalu.html">Czym jest Grajdół?</a>
       </div>
     </div>
+    <div class="gd-hills hp-hero-hills" aria-hidden="true"><i class="h-ciemny"></i><i class="h-ochra"></i></div>
   </div>
 </section>
 
@@ -179,7 +191,6 @@
   </div>
 </section>
 
-<img class="hp-hill" src="assets/img/pagorek.webp" alt="" aria-hidden="true" loading="lazy">
 <section class="hp-band hp-section" id="na-biezaco" aria-labelledby="follow-h">
   <div class="hp-wrap hp-two">
     <div class="hp-follow">
@@ -205,6 +216,7 @@
 </main>
 
 <!-- @footer -->
+<div class="gd-hills" aria-hidden="true"><i class="h-jasny"></i><i class="h-ciemny"></i><i class="h-ochra"></i></div>
 <footer class="gd-footer">
   <div class="gd-footer-strip" aria-hidden="true"><div class="gd-strip-fill"></div></div>
   <div class="gd-footer-main">

@@ -9,7 +9,7 @@ Teksty pochodzą z dokumentu „Baza tekstów – sociale Grajdół i Fundacja�
 | Co | Plik | Format / rozmiar | Gdzie |
 |---|---|---|---|
 | Logo Grajdół 2027 – **jest wersja robocza** (Pawi, 25.11) | `assets/img/logo-grajdol.svg` (fiolet, nagłówek), `assets/img/logo-grajdol-pomaranczowe.svg` (stopka) | podmienić na docelowe „porysowane” logo, gdy będzie gotowe | `partials/header.html`, `partials/footer.html` |
-| Nowe tła akwarelowe (Pawi) | `assets/img/…` | obecne tekstury to placeholdery | tła sekcji |
+| Tła, pagórki, ozdobniki, słoje – **są, wycięte z tablicy w Canvie** (4.12) | `assets/img/2027/` | wycinki z eksportu tablicy; pliki źródłowe od Pawiego podniosą jakość (zwłaszcza akwarela: ok. 1050 px) | całe tło strony, hero, pasy, stopka |
 | Favicon | `assets/img/favicon.svg` + `favicon-32.png` | kwadrat, znak z logo | karta przeglądarki |
 | Obrazek do podglądu linku | `assets/img/og-2027.jpg` | JPG 1200×630, z datą i logo | podgląd na FB / Messengerze / WhatsAppie |
 

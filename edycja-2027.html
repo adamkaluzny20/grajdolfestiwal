@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Edycja 2027 – Grajdół Festiwal</title>
   <meta name="description" content="Grajdół 2027: 19–22 sierpnia, Bacówka nad Wierchomlą. Termin, miejsce, idea, program i bilety szóstej edycji festiwalu.">
-  <meta name="theme-color" content="#8f0010">
+  <meta name="theme-color" content="#5e5c2d">
   <meta property="og:title" content="Grajdół 2027 – 19–22 sierpnia, Bacówka nad Wierchomlą">
   <meta property="og:image" content="https://www.grajdolfestiwal.pl/assets/img/hero-laka.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/sprzedaz.js" defer></script>
 </head>
 <body>
 <!-- @header -->
@@ -34,7 +35,7 @@
       <a href="poznaj-nas.html">Poznaj nas</a>
       <a href="dzialaj-z-nami.html">Działaj z nami</a>
     </nav>
-    <a class="gd-btn gd-btn-primary hp-header-cta" href="edycja-2027.html#bilety">Bilety</a>
+    <a class="gd-btn gd-btn-primary hp-header-cta" href="edycja-2027.html#bilety" data-sprzedaz-przycisk>Bilety</a>
   </div>
 </header>
 <!-- /@header -->
@@ -133,24 +134,25 @@
       <span class="gd-ornament" aria-hidden="true"></span>
       <div>
         <p class="gd-eyebrow">Bilety</p>
-        <h2 class="gd-heading" id="bil-h">bilety już wkrótce</h2>
-        <p class="gd-lead mock mock-para">Sprzedaż w znanej dotychczas formule ruszy na przełomie listopada i grudnia. Pierwsza pula – dla Grajdołowych wyjadaczy.</p>
+        <h2 class="gd-heading" id="bil-h" data-sprzedaz-naglowek>bilety już wkrótce</h2>
+        <p class="gd-lead" data-sprzedaz-tekst>Sprzedaż biletów ruszy już wkrótce – pierwsza pula dla Grajdołowych wyjadaczy.</p>
       </div>
     </header>
-    <!-- TODO(bilety): ceny pul i link do sprzedaży (GoOut?) – gdy ruszy sprzedaż -->
-    <ul class="pg-tickets">
-      <li class="pg-ticket"><h3>karnet</h3><p class="mock mock-para">Cały festiwal, w cenie nocleg na polu namiotowym przy Bacówce.</p><span class="pg-ticket-price">wkrótce</span></li>
-      <li class="pg-ticket"><h3>bilet jednodniowy</h3><p class="mock">Wstęp na wybrany dzień festiwalu.</p><span class="pg-ticket-price">wkrótce</span></li>
-      <li class="pg-ticket"><h3>bilet wieloosobowy</h3><p class="mock">Dla grupy przyjaciół, która przyjeżdża razem.</p><span class="pg-ticket-price">wkrótce</span></li>
+    <!-- Stan sprzedaży, ceny i linki ustawiasz w js/sprzedaz.js – nie tutaj. Poniżej wersja zapasowa bez JavaScriptu. -->
+    <ul class="pg-tickets" data-sprzedaz-lista>
+      <li class="pg-ticket"><h3>karnet</h3><p>Cały festiwal, w cenie nocleg na polu namiotowym przy Bacówce.</p><span class="pg-ticket-price">wkrótce</span></li>
+      <li class="pg-ticket"><h3>bilet jednodniowy</h3><p class="mock">Wstęp na jeden dzień festiwalu.</p><span class="pg-ticket-price">wkrótce</span></li>
+      <li class="pg-ticket"><h3>bilet wieloosobowy</h3><p class="mock">Jeden bilet dla kilku osób.</p><span class="pg-ticket-price">wkrótce</span></li>
       <li class="pg-ticket"><h3>bilet ulgowy</h3><p>Dla dzieci i młodzieży.</p><span class="pg-ticket-price">wkrótce</span></li>
     </ul>
-    <div class="pg-cta-row"><a class="gd-btn gd-btn-band" href="https://linktr.ee/grajdol.karpatart">Daj mi znać o starcie sprzedaży</a></div>
+    <div class="pg-cta-row"><a class="gd-btn gd-btn-band" href="https://linktr.ee/grajdol.karpatart" data-sprzedaz-cta>Daj mi znać o starcie sprzedaży</a></div>
   </div>
 </section>
 
 </main>
 
 <!-- @footer -->
+<div class="gd-hills" aria-hidden="true"><i class="h-jasny"></i><i class="h-ciemny"></i><i class="h-ochra"></i></div>
 <footer class="gd-footer">
   <div class="gd-footer-strip" aria-hidden="true"><div class="gd-strip-fill"></div></div>
   <div class="gd-footer-main">

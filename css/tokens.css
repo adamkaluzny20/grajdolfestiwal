@@ -1,9 +1,8 @@
-/* Grajdół 2027 – tokeny identyfikacji (motyw jasny).
-   Źródło: system „Grajdół 2027” z makiety w Claude Design.
-   Zmieniasz kolor marki? Zmień go tylko tutaj. */
+/* Grajdół 2027 – tokeny identyfikacji.
+   Źródło: Canva „Grajdół 2027 – Elementy graficzne, identyfikacja” (Pawi) i plansza „zasłona_info_2027”.
+   Paleta z tablicy: #43283a #e6a312 #ede3b5 #8e8a5f #5e5c2d #d8d03e. Zmiana koloru marki – tylko tutaj. */
 :root {
   /* paleta */
-  --czerwien: #8f0010;
   --sliwka: #43283a;
   --ochra: #e6a312;
   --krem: #ede3b5;
@@ -13,20 +12,22 @@
 
   /* role */
   --surface: var(--krem);
-  --surface-band: var(--oliwka-ciemna);
+  --surface-band: var(--oliwka-ciemna);   /* ciemne pasy: stopka, bilety */
   --surface-deep: var(--sliwka);
   --ink: var(--sliwka);
   --ink-muted: var(--oliwka-ciemna);
-  --accent: var(--czerwien);
+  --accent: var(--oliwka-ciemna);         /* nagłówki */
+  --cta: var(--ochra);                    /* główne przyciski */
+  --on-cta: var(--sliwka);
   --on-accent: var(--krem);
   --on-band: var(--krem);
   --band-accent: var(--ochra);
   --line: var(--oliwka);
   --line-strong: var(--oliwka-ciemna);
   --ornament: var(--oliwka);
-  --focus: var(--czerwien);
+  --focus: var(--sliwka);
 
-  --shadow-paper: 0 1px 0 rgba(67, 40, 58, 0.18), 0 14px 28px -18px rgba(67, 40, 58, 0.55);
+  --shadow-paper: 0 1px 0 rgba(67, 40, 58, 0.12), 0 18px 30px -22px rgba(67, 40, 58, 0.5);
 
   /* typografia */
   --font-display: "Ojuju", "Rubik", system-ui, sans-serif;
@@ -38,6 +39,16 @@
 
   --radius-0: 0; --radius-sm: 3px; --radius-pill: 999px;
 
-  /* ozdobnik ludowy używany jako maska */
-  --orn: url("../assets/img/ornament.svg");
+  /* grafiki z identyfikacji 2027 (assets/img/2027) */
+  --tlo-papier: url("../assets/img/2027/tlo-papier.jpg");
+  --tlo-papier-plamy: url("../assets/img/2027/tlo-papier-obrobiony.jpg");
+  --tlo-akwarela: url("../assets/img/2027/tlo-akwarela.jpg");
+  --sloje: url("../assets/img/2027/sloje-pien.png");
+  --sloje-labirynt: url("../assets/img/2027/sloje-labirynt.png");
+  /* ozdobnik ludowy jako maska – kolor nadaje background-color; 9 wzorów: ozdobnik-1 … ozdobnik-9 */
+  --orn: url("../assets/img/2027/ozdobnik-1.png");
+  --orn-2: url("../assets/img/2027/ozdobnik-9.png");
+
+  /* kolor oznaczeń makiety (celowo spoza palety, żeby było widać) */
+  --makieta: #b3261e;
 }
