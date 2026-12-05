@@ -24,34 +24,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 .hp-nav a[aria-current="page"] { color: var(--oliwka-ciemna); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--ochra); }
 
 /* ---------- Hero (strona główna) ---------- */
-.hp-hero { display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); min-height: min(760px, 90vh); }
-.hp-hero-poster { position: relative; display: flex; flex-direction: column; justify-content: center; gap: var(--space-8); padding: var(--space-12) clamp(56px, 7vw, 110px); background: var(--oliwka) var(--tlo-akwarela) center / cover; overflow: hidden; }
-.hp-orn { position: absolute; width: clamp(34px, 4vw, 58px); }
-.hp-orn-l { left: 4%; top: 6%; background-color: var(--oliwka-ciemna); }
-.hp-orn-r { right: 4%; top: 6%; background-color: var(--oliwka-ciemna); transform: scaleX(-1); }
-.hp-orn-bl { left: 3%; bottom: 6%; width: clamp(40px, 4.6vw, 66px); background-color: var(--krem); }
-.hp-orn-br { right: 3%; bottom: 6%; width: clamp(40px, 4.6vw, 66px); background-color: var(--krem); transform: scaleX(-1); }
-.hp-hero-title { margin: 0; display: flex; flex-direction: column; align-items: flex-end; }
-.hp-hero-title img { display: block; width: 100%; max-width: 380px; height: auto; }
-.hp-hero-title span { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 2.4vw, 32px); line-height: 1; color: var(--oliwka-ciemna); margin-top: var(--space-1); }
-.hp-hero-place { margin: 0; display: flex; flex-direction: column; font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 38px); line-height: 1.15; color: var(--oliwka-ciemna); }
-.hp-hero-place span:nth-child(2) { padding-left: 30%; color: var(--krem); text-shadow: 0 1px 0 rgba(67, 40, 58, .35); }
-.hp-hero-place span:nth-child(3) { align-self: flex-end; }
-.hp-hero-date { margin: 0; display: flex; flex-direction: column; align-items: flex-end; font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.05; color: var(--sliwka); }
-
-.hp-hero-paper { position: relative; display: flex; flex-direction: column; justify-content: space-between; background: var(--krem) var(--tlo-papier) center / cover; overflow: hidden; }
-.hp-hero-paper::before { content: ""; position: absolute; right: -8%; top: -14%; width: 62%; aspect-ratio: 972 / 1260; background-color: var(--oliwka); opacity: .35; -webkit-mask: var(--sloje) center / contain no-repeat; mask: var(--sloje) center / contain no-repeat; transform: rotate(-12deg); pointer-events: none; }
-.hp-hero-copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-18) clamp(24px, 6vw, 96px) var(--space-8); max-width: 760px; }
-.hp-hero-kicker { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 4vw, 58px); line-height: 1.02; text-wrap: balance; color: var(--oliwka-ciemna); }
-.hp-hero-lead { margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; max-width: 44ch; }
 .hp-countdown { margin: var(--space-2) 0 0; display: flex; align-items: baseline; gap: var(--space-3); color: var(--ink); }
 .hp-countdown-num { font-family: var(--font-display); font-size: 52px; line-height: 1; font-weight: 700; color: var(--oliwka-ciemna); }
-.hp-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
-.hp-hero-hills { height: clamp(140px, 22vw, 300px); }
-/* Wielkość pagórków liczona od wysokości pasa, nie od szerokości ekranu – inaczej na szerokim ekranie widać tylko płaski środek. */
-.hp-hero-hills .h-ciemny { left: 4%; width: auto; height: 115%; bottom: -15%; }
-.hp-hero-hills .h-ochra { right: -6%; width: auto; height: 125%; bottom: -35%; }
-.hp-hero-hills::after { display: none; }
 
 /* ---------- Aktualność ---------- */
 .hp-news { margin-top: calc(var(--space-12) * -1); position: relative; z-index: 2; }
@@ -196,20 +170,12 @@ main [id] { scroll-margin-top: 130px; }
   .hp-nav { order: 3; flex-basis: 100%; justify-content: flex-start; gap: var(--space-4); overflow-x: auto; flex-wrap: nowrap; }
   .hp-nav a { white-space: nowrap; font-size: 14px; }
   .hp-header-cta { margin-left: auto; padding: 8px 14px; font-size: 14px; }
-  .hp-hero { grid-template-columns: 1fr; min-height: 0; }
-  .hp-hero-poster { padding: var(--space-12) clamp(64px, 14vw, 140px); gap: var(--space-6); }
-  .hp-hero-title img { max-width: 320px; }
-  .hp-hero-copy { padding-top: var(--space-12); }
 }
 
 /* Telefon */
 @media (max-width: 720px) {
   .hp-section { padding-block: var(--space-18); }
   .hp-logo img { height: 38px; }
-  .hp-hero-poster { padding: var(--space-8) 64px; }
-  .hp-orn { width: 30px; }
-  .hp-orn-bl, .hp-orn-br { width: 34px; }
-  .hp-hero-kicker { font-size: 36px; }
   .hp-countdown-num { font-size: 40px; }
   .hp-news { margin-top: 0; padding-inline: 0; }
   .hp-news .gd-news { padding: var(--space-6) var(--space-4); }
@@ -239,15 +205,6 @@ main [id] { scroll-margin-top: 130px; }
 .gd-media video, .gd-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .gd-media::after { content: ""; position: absolute; inset: 0; }
 
-/* Hero – prawa strona: przelot nad polem namiotowym */
-.hp-hero-paper .gd-media::after { background: linear-gradient(100deg, rgba(67, 40, 58, .86) 0%, rgba(67, 40, 58, .62) 50%, rgba(67, 40, 58, .25) 100%); }
-.hp-hero-paper::before { z-index: 1; background-color: var(--krem); opacity: .16; }
-.hp-hero-copy, .hp-hero-hills { z-index: 2; }
-.hp-hero-kicker { color: var(--ochra); }
-.hp-hero-lead, .hp-countdown { color: var(--krem); }
-.hp-countdown-num { color: var(--ochra); }
-.hp-hero-paper .gd-btn-secondary { color: var(--krem); border-color: var(--krem); }
-.hp-hero-paper .gd-btn-secondary:hover { background: rgba(237, 227, 181, .15); }
 
 /* Pas „Bądź na bieżąco” – tańce na łące */
 .hp-band { position: relative; overflow: hidden; }
@@ -269,7 +226,6 @@ main [id] { scroll-margin-top: 130px; }
 .pg-hero .pg-subnav a { color: var(--sliwka); background: rgba(237, 227, 181, .88); border-color: var(--krem); }
 .pg-hero .gd-media [poster*="trabka"] { object-position: 50% 25%; }
 .pg-hero .gd-media [poster*="scena"] { object-position: 50% 40%; }
-.hp-hero-paper .hp-hero-hills { height: clamp(80px, 11vw, 170px); }
 
 /* =====================================================================
    AKTUALNOŚCI (wpisy z Pages CMS, strony buduje tools/build-aktualnosci.mjs)
@@ -296,3 +252,95 @@ main [id] { scroll-margin-top: 130px; }
 .pg-article .pg-prose ul, .pg-article .pg-prose ol { margin: 0 0 var(--space-4); padding-left: 1.4em; }
 .pg-article .pg-prose blockquote { margin: var(--space-6) 0; padding-left: var(--space-4); border-left: 4px solid var(--ochra); font-style: italic; }
 .pg-article .pg-prose a { color: var(--accent); }
+
+/* =====================================================================
+   ZMIANY WG UWAG KLAUDII (12.2026) i nowych elementów od Pawiego
+   (Drive: „Elementy Komunikacja Wizualna”). Wzorzec: plakat powrotu Grajdołu –
+   fiolet, ochra, żółte odręczne napisy, zielone górki z kwiatkami i kremowym obrysem.
+   ===================================================================== */
+:root {
+  --gorka-kwiatki: url("../assets/img/2027/gorka-kwiatki.webp"); /* 1080×573, przezroczyste tło */
+  --gorka-trawa: url("../assets/img/2027/gorka-trawa.webp");     /* 1080×884 */
+  --sloj-luk: url("../assets/img/2027/sloj-luk.png");            /* 520×533, maska */
+  --sloj-fala: url("../assets/img/2027/sloj-fala.png");          /* 260×755, maska */
+  --nakladka-fiolet: rgba(70, 36, 72, .74);
+  --ksztalt: 30px 22px 28px 20px / 22px 28px 20px 30px;          /* „kamyk” – przyciski */
+}
+
+/* Przyciski – kształt kamyka zamiast prostokąta */
+.gd-btn { border-radius: var(--ksztalt); padding-inline: 26px; }
+
+/* Słoje wyłaniające się z boków */
+.gd-sloj { position: absolute; z-index: 1; pointer-events: none; background-color: var(--krem); opacity: .2; -webkit-mask: var(--sloj-luk) center / contain no-repeat; mask: var(--sloj-luk) center / contain no-repeat; aspect-ratio: 520 / 533; width: clamp(220px, 30vw, 460px); }
+.gd-sloj-l { left: 0; top: 8%; transform: translateX(-58%) rotate(-14deg); }
+.gd-sloj-p { right: 0; bottom: 18%; transform: translateX(55%) rotate(160deg); }
+.hp-about::before { right: 0; top: 10%; width: clamp(240px, 32vw, 480px); aspect-ratio: 520 / 533; opacity: .22; transform: translateX(52%) rotate(20deg); -webkit-mask-image: var(--sloj-luk); mask-image: var(--sloj-luk); }
+.pg-band { overflow: hidden; }
+.pg-band::before { content: ""; position: absolute; left: 0; top: 50%; width: clamp(110px, 14vw, 200px); aspect-ratio: 260 / 755; background-color: var(--oliwka-ciemna); opacity: .22; transform: translate(-40%, -50%); -webkit-mask: var(--sloj-fala) center / contain no-repeat; mask: var(--sloj-fala) center / contain no-repeat; pointer-events: none; }
+
+/* ---------- Hero strony głównej: samo wideo + fioletowa nakładka ---------- */
+.hp-hero { position: relative; overflow: hidden; min-height: min(820px, 92vh); display: flex; flex-direction: column; justify-content: center; color: var(--krem); }
+.hp-hero .gd-media::after { background: linear-gradient(180deg, rgba(70, 36, 72, .66) 0%, var(--nakladka-fiolet) 45%, rgba(62, 32, 60, .86) 100%); }
+.hp-hero .gd-media video, .hp-hero .gd-media img { filter: saturate(.75); }
+.hp-hero-in { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding-block: var(--space-12) clamp(120px, 13vw, 200px); }
+.hp-hero-title { margin: 0; display: flex; flex-direction: column; align-items: flex-end; width: min(100%, 440px); }
+.hp-hero-title img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 14px rgba(30, 16, 26, .45)); }
+.hp-hero-title span { margin-top: -.25em; margin-right: 4%; font-size: clamp(34px, 4vw, 54px); }
+/* Napisy „odręczne” – do czasu plików od Pawiego: Ojuju w żółci, lekko przekrzywione */
+.gd-reczne { font-family: var(--font-display); font-weight: 600; color: var(--zolc); line-height: 1.05; text-transform: lowercase; }
+.hp-hero-meta { margin: 0 0 var(--space-2); display: flex; flex-direction: column; gap: var(--space-1); font-size: clamp(26px, 3vw, 40px); transform: rotate(-2deg); text-shadow: 0 2px 10px rgba(30, 16, 26, .5); }
+.hp-hero-meta span:last-child { padding-left: 1.4em; }
+.hp-hero-kicker { margin: 0; max-width: 22ch; font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 3vw, 42px); line-height: 1.05; text-wrap: balance; color: var(--ochra); }
+.hp-hero-lead { margin: 0; max-width: 46ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: var(--krem); }
+.hp-hero .hp-countdown { color: var(--krem); }
+.hp-hero .hp-countdown-num { color: var(--ochra); }
+.hp-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+.hp-hero .gd-btn-secondary, .pg-foto .gd-btn-secondary { color: var(--krem); border-color: var(--krem); }
+.hp-hero .gd-btn-secondary:hover, .pg-foto .gd-btn-secondary:hover { background: rgba(237, 227, 181, .15); }
+
+/* Nowe górki: kwiatki + kremowy obrys (PNG z przezroczystością, bez masek) */
+.gd-gorka { position: absolute; inset: auto 0 -1px 0; z-index: 1; height: clamp(120px, 16vw, 250px); pointer-events: none; }
+.gd-gorka::before, .gd-gorka::after { content: ""; position: absolute; bottom: 0; height: 100%; background: center top / 100% auto no-repeat; }
+.gd-gorka::before { left: -5%; aspect-ratio: 1080 / 573; height: 82%; background-image: var(--gorka-kwiatki); transform: scaleX(-1); }
+.gd-gorka::after { right: -3%; aspect-ratio: 1080 / 573; background-image: var(--gorka-kwiatki); }
+.hp-news { z-index: 3; }
+
+/* Podstrony – fioletowa nakładka i nowa górka zamiast starej */
+.pg-hero .gd-media::after { background: linear-gradient(100deg, rgba(67, 40, 58, .85) 0%, var(--nakladka-fiolet) 55%, rgba(67, 40, 58, .35) 100%); }
+.pg-hero::after { right: -3%; bottom: -1px; width: min(520px, 46%); aspect-ratio: 1080 / 573; background: var(--gorka-kwiatki) center top / 100% auto no-repeat; -webkit-mask: none; mask: none; transform: translateY(28%); }
+
+/* ---------- Sekcje ze zdjęciem w tle (zamiast zdjęć w ramkach obok tekstu) ---------- */
+.pg-foto { overflow: hidden; color: var(--krem); padding-block: clamp(96px, 12vw, 170px); }
+.pg-foto > .hp-wrap { position: relative; z-index: 1; }
+.pg-foto .gd-media::after { background: rgba(67, 40, 58, .3); }
+/* ciemniejszy, półprzezroczysty kształt pod tekstem */
+.pg-panel { max-width: 720px; padding: clamp(28px, 4vw, 52px); background: rgba(52, 30, 45, .78); border-radius: 46% 54% 42% 58% / 5% 7% 5% 8%; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.pg-panel .gd-heading { color: var(--ochra); }
+.pg-panel .gd-eyebrow { color: var(--zolc); }
+.pg-panel .gd-ornament { background-color: var(--ochra); }
+.pg-panel .gd-lead, .pg-panel .pg-prose, .pg-panel p { color: var(--krem); }
+.pg-panel .pg-prose strong { color: var(--zolc); }
+.pg-panel .gd-link, .pg-panel a { color: var(--krem); text-decoration-color: var(--ochra); }
+.pg-panel .pg-prose { margin-top: var(--space-6); }
+.pg-foto-podpis { margin: var(--space-4) 0 0; font-family: var(--font-display); font-size: 20px; color: var(--krem); text-shadow: 0 1px 8px rgba(30, 16, 26, .7); }
+.pg-foto .hp-about-body { margin-top: var(--space-6); }
+
+/* ---------- Stopka: zielona górka jako tło ---------- */
+.gd-footer { --korona: max(21.5vw, 240px); padding-top: var(--korona); background:
+  linear-gradient(to bottom, transparent var(--korona), rgba(34, 26, 16, .45) var(--korona)),
+  var(--gorka-trawa) center top / max(100%, 1120px) auto no-repeat,
+  linear-gradient(to bottom, transparent calc(var(--korona) + 80px), #5d5236 calc(var(--korona) + 80px)); }
+.gd-footer-strip { border-right-color: rgba(237, 227, 181, .3); }
+.gd-footer-note { border-top-color: rgba(237, 227, 181, .35); }
+
+@media (max-width: 720px) {
+  .hp-hero { min-height: 0; }
+  .hp-hero-in { padding-top: var(--space-12); }
+  .hp-hero-title { width: min(100%, 340px); }
+  .gd-sloj { width: 220px; opacity: .16; }
+  .pg-panel { border-radius: 26px 18px 24px 16px; padding: var(--space-6) var(--space-4); }
+  .pg-foto { padding-block: var(--space-18); }
+  .pg-panel .gd-section-heading { grid-template-columns: 1fr; }
+  .pg-panel .gd-section-heading .gd-ornament { display: none; }
+  .pg-hero::after { width: 62%; }
+}

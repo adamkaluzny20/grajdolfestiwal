@@ -45,38 +45,32 @@
 
 <main id="tresc">
 
-<!-- Hero wg planszy „zasłona_info_2027” (Canva): lewo – akwarela z logo, miejscem i datą; prawo – papier, słoje, pagórki -->
+<!-- Hero wg uwag Klaudii (12.2026): samo wideo z fioletową nakładką, główne info na wideo, słoje z boków, nowa górka Pawiego -->
 <section class="hp-hero" aria-labelledby="hero-h">
-  <div class="hp-hero-poster">
-    <span class="gd-ornament hp-orn hp-orn-l" aria-hidden="true"></span>
-    <span class="gd-ornament hp-orn hp-orn-r" aria-hidden="true"></span>
+  <!-- Tło: pętla z aftermovie 2025 (assets/video). Na telefonie i przy ograniczonym ruchu – sam kadr. -->
+  <div class="gd-media" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/video/hero-dron.jpg" data-src="assets/video/hero-dron.mp4" data-src-m="assets/video/hero-dron-m.mp4"></video></div>
+  <span class="gd-sloj gd-sloj-l" aria-hidden="true"></span>
+  <span class="gd-sloj gd-sloj-p" aria-hidden="true"></span>
+  <div class="hp-wrap hp-hero-in">
     <h1 class="hp-hero-title" id="hero-h">
-      <img src="assets/img/logo-grajdol.svg" alt="Grajdół" width="776" height="339">
-      <span>festiwal 2027</span>
+      <img src="assets/img/logo-grajdol-pomaranczowe.svg" alt="Grajdół" width="779" height="341">
+      <span class="gd-reczne">festiwal</span>
     </h1>
-    <p class="hp-hero-place"><span>bacówka</span> <span>nad</span> <span>Wierchomlą</span></p>
-    <p class="hp-hero-date">19–22 sierpnia <span>2027</span></p>
-    <span class="gd-ornament gd-ornament-2 hp-orn hp-orn-bl" aria-hidden="true"></span>
-    <span class="gd-ornament gd-ornament-2 hp-orn hp-orn-br" aria-hidden="true"></span>
-  </div>
-  <div class="hp-hero-paper">
-    <!-- Tło: pętla z aftermovie 2025 (assets/video). Na telefonie i przy ograniczonym ruchu – sam kadr. -->
-    <div class="gd-media" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/video/hero-dron.jpg" data-src="assets/video/hero-dron.mp4" data-src-m="assets/video/hero-dron-m.mp4"></video></div>
-    <div class="hp-hero-copy">
-      <p class="hp-hero-kicker" data-cms="hero.haslo">Górskie święto przygody, sztuki i społecznego zaangażowania</p>
-      <!-- Cytat z planszy „zasłona_info_2027” (Canva, folder Grajdół 2027) -->
-      <p class="hp-hero-lead" data-cms="hero.lead">Ulubieni ludzie, muzyka, tańce, harce, figle. Tam, gdzie zawsze – Bacówka nad Wierchomlą.</p>
-      <p class="hp-countdown" data-countdown="2027-08-19T00:00:00+02:00" hidden>
-        <span class="hp-countdown-num" data-countdown-days>…</span>
-        <span data-countdown-label>dni do festiwalu</span>
-      </p>
-      <div class="hp-hero-actions">
-        <a class="gd-btn gd-btn-primary" href="edycja-2027.html#bilety" data-sprzedaz-przycisk>Bilety</a>
-        <a class="gd-btn gd-btn-secondary" href="o-festiwalu.html" data-cms="hero.przycisk">Czym jest Grajdół?</a>
-      </div>
+    <!-- TODO(napisy): podmienić na odręczne napisy Pawiego (PNG/SVG), gdy przyjdą – na razie Ojuju -->
+    <p class="hp-hero-meta gd-reczne"><span>bacówka nad Wierchomlą</span> <span>19–22 sierpnia 2027</span></p>
+    <p class="hp-hero-kicker" data-cms="hero.haslo">Górskie święto przygody, sztuki i społecznego zaangażowania</p>
+    <!-- Cytat z planszy „zasłona_info_2027” (Canva, folder Grajdół 2027) -->
+    <p class="hp-hero-lead" data-cms="hero.lead">Ulubieni ludzie, muzyka, tańce, harce, figle. Tam, gdzie zawsze – Bacówka nad Wierchomlą.</p>
+    <p class="hp-countdown" data-countdown="2027-08-19T00:00:00+02:00" hidden>
+      <span class="hp-countdown-num" data-countdown-days>…</span>
+      <span data-countdown-label>dni do festiwalu</span>
+    </p>
+    <div class="hp-hero-actions">
+      <a class="gd-btn gd-btn-primary" href="edycja-2027.html#bilety" data-sprzedaz-przycisk>Bilety</a>
+      <a class="gd-btn gd-btn-secondary" href="o-festiwalu.html" data-cms="hero.przycisk">Czym jest Grajdół?</a>
     </div>
-    <div class="gd-hills hp-hero-hills" aria-hidden="true"><i class="h-ciemny"></i><i class="h-ochra"></i></div>
   </div>
+  <div class="gd-gorka hp-hero-gorka" aria-hidden="true"></div>
 </section>
 
 <div class="hp-wrap hp-news">
@@ -90,8 +84,10 @@
   </aside>
 </div>
 
-<section class="hp-section hp-about" aria-labelledby="about-h">
+<section class="hp-section pg-foto" aria-labelledby="about-h">
+  <div class="gd-media" aria-hidden="true"><img src="assets/img/foto/2023-spotkanie.jpg" alt="" loading="lazy"></div>
   <div class="hp-wrap">
+    <div class="pg-panel">
     <header class="gd-section-heading">
       <span class="gd-ornament" aria-hidden="true"></span>
       <div>
@@ -103,6 +99,7 @@
     <div class="hp-about-body">
       <p data-makieta="tekst" data-cms="about.akapit">PLACEHOLDER: Grajdół łączy kulturę niezależną, sztukę inspirowaną tradycją, outdoor i aktywizację społeczną. Zaczęło się w czasie pandemii od sceny z palet, kilku zaprzyjaźnionych zespołów i ogniska. Pięć edycji później (2021–2025) wciąż robimy go oddolnie – po godzinach, razem z ludźmi, którzy na niego przyjeżdżają.</p>
       <p data-cms="about.akapit_2"><a class="gd-link" href="o-festiwalu.html">Poznaj naszą historię i to, po co to robimy</a></p>
+    </div>
     </div>
   </div>
 </section>
@@ -251,7 +248,6 @@
 </main>
 
 <!-- @footer -->
-<div class="gd-hills" aria-hidden="true"><i class="h-jasny"></i><i class="h-ciemny"></i><i class="h-ochra"></i></div>
 <footer class="gd-footer">
   <div class="gd-footer-strip" aria-hidden="true"><div class="gd-strip-fill"></div></div>
   <div class="gd-footer-main">
