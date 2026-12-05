@@ -83,6 +83,8 @@ const figmaFixes = `
 .gd-hills .h-jasny { background-image: ${B['pagorek-jasny']}; }
 .gd-hills .h-ochra { background-image: ${B['pagorek-ochra']}; }
 .pg-hero::after { ${noMask} background: ${B['pagorek-ciemny']} center / 100% 100% no-repeat; }
+.figma-wideo { position: absolute; top: 14px; right: 14px; z-index: 3; padding: 5px 10px; border-radius: 999px;
+  background: rgba(20, 12, 20, .78); color: #f6ecd6; font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: .02em; }
 `;
 
 await mkdir(out, { recursive: true });
@@ -94,8 +96,11 @@ for (const page of pages) {
     html = html.replace(m[0], () => `<style>\n${css}\n</style>`);
   }
   if (lorem) html = toLorem(html);
-  // wideo -> kadr (poster) jako zwykły obrazek
-  html = html.replace(/<video[^>]*poster="([^"]+)"[^>]*><\/video>/g, '<img src="$1" alt="">');
+  // wideo -> klatka z tej wersji filmu, którą strona gra przy tej szerokości (pozioma/pionowa) + etykieta
+  html = html.replace(/<video[^>]*data-src="([^"]+)"[^>]*data-src-m="([^"]+)"[^>]*><\/video>/g, (m, src, srcM) => {
+    const film = width <= 720 ? srcM : src;
+    return `<img src="${film.replace(/\.mp4$/, '.jpg')}" alt=""><span class="figma-wideo">▶ wideo w tle · ${film.split('/').pop()}</span>`;
+  });
   // obrazki -> data URI
   for (const m of [...html.matchAll(/src="(assets\/[^"]+)"/g)]) {
     html = html.split(m[0]).join(`src="${await dataUri(m[1])}"`);

@@ -125,4 +125,4 @@ Figma nie obsługuje masek CSS, więc ozdobniki, słoje i pagórki trzeba najpie
 2. Samodzielne strony HTML, z CSS i obrazkami w środku:
    `node tools/inline-for-figma.mjs figma-export 1440`
    Wersja na telefon z lorem ipsum zamiast tekstu opisowego: `node tools/inline-for-figma.mjs figma-export 375 --lorem`
-3. Każdy plik `figma-export/*-1440.html` trzeba wysłać przez import HTML do Figmy. Plik roboczy: Grajdół – strona (Psnli3ScE4hWSxtl7QVTCz). Widoki na telefon wysyłaj z selektorem `body`, żeby ramka miała 375 px, a nie 1280.
+3. Każdy plik `figma-export/*-1440.html` trzeba wysłać przez import HTML do Figmy. Plik roboczy: Grajdół – strona (Psnli3ScE4hWSxtl7QVTCz). Wysyłaj z selektorem `body`, żeby ramka miała szerokość strony (na telefonie 375 px, a nie 1280). Filmy w tle są w Figmie klatką z tej wersji nagrania, która gra przy danej szerokości, z etykietą „▶ wideo w tle · plik.mp4”.
