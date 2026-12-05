@@ -29,8 +29,11 @@ js/main.js             licznik dni do festiwalu + rok w stopce
 assets/img/            grafiki i zdjęcia
 tools/serve.mjs        podgląd lokalny
 tools/sync-partials.mjs  wstawia nagłówek i stopkę do podstron
+tools/build-tresci.mjs  wstawia do stron teksty z content/strony i bilety z content/bilety.json
 tools/build-aktualnosci.mjs  buduje aktualności z wpisów w content/aktualnosci
-content/aktualnosci/   wpisy z panelu Pages CMS (.pages.yml)
+content/strony/        teksty podstron z panelu Pages CMS (.pages.yml)
+content/bilety.json    stan sprzedaży i rodzaje biletów z panelu
+content/aktualnosci/   wpisy z panelu
 aktualnosci/           strony wpisów (budowane, nie edytować)
 BRAKUJE.md             lista brakujących grafik i treści
 ```
@@ -81,7 +84,7 @@ Na stronie nie ma już widocznych oznaczeń wersji roboczej. Teksty tymczasowe m
 - `data-makieta="tekst"` – tekst napisany od zera przez Claude,
 - `data-makieta="parafraza"` – tekst przepisany przez Claude z naszych materiałów (posty o powrocie i o odwołaniu edycji 2026, sprawozdanie z Etnopolski 2025, stara informacja prasowa).
 
-Żeby znaleźć wszystkie, wyszukaj `data-makieta` w plikach `.html` (i `makieta:` w `js/sprzedaz.js`). Po podmianie tekstu usuń atrybut.
+Żeby znaleźć wszystkie, wyszukaj `data-makieta` w plikach `.html` (i `makieta:` w `js/sprzedaz.js`). Po podmianie tekstu usuń atrybut. Panel go nie widzi: po zmianie tekstu w panelu atrybut zostaje w HTML, dopóki ktoś go nie usunie.
 
 ## Podmiana grafik i treści
 
@@ -105,20 +108,31 @@ Artykuły dodaje się w panelu https://app.pagescms.org – bez znajomości kodu
 
 - **Dostęp:** Adam (właściciel repozytorium) loguje się do Pages CMS przez GitHub, instaluje aplikację Pages CMS na repozytorium i zaprasza osoby z zespołu w zakładce **Collaborators**, podając ich e-mail. Zaproszeni nie potrzebują konta na GitHubie.
 - **Pisanie:** Aktualności → nowy wpis: tytuł, data, zajawka, zdjęcie, podpis, treść. Pole „Opublikowany” chowa wpis bez usuwania.
-- **Co się dzieje po zapisie:** wpis trafia do `content/aktualnosci/*.json`, zdjęcia do `assets/img/aktualnosci/`. GitHub Action (`.github/workflows/aktualnosci.yml`) uruchamia `tools/build-aktualnosci.mjs`, który buduje `aktualnosci.html`, `aktualnosci/<adres>.html` i trzy najnowsze wpisy na stronie głównej (między znacznikami `<!-- @aktualnosci -->`). Potem Hostinger pobiera zmiany jak każdy inny commit.
+- **Co się dzieje po zapisie:** wpis trafia do `content/aktualnosci/*.json`, zdjęcia do `assets/img/aktualnosci/`. GitHub Action (`.github/workflows/panel.yml`) uruchamia `tools/build-aktualnosci.mjs`, który buduje `aktualnosci.html`, `aktualnosci/<adres>.html` i trzy najnowsze wpisy na stronie głównej (między znacznikami `<!-- @aktualnosci -->`). Potem Hostinger pobiera zmiany jak każdy inny commit.
 - **Konfiguracja panelu:** `.pages.yml`.
 - **Ręcznie:** `node tools/build-aktualnosci.mjs` (np. po zmianie wyglądu kart).
 - Plików w `aktualnosci/` i sekcji między znacznikami w `index.html` nie edytuje się ręcznie – nadpisze je kolejne budowanie.
 
+## Teksty stron (panel Pages CMS)
+
+Wszystkie teksty podstron – nadtytuły, tytuły, leady, akapity, karty, podpisy zdjęć, przyciski (napis i link), tytuł i opis strony dla Google i Facebooka – edytuje się w panelu w grupie **Strony**. Każda strona to jeden formularz podzielony na sekcje w kolejności takiej jak na stronie. Kalendarium (strona główna) i FAQ (O festiwalu) są listami: wpisy można dodawać, usuwać i przestawiać.
+
+- Dane leżą w `content/strony/<strona>.json`. W HTML każdy edytowalny element ma atrybut `data-cms="sekcja.pole"`, a listy `data-cms-lista="sekcja.lista"`.
+- Po zapisie w panelu GitHub Action uruchamia `tools/build-tresci.mjs`, który wstawia teksty do plików `.html` (zwykły tekst jest escapowany; pola „Treść” i odpowiedzi FAQ przyjmują HTML z edytora, bez skryptów).
+- **Tekstów w elementach z `data-cms` nie poprawia się ręcznie w HTML** – nadpisze je kolejne budowanie. Zmieniaj je w panelu albo w pliku JSON.
+- Poza panelem zostają: logo, data i miejsce w plakacie na górze strony głównej (część grafiki), licznik dni, menu i stopka (`partials/`), zdjęcia i filmy oraz zdania o sprzedaży biletów, które ustawia `js/sprzedaz.js`.
+- **Nowe pole albo sekcja:** dodaj element z `data-cms="sekcja.pole"` w HTML, wartość w `content/strony/<strona>.json` i opis pola w `.pages.yml` (inaczej panel go nie pokaże i przy zapisie usunie z pliku).
+- Ręcznie: `node tools/build-tresci.mjs`.
+
 ## Sprzedaż biletów
 
-Stan sprzedaży na całej stronie zmienia się w jednym miejscu: górny blok `js/sprzedaz.js`.
+Stan sprzedaży na całej stronie zmienia się w panelu: **Bilety i sprzedaż** (`content/bilety.json`). Przy budowaniu `tools/build-tresci.mjs` przepisuje te dane do górnego bloku `js/sprzedaz.js` i do listy biletów widocznej bez JavaScriptu na stronie Edycja 2027.
 
 - `stan: 'wkrotce'` – „bilety już wkrótce”,
 - `stan: 'zapowiedz'` – „sprzedaż rusza 13 grudnia” (data w `dataStartu`),
 - `stan: 'trwa'` + `linkSprzedazy: 'https://…ekobilet…'` – przyciski „Kup bilet” w menu, na stronie głównej i przy każdej puli.
 
-Ceny wpisuje się w `bilety[].cena`, pulę chowa `widoczny: false`.
+Ceny wpisuje się w polu „Cena” przy każdym bilecie, a pulę chowa się, odznaczając pole „Widoczny na stronie”. Uwaga: każdy, kto ma dostęp do panelu, może zmienić ceny i linki do sprzedaży.
 
 ## Tła z filmów i zdjęć
 

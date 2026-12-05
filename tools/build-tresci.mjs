@@ -1,0 +1,174 @@
+// Wstawia teksty z panelu Pages CMS do stron:
+//   - content/strony/<strona>.json → elementy z atrybutem data-cms="sekcja.pole" w <strona>.html,
+//     listy (kalendarium, FAQ) w kontenerach z data-cms-lista, a tytuł i opisy strony do <head>;
+//   - content/bilety.json → blok przełącznika w js/sprzedaz.js i lista biletów bez JS (data-sprzedaz-lista).
+// Uruchamia go GitHub Action po każdym zapisie w panelu. Ręcznie: node tools/build-tresci.mjs
+//
+// Nowe pole: dodaj data-cms="sekcja.pole" w HTML, wartość w content/strony/<strona>.json i opis pola w .pages.yml.
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escAttr = (s) => esc(s).replace(/"/g, '&quot;');
+const get = (o, path) => path.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
+// HTML z edytora (pola „Treść”, odpowiedzi FAQ); zwykły tekst – nawet z nawiasami <> – zawsze jest escapowany.
+const czyHtml = (s) => /<\/?(p|a|strong|em|b|i|u|s|br|span|ul|ol|li|h[1-6]|blockquote)(\s[^>]*)?\/?>/i.test(s);
+let ostrzezenia = 0;
+const uwaga = (m) => { ostrzezenia++; console.warn(`! ${m}`); };
+
+// Treść z edytora: bez skryptów i zdarzeń, linki w stylu strony.
+function bezpieczny(html) {
+  let h = String(html)
+    .replace(/<(script|style|iframe|object|embed)[\s\S]*?<\/\1>/gi, '')
+    .replace(/\son\w+="[^"]*"/gi, '')
+    .replace(/\shref="\s*javascript:[^"]*"/gi, ' href="#"')
+    .replace(/<a (?![^>]*\bclass=)/g, '<a class="gd-link" ');
+  // edytor zapisuje wszystko w jednej linii – bloki w osobnych liniach czyta się łatwiej
+  if (!h.includes('\n')) h = h.replace(/<\/(p|h3|h4|ul|ol|blockquote)>(?=<)/g, '</$1>\n');
+  return h;
+}
+// W akapicie, nagłówku czy pytaniu nie może być drugiego akapitu: zdejmujemy <p>, kolejne łączymy <br>.
+const wJednejLinii = (h) => h.trim().replace(/^<p>/, '').replace(/<\/p>$/, '').replace(/<\/p>\s*<p>/g, '<br>');
+
+// Koniec elementu otwartego w `start` (liczy zagnieżdżone elementy o tej samej nazwie).
+function zakres(html, start) {
+  const otw = html.slice(start).match(/^<([a-zA-Z0-9]+)[^>]*>/);
+  const tag = otw[1].toLowerCase(), openEnd = start + otw[0].length;
+  const re = new RegExp(`<(/?)${tag}(?=[\\s>/])[^>]*>`, 'gi');
+  re.lastIndex = openEnd;
+  let glebokosc = 1, m;
+  while ((m = re.exec(html))) {
+    glebokosc += m[1] ? -1 : 1;
+    if (glebokosc === 0) return { tag, openEnd, closeStart: m.index };
+  }
+  throw new Error(`nie zamknięty <${tag}> @${start}`);
+}
+// Końce linii jak w pliku (na Windowsie git zamienia je na CRLF).
+const jakPlik = (stary, nowy) => (stary.includes('\r\n') ? nowy.replace(/\r?\n/g, '\r\n') : nowy);
+const wciecie = (html, pos) => html.slice(html.lastIndexOf('\n', pos) + 1, pos).match(/^\s*/)[0];
+
+// --- szablony list ------------------------------------------------------------
+const LISTY = {
+  faq: (items, i) => items.map((f) =>
+    `${i}<details class="gd-faq"><summary>${esc(f.pytanie)}</summary>${blok(f.odpowiedz)}</details>`).join('\n'),
+  kalendarium: (items, i) => items.map((e) => {
+    const tagi = (e.etykiety || []).filter(Boolean).map((t) => `<span class="gd-tag${e.wyrozniony ? ' gd-tag-accent' : ''}">${esc(t)}</span>`).join('');
+    return `${i}<article class="gd-event">
+${i}  <div class="gd-event-date"><b>${esc(e.dzien)}</b><span>${esc(e.miesiac)}</span></div>
+${i}  <div class="gd-event-body">
+${tagi ? `${i}    <div class="gd-row">${tagi}</div>\n` : ''}${i}    <h3>${esc(e.tytul)}</h3>
+${e.opis ? `${i}    <p class="gd-event-meta">${esc(e.opis)}</p>\n` : ''}${i}  </div>
+${i}</article>`;
+  }).join('\n'),
+};
+// Odpowiedź z edytora: jeden akapit → <p>…</p>, kilka → jak w edytorze.
+function blok(v) {
+  const s = String(v ?? '');
+  if (!czyHtml(s)) return `<p>${esc(s)}</p>`;
+  const h = bezpieczny(s).trim();
+  const akapity = (h.match(/<p[\s>]/g) || []).length;
+  if (akapity === 0) return `<p>${h}</p>`;
+  return akapity === 1 && /^<p>[\s\S]*<\/p>$/.test(h) ? h : h.replace(/\n/g, '');
+}
+
+// --- strony ------------------------------------------------------------------------
+function wypelnij(html, dane, strona) {
+  // od końca, żeby pozycje się nie przesuwały
+  const miejsca = [...html.matchAll(/<[a-zA-Z0-9]+\s[^>]*?\sdata-cms(-lista)?="([^"]+)"[^>]*>/g)].reverse();
+  for (const m of miejsca) {
+    const [otwarcie, lista, klucz] = m;
+    const v = get(dane, klucz);
+    if (v === undefined) { uwaga(`${strona}: brak „${klucz}” w content/strony/${strona}.json`); continue; }
+    const { tag, openEnd, closeStart } = zakres(html, m.index);
+    let nowyOtw = otwarcie, srodek;
+    if (lista) {
+      const i = wciecie(html, m.index);
+      srodek = `\n${LISTY[klucz.split('.').pop()](v || [], i + '  ')}\n${i}`;
+    } else if (v && typeof v === 'object') { // przycisk: napis + link
+      srodek = esc(v.tekst);
+      if (v.link) nowyOtw = otwarcie.replace(/\shref="[^"]*"/, ` href="${escAttr(v.link)}"`);
+    } else if (czyHtml(String(v))) {
+      srodek = tag === 'div' ? bezpieczny(v) : wJednejLinii(bezpieczny(v));
+    } else {
+      srodek = esc(v);
+    }
+    html = html.slice(0, m.index) + nowyOtw + srodek + html.slice(closeStart);
+  }
+  // tytuł i opisy w <head>
+  const s = dane.strona || {};
+  const podmien = (re, wartosc) => { if (wartosc != null) html = html.replace(re, (all, a, b) => `${a}${escAttr(wartosc)}${b}`); };
+  podmien(/(<title>)[^<]*(<\/title>)/, s.tytul);
+  podmien(/(<meta name="description" content=")[^"]*(">)/, s.opis);
+  podmien(/(<meta property="og:title" content=")[^"]*(">)/, s.tytul_udostepnienia);
+  podmien(/(<meta property="og:description" content=")[^"]*(">)/, s.opis_udostepnienia);
+  return html;
+}
+
+// --- bilety --------------------------------------------------------------------------
+async function bilety() {
+  let B;
+  try { B = JSON.parse(await readFile(join(root, 'content/bilety.json'), 'utf8')); } catch { return; }
+  const J = (s) => JSON.stringify(s ?? '');
+  const lista = (B.bilety || []).map((b) => `    { nazwa: ${J(b.nazwa)}, opis: ${J(b.opis)}, cena: ${J(b.cena)}, link: ${J(b.link)}, widoczny: ${b.widoczny !== false}${b.makieta ? `, makieta: ${J(b.makieta)}` : ''} },`).join('\n');
+  const konfig = `window.GRAJDOL_SPRZEDAZ = {
+  // Ten blok nadpisuje tools/build-tresci.mjs danymi z content/bilety.json (panel: „Bilety i sprzedaż”).
+  // 'wkrotce'   – sprzedaż jeszcze nie ruszyła, bez daty
+  // 'zapowiedz' – znamy datę startu (wpisz ją niżej w dataStartu)
+  // 'trwa'      – sprzedaż ruszyła: przyciski prowadzą do ekobiletu
+  stan: ${J(B.stan || 'wkrotce')},
+
+  // np. '13 grudnia' – pokazywane w stanie 'zapowiedz'
+  dataStartu: ${J(B.dataStartu)},
+
+  // Link do wydarzenia „Grajdół 2027” na ekobilet.pl (wymagany w stanie 'trwa')
+  linkSprzedazy: ${J(B.linkSprzedazy)},
+
+  // Rodzaje biletów. cena: np. "250 zł" (puste = „wkrótce”).
+  // link: osobny link do danej puli (puste = linkSprzedazy). widoczny: false chowa bilet.
+  // makieta: "tekst" lub "parafraza" – opis tymczasowy, do podmiany (niewidoczny znacznik data-makieta).
+  bilety: [
+${lista}
+  ],
+};
+`;
+  const p = join(root, 'js/sprzedaz.js');
+  const js = await readFile(p, 'utf8');
+  const a = js.indexOf('window.GRAJDOL_SPRZEDAZ = {'), b = js.indexOf('/* ===================== koniec przełącznika');
+  if (a < 0 || b < 0) uwaga('js/sprzedaz.js: brak bloku przełącznika');
+  else await writeFile(p, jakPlik(js, js.slice(0, a) + konfig + js.slice(b)));
+
+  // lista biletów widoczna bez JavaScriptu – tak samo jak buduje ją sprzedaz.js
+  const trwa = B.stan === 'trwa' && !!B.linkSprzedazy;
+  const cena = (b) => (trwa ? b.cena || 'sprawdź cenę' : B.stan === 'zapowiedz' ? `od ${B.dataStartu}` : 'wkrótce');
+  for (const f of ['edycja-2027.html']) {
+    const fp = join(root, f);
+    let html = await readFile(fp, 'utf8');
+    const m = html.match(/<ul[^>]*data-sprzedaz-lista[^>]*>/);
+    if (!m) continue;
+    const { closeStart } = zakres(html, m.index);
+    const i = wciecie(html, m.index) + '  ';
+    const li = (B.bilety || []).filter((b) => b.widoczny !== false).map((b) =>
+      `${i}<li class="pg-ticket"><h3>${esc(b.nazwa)}</h3><p${b.makieta ? ` data-makieta="${escAttr(b.makieta)}"` : ''}>${esc(b.opis)}</p><span class="pg-ticket-price">${esc(cena(b))}</span>${trwa ? `<a class="gd-btn gd-btn-band" href="${escAttr(b.link || B.linkSprzedazy)}">Kup</a>` : ''}</li>`).join('\n');
+    html = html.slice(0, m.index + m[0].length) + `\n${li}\n${wciecie(html, m.index)}` + html.slice(closeStart);
+    await writeFile(fp, jakPlik(html, html));
+  }
+  console.log('✓ bilety (js/sprzedaz.js, edycja-2027.html)');
+}
+
+// --- start ------------------------------------------------------------------------------
+const pliki = (await readdir(join(root, 'content/strony')).catch(() => [])).filter((f) => f.endsWith('.json'));
+for (const f of pliki) {
+  const strona = f.replace(/\.json$/, '');
+  let dane;
+  try { dane = JSON.parse(await readFile(join(root, 'content/strony', f), 'utf8')); } catch (e) { uwaga(`${f}: zły plik (${e.message})`); continue; }
+  const p = join(root, `${strona}.html`);
+  const html = await readFile(p, 'utf8').catch(() => null);
+  if (html == null) { uwaga(`${f}: nie ma strony ${strona}.html`); continue; }
+  const nowy = jakPlik(html, wypelnij(html, dane, strona));
+  if (nowy !== html) await writeFile(p, nowy);
+  console.log(`✓ ${strona}.html${nowy === html ? ' (bez zmian)' : ''}`);
+}
+await bilety();
+if (ostrzezenia) console.warn(`${ostrzezenia} ostrzeżeń`);

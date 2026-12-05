@@ -1,0 +1,77 @@
+{
+  "strona": {
+    "tytul": "Poznaj nas – Grajdół Festiwal",
+    "opis": "Kto robi Grajdół: Fundacja KarpatArt, ekipa organizatorów i załoga. Co jeszcze robimy między festiwalami: Grajdołki, zloty, warsztaty, Sztuka Wędrówki.",
+    "tytul_udostepnienia": "Poznaj ekipę Grajdołu"
+  },
+  "hero": {
+    "nadtytul": "Poznaj nas",
+    "tytul": "kto robi grajdół",
+    "akapit": "Grupa przyjaciół, która nie wyobraża sobie życia bez działania – i ludzie, którzy z widzów stali się współtwórcami."
+  },
+  "fundacja": {
+    "nadtytul": "Organizator",
+    "tytul": "fundacja karpatart",
+    "tresc": "\r\n        <p>Grajdół organizuje Fundacja KarpatArt z Nowego Sącza – wspólnota ludzi, którzy nie wyobrażają sobie życia bez działania.</p>\r\n        <p data-makieta=\"tekst\">Poza festiwalem fundacja prowadzi warsztaty, koncerty i projekty edukacyjne w Beskidzie Sądeckim i nie tylko.</p>\r\n        <p><a class=\"gd-link\" href=\"https://karpatart.org\">Strona Fundacji KarpatArt</a></p>\r\n      ",
+    "podpis": "Ekipa Grajdołu"
+  },
+  "ekipa": {
+    "nadtytul": "Ekipa organizatorów",
+    "tytul": "ludzie od działek",
+    "lead": "Każdy z nas opiekuje się swoją działką – od programu muzycznego po budowę scen.",
+    "osoba": {
+      "tytul": "[imię]",
+      "opis": "[działka]"
+    },
+    "osoba_2": {
+      "tytul": "[imię]",
+      "opis": "[działka]"
+    },
+    "osoba_3": {
+      "tytul": "[imię]",
+      "opis": "[działka]"
+    },
+    "osoba_4": {
+      "tytul": "[imię]",
+      "opis": "[działka]"
+    }
+  },
+  "zaloga": {
+    "nadtytul": "Załoga",
+    "tytul": "bez was by nie było",
+    "tresc": "\r\n      <p data-makieta=\"tekst\">Wolontariusze budują z nami sceny, prowadzą bramki, dbają o gości i artystów. Wielu z nich zaczynało jako uczestnicy, a dziś współtworzy festiwal razem z nami.</p>\r\n      <p>Chcesz dołączyć? Rekrutację na Grajdół 2027 ruszamy od nowego roku.</p>\r\n    ",
+    "przycisk": {
+      "tekst": "Zostań wolontariuszem",
+      "link": "dzialaj-z-nami.html#wolontariat"
+    }
+  },
+  "inne": {
+    "nadtytul": "Inne projekty",
+    "tytul": "między festiwalami",
+    "lead": "Grajdół to nie tylko cztery dni w sierpniu. Spotykamy się przez cały rok – w górach i w miastach.",
+    "karta": {
+      "tytul": "grajdołki",
+      "opis": "Koncerty w mieście i w górach. Grajdołek Świąteczny w krakowskim Klubie RE to już tradycja."
+    },
+    "karta_2": {
+      "tytul": "grajdołowa wigilia",
+      "opis": "Wspólny stół, kolędy, warsztaty i rozmowy. Bez pośpiechu i bez 127 dań na stole."
+    },
+    "karta_3": {
+      "tytul": "pofolkuj sobie",
+      "opis": "Otwarte spotkania z muzyką tradycyjną w krakowskiej ŻyWej Pracowni."
+    },
+    "karta_4": {
+      "tytul": "luźne zloty",
+      "opis": "Nieformalne spotkania przyjaciół Grajdołu – natura, odpoczynek i wspólne zachody słońca."
+    },
+    "karta_5": {
+      "tytul": "zielona szkoła",
+      "opis": "Czterodniowy wyjazd w góry dla dorosłych: odpoczynek, ruch, warsztaty i spotkania w Bacówce nad Wierchomlą."
+    },
+    "karta_6": {
+      "tytul": "sztuka wędrówki",
+      "opis": "Warsztaty i instalacje inspirowane dziedzictwem Doliny Popradu i Beskidu Sądeckiego."
+    }
+  }
+}

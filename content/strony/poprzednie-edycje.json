@@ -1,0 +1,47 @@
+{
+  "strona": {
+    "tytul": "Poprzednie edycje – Grajdół Festiwal",
+    "opis": "Pięć edycji Grajdołu: od sceny z palet w 2021 roku do ponad 600 osób przy Bacówce nad Wierchomlą w 2025. Zdjęcia i line-upy.",
+    "tytul_udostepnienia": "Poprzednie edycje Grajdołu"
+  },
+  "hero": {
+    "nadtytul": "Poprzednie edycje",
+    "tytul": "tak było",
+    "akapit": "Pięć edycji, na każdej więcej ludzi, więcej muzyki i więcej pomysłów."
+  },
+  "tl": {
+    "nadtytul": "Edycja po edycji",
+    "tytul": "od ogniska do dwóch scen",
+    "edycja": {
+      "rok": "2025",
+      "tytul": "5. edycja · 12–15 czerwca · Bacówka nad Wierchomlą",
+      "opis": "Ponad 600 osób na górze i 16 zespołów na dwóch scenach – z Polski, Litwy, Ukrainy, Węgier i Estonii. Do tego warsztaty, spotkania i strefa dla dzieci.",
+      "sklad": "Zagrali m.in.: Dikanda · Kirszenbaum · Girių Dvasios & Marushka · Gordiy Starukh · Sw@da x Niczos · Rézeleje Fanfárosok · Mando Trio · Chrust · Furda · Morye · Sviatyj · Karakal · Surtarang · Ramzi Atta · Traszno · Błękitno"
+    },
+    "edycja_2": {
+      "rok": "2024",
+      "tytul": "4. edycja · czerwiec 2024 · Wierchomla",
+      "opis": "[co wyróżniało tę edycję]"
+    },
+    "edycja_3": {
+      "rok": "2023",
+      "tytul": "3. edycja · czerwiec 2023 · Wierchomla",
+      "opis": "[co wyróżniało tę edycję]"
+    },
+    "edycja_4": {
+      "rok": "2022",
+      "tytul": "2. edycja · czerwiec 2022 · Magóry",
+      "opis": "Koncerty, spotkania literackie i warsztaty w atmosferze górskiego pikniku z przyjaciółmi, z panoramą Tatr w tle."
+    },
+    "edycja_5": {
+      "rok": "2021",
+      "tytul": "1. edycja · wrzesień 2021 · Magóry",
+      "opis": "Scena z palet, kilka zaprzyjaźnionych folkowych zespołów, ognisko i grupa przyjaciół. Tak się zaczęło."
+    },
+    "uwaga": "W 2026 roku Grajdół zrobił sobie przerwę. W 2027 wracamy z szóstą edycją."
+  },
+  "gal": {
+    "nadtytul": "Galeria",
+    "tytul": "zdjęcia"
+  }
+}

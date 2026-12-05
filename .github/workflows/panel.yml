@@ -1,6 +1,6 @@
-# Po każdym zapisie w panelu Pages CMS (commit w content/) buduje strony aktualności
-# i dopisuje je do repozytorium. Hostinger pobiera wynik tak jak każdą inną zmianę.
-name: Aktualności
+# Po każdym zapisie w panelu Pages CMS (commit w content/) wstawia teksty do stron,
+# buduje aktualności i dopisuje wynik do repozytorium. Hostinger pobiera go jak każdą inną zmianę.
+name: Treści z panelu
 
 on:
   push:
@@ -9,6 +9,7 @@ on:
       - 'content/**'
       - 'assets/img/aktualnosci/**'
       - 'partials/**'
+      - 'tools/build-tresci.mjs'
       - 'tools/build-aktualnosci.mjs'
   workflow_dispatch:
 
@@ -16,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: aktualnosci
+  group: panel
   cancel-in-progress: false
 
 jobs:
@@ -27,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Teksty stron i bilety
+        run: node tools/build-tresci.mjs
       - name: Nagłówek i stopka na wszystkich stronach
         run: node tools/sync-partials.mjs
       - name: Strony aktualności
@@ -35,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add -A -- '*.html' aktualnosci
+          git add -A -- '*.html' aktualnosci js/sprzedaz.js
           if git diff --cached --quiet; then echo "Bez zmian"; exit 0; fi
-          git commit -m "Aktualności: przebudowa stron"
+          git commit -m "Treści z panelu: przebudowa stron"
           git push

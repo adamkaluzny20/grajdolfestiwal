@@ -1,0 +1,47 @@
+{
+  "stan": "wkrotce",
+  "dataStartu": "13 grudnia",
+  "linkSprzedazy": "",
+  "bilety": [
+    {
+      "nazwa": "pierwsza pula",
+      "opis": "Dla Grajdołowych wyjadaczy.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": "parafraza"
+    },
+    {
+      "nazwa": "karnet",
+      "opis": "Cały festiwal, w cenie nocleg na polu namiotowym przy Bacówce.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": ""
+    },
+    {
+      "nazwa": "bilet jednodniowy",
+      "opis": "Wstęp na jeden dzień festiwalu.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": "tekst"
+    },
+    {
+      "nazwa": "bilet wieloosobowy",
+      "opis": "Jeden bilet dla kilku osób.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": "tekst"
+    },
+    {
+      "nazwa": "bilet ulgowy",
+      "opis": "Dla dzieci i młodzieży.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": ""
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 # Panel treści Pages CMS (https://app.pagescms.org). Zespół loguje się linkiem z zaproszenia e-mailowego.
-# Każdy zapis w panelu to commit w tym repozytorium. Strony aktualności buduje potem
-# GitHub Action (.github/workflows/aktualnosci.yml → tools/build-aktualnosci.mjs).
+# Każdy zapis w panelu to commit w tym repozytorium. Strony buduje potem GitHub Action
+# (.github/workflows/panel.yml → tools/build-tresci.mjs i tools/build-aktualnosci.mjs).
+# Grupa „Strony” odpowiada atrybutom data-cms w plikach .html – nowe pole trzeba dodać w obu miejscach.
 media:
   input: assets/img/aktualnosci
   output: /assets/img/aktualnosci
@@ -42,3 +43,1217 @@ content:
         label: Opublikowany (odznacz, żeby schować wpis ze strony)
         type: boolean
         default: true
+
+  # --- Teksty stron (wygenerowane przy migracji; pola odpowiadają atrybutom data-cms w plikach .html) ---
+  - name: bilety
+    label: 'Bilety i sprzedaż'
+    type: file
+    path: 'content/bilety.json'
+    format: json
+    fields:
+      - name: stan
+        label: 'Stan sprzedaży'
+        type: select
+        options:
+          values:
+            - value: wkrotce
+              label: 'Wkrótce – bez daty'
+            - value: zapowiedz
+              label: 'Zapowiedź – znamy datę startu'
+            - value: trwa
+              label: 'Trwa – przyciski prowadzą do ekobiletu'
+      - name: dataStartu
+        label: 'Data startu sprzedaży (np. 13 grudnia) – pokazywana w stanie „Zapowiedź”'
+        type: string
+      - name: linkSprzedazy
+        label: 'Link do wydarzenia na ekobilet.pl (wymagany w stanie „Trwa”)'
+        type: string
+      - name: bilety
+        label: 'Rodzaje biletów'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{nazwa} {cena}'
+        fields:
+          - name: nazwa
+            label: Nazwa
+            type: string
+          - name: opis
+            label: Opis
+            type: string
+          - name: cena
+            label: 'Cena (np. 250 zł; puste = „wkrótce”)'
+            type: string
+          - name: link
+            label: 'Osobny link do tej puli (puste = link główny)'
+            type: string
+          - name: widoczny
+            label: 'Widoczny na stronie'
+            type: boolean
+            default: true
+          - name: makieta
+            label: 'Znacznik tekstu tymczasowego'
+            type: string
+            hidden: true
+  - name: strony
+    label: Strony
+    type: group
+    items:
+      - name: strona_index
+        label: 'Strona główna'
+        type: file
+        path: 'content/strony/index.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+              - name: opis_udostepnienia
+                label: 'Opis podglądu linku'
+                type: text
+          - name: hero
+            label: 'Nagłówek strony (festiwal 2027)'
+            type: object
+            fields:
+              - name: haslo
+                label: 'Hasło (duży napis)'
+                type: string
+              - name: lead
+                label: 'Lead (zdanie pod tytułem)'
+                type: text
+              - name: przycisk
+                label: Przycisk
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+          - name: about
+            label: 'O festiwalu'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: lead
+                label: 'Lead (zdanie pod tytułem)'
+                type: text
+              - name: akapit
+                label: Akapit
+                type: text
+              - name: akapit_2
+                label: 'Akapit 2'
+                type: rich-text
+                options:
+                  format: html
+          - name: y27
+            label: 'Edycja 2027'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: karta
+                label: Karta
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_2
+                label: 'Karta 2'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_3
+                label: 'Karta 3'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_4
+                label: 'Karta 4'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: przycisk
+                label: Przycisk
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+          - name: cal
+            label: Kalendarium
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: lead
+                label: 'Lead (zdanie pod tytułem)'
+                type: text
+              - name: kalendarium
+                label: Wydarzenia
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{dzien} {miesiac} – {tytul}'
+                fields:
+                  - name: dzien
+                    label: 'Dzień (duża liczba, np. 19 albo XI)'
+                    type: string
+                  - name: miesiac
+                    label: 'Miesiąc (mały napis pod liczbą, np. grudnia)'
+                    type: string
+                  - name: etykiety
+                    label: 'Etykiety (np. bilety, grajdołek)'
+                    type: string
+                    list: true
+                  - name: wyrozniony
+                    label: 'Wyróżnione kolorem (sam festiwal)'
+                    type: boolean
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: 'Opis (miejsce, godzina)'
+                    type: text
+          - name: past
+            label: 'Poprzednie edycje'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: lead
+                label: 'Lead (zdanie pod tytułem)'
+                type: text
+              - name: pozycja
+                label: Pozycja
+                type: object
+                fields:
+                  - name: nazwa
+                    label: Nazwa
+                    type: string
+                  - name: wartosc
+                    label: 'Wartość'
+                    type: text
+              - name: pozycja_2
+                label: 'Pozycja 2'
+                type: object
+                fields:
+                  - name: nazwa
+                    label: Nazwa
+                    type: string
+                  - name: wartosc
+                    label: 'Wartość'
+                    type: text
+              - name: pozycja_3
+                label: 'Pozycja 3'
+                type: object
+                fields:
+                  - name: nazwa
+                    label: Nazwa
+                    type: string
+                  - name: wartosc
+                    label: 'Wartość'
+                    type: text
+              - name: przycisk
+                label: Przycisk
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+          - name: na_biezaco
+            label: 'bądź na bieżąco'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: Akapit
+                type: text
+              - name: przycisk
+                label: Przycisk
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+              - name: przycisk_2
+                label: 'Przycisk 2'
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+              - name: przycisk_3
+                label: 'Przycisk 3'
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+              - name: tytul_2
+                label: 'Tytuł 2'
+                type: string
+              - name: pozycja
+                label: Pozycja
+                type: object
+                fields:
+                  - name: nazwa
+                    label: Nazwa
+                    type: string
+                  - name: wartosc
+                    label: 'Wartość'
+                    type: rich-text
+                    options:
+                      format: html
+              - name: pozycja_2
+                label: 'Pozycja 2'
+                type: object
+                fields:
+                  - name: nazwa
+                    label: Nazwa
+                    type: string
+                  - name: wartosc
+                    label: 'Wartość'
+                    type: rich-text
+                    options:
+                      format: html
+      - name: strona_o_festiwalu
+        label: 'O festiwalu'
+        type: file
+        path: 'content/strony/o-festiwalu.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony (czym jest grajdół?)'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: Akapit
+                type: text
+          - name: historia
+            label: 'Skąd się wziął'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: tresc
+                label: 'Treść'
+                type: rich-text
+                options:
+                  format: html
+              - name: podpis
+                label: 'Podpis zdjęcia'
+                type: string
+          - name: czemu
+            label: 'Czemu to robimy'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: tresc
+                label: 'Treść'
+                type: rich-text
+                options:
+                  format: html
+              - name: karta
+                label: Karta
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_2
+                label: 'Karta 2'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_3
+                label: 'Karta 3'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+          - name: jak
+            label: 'Jak to robimy'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: tresc
+                label: 'Treść'
+                type: rich-text
+                options:
+                  format: html
+              - name: przycisk
+                label: Przycisk
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+          - name: faq
+            label: FAQ
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: faq
+                label: 'Pytania i odpowiedzi'
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{index}. {pytanie}'
+                fields:
+                  - name: pytanie
+                    label: Pytanie
+                    type: string
+                  - name: odpowiedz
+                    label: 'Odpowiedź'
+                    type: rich-text
+                    options:
+                      format: html
+      - name: strona_edycja_2027
+        label: 'Edycja 2027'
+        type: file
+        path: 'content/strony/edycja-2027.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony (grajdół 2027)'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: Akapit
+                type: text
+          - name: kiedy_gdzie
+            label: 'Jak, gdzie, kiedy'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: tresc
+                label: 'Treść'
+                type: rich-text
+                options:
+                  format: html
+              - name: podpis
+                label: 'Podpis zdjęcia'
+                type: string
+          - name: idea
+            label: 'Idea i podejście'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: lead
+                label: 'Lead (zdanie pod tytułem)'
+                type: text
+              - name: tresc
+                label: 'Treść'
+                type: rich-text
+                options:
+                  format: html
+              - name: karta
+                label: Karta
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_2
+                label: 'Karta 2'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_3
+                label: 'Karta 3'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_4
+                label: 'Karta 4'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+          - name: program
+            label: Program
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: lead
+                label: 'Lead (zdanie pod tytułem)'
+                type: text
+              - name: karta
+                label: Karta
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_2
+                label: 'Karta 2'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_3
+                label: 'Karta 3'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: przycisk
+                label: Przycisk
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+          - name: bilety
+            label: Bilety
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+      - name: strona_poprzednie_edycje
+        label: 'Poprzednie edycje'
+        type: file
+        path: 'content/strony/poprzednie-edycje.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony (tak było)'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: Akapit
+                type: text
+          - name: tl
+            label: 'Edycja po edycji'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: edycja
+                label: Edycja
+                type: object
+                fields:
+                  - name: rok
+                    label: Rok
+                    type: string
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+                  - name: sklad
+                    label: 'Skład (line-up)'
+                    type: text
+              - name: edycja_2
+                label: 'Edycja 2'
+                type: object
+                fields:
+                  - name: rok
+                    label: Rok
+                    type: string
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: edycja_3
+                label: 'Edycja 3'
+                type: object
+                fields:
+                  - name: rok
+                    label: Rok
+                    type: string
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: edycja_4
+                label: 'Edycja 4'
+                type: object
+                fields:
+                  - name: rok
+                    label: Rok
+                    type: string
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: edycja_5
+                label: 'Edycja 5'
+                type: object
+                fields:
+                  - name: rok
+                    label: Rok
+                    type: string
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: uwaga
+                label: Dopisek
+                type: text
+          - name: gal
+            label: Galeria
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+      - name: strona_poznaj_nas
+        label: 'Poznaj nas'
+        type: file
+        path: 'content/strony/poznaj-nas.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony (kto robi grajdół)'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: Akapit
+                type: text
+          - name: fundacja
+            label: Organizator
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: tresc
+                label: 'Treść'
+                type: rich-text
+                options:
+                  format: html
+              - name: podpis
+                label: 'Podpis zdjęcia'
+                type: string
+          - name: ekipa
+            label: 'Ekipa organizatorów'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: lead
+                label: 'Lead (zdanie pod tytułem)'
+                type: text
+              - name: osoba
+                label: Osoba
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: osoba_2
+                label: 'Osoba 2'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: osoba_3
+                label: 'Osoba 3'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: osoba_4
+                label: 'Osoba 4'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+          - name: zaloga
+            label: 'Załoga'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: tresc
+                label: 'Treść'
+                type: rich-text
+                options:
+                  format: html
+              - name: przycisk
+                label: Przycisk
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+          - name: inne
+            label: 'Inne projekty'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: lead
+                label: 'Lead (zdanie pod tytułem)'
+                type: text
+              - name: karta
+                label: Karta
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_2
+                label: 'Karta 2'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_3
+                label: 'Karta 3'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_4
+                label: 'Karta 4'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_5
+                label: 'Karta 5'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_6
+                label: 'Karta 6'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+      - name: strona_dzialaj_z_nami
+        label: 'Działaj z nami'
+        type: file
+        path: 'content/strony/dzialaj-z-nami.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony (grajdół to inicjatywa otwarta)'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: Akapit
+                type: rich-text
+                options:
+                  format: html
+          - name: praca
+            label: 'Jak wygląda nasza praca'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: tresc
+                label: 'Treść'
+                type: rich-text
+                options:
+                  format: html
+          - name: wolontariat
+            label: Wolontariat
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: lead
+                label: 'Lead (zdanie pod tytułem)'
+                type: text
+              - name: karta
+                label: Karta
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+                  - name: etykieta
+                    label: Etykieta
+                    type: string
+              - name: karta_2
+                label: 'Karta 2'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+                  - name: etykieta
+                    label: Etykieta
+                    type: string
+              - name: przycisk
+                label: Przycisk
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+          - name: wspoltworcy
+            label: 'Nabory współtwórców'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: lead
+                label: 'Lead (zdanie pod tytułem)'
+                type: text
+              - name: karta
+                label: Karta
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+                  - name: etykieta
+                    label: Etykieta
+                    type: string
+              - name: karta_2
+                label: 'Karta 2'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+                  - name: etykieta
+                    label: Etykieta
+                    type: string
+              - name: karta_3
+                label: 'Karta 3'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+                  - name: etykieta
+                    label: Etykieta
+                    type: string
+              - name: karta_4
+                label: 'Karta 4'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+                  - name: etykieta
+                    label: Etykieta
+                    type: string
+          - name: wspolpraca
+            label: 'Współpraca'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: lead
+                label: 'Lead (zdanie pod tytułem)'
+                type: text
+              - name: przycisk
+                label: Przycisk
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+          - name: wesprzyj
+            label: 'Wesprzyj nas'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: karta
+                label: Karta
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+                  - name: przycisk
+                    label: Przycisk
+                    type: object
+                    fields:
+                      - name: tekst
+                        label: Napis
+                        type: string
+                      - name: link
+                        label: 'Link (adres strony albo #kotwica)'
+                        type: string
+              - name: karta_2
+                label: 'Karta 2'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text
+              - name: karta_3
+                label: 'Karta 3'
+                type: object
+                fields:
+                  - name: tytul
+                    label: 'Tytuł'
+                    type: string
+                  - name: opis
+                    label: Opis
+                    type: text

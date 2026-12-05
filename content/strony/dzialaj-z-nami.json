@@ -1,0 +1,90 @@
+{
+  "strona": {
+    "tytul": "Działaj z nami – Grajdół Festiwal",
+    "opis": "Jak możesz współtworzyć Grajdół: wolontariat, nabory dla artystów i warsztatowców, współpraca dla firm i instytucji, darowizny i pomoc rzeczowa.",
+    "tytul_udostepnienia": "Działaj z nami – Grajdół"
+  },
+  "hero": {
+    "nadtytul": "Działaj z nami",
+    "tytul": "grajdół to inicjatywa otwarta",
+    "akapit": "Grajdół nie odbędzie się bez magicznego składnika „X” – czyli Was. <span data-makieta=\"tekst\">Zobacz, jak możesz go z nami współtworzyć.</span>"
+  },
+  "praca": {
+    "nadtytul": "Jak wygląda nasza praca",
+    "tytul": "cały rok, po godzinach",
+    "tresc": "\r\n      <p data-makieta=\"tekst\">Grajdół robimy społecznie, obok naszych prac i studiów. Przygotowania zaczynają się latem, rok przed festiwalem: harmonogram, spotkania zespołów, jesienny zjazd ekipy, budżet, nabory. Wiosną zamówienia i projekty, latem budowa scen, a po festiwalu – rozbiórka i rozliczenia.</p>\r\n      <h3>czemu potrzebujemy wsparcia</h3>\r\n      <p data-makieta=\"parafraza\">Chcemy, żeby Grajdół był dostępny cenowo, uczciwie płacił artystom, zachował kameralny klimat, był bezpieczny i został w miejscu, z którym się zrośliśmy. Wszystkie nasze wyliczenia prowadzą do jednego wniosku: taka impreza nie zarobi na siebie samymi biletami. Przez pierwsze edycje dokładaliśmy do niej z własnych, studenckich kieszeni.</p>\r\n      <p data-makieta=\"parafraza\">Dlatego stawiamy na wiele „nóg”: dotacje, współpracę z partnerami, sprzedaż na festiwalu – i przede wszystkim na społeczność, która widzi w tym wartość.</p>\r\n    "
+  },
+  "wolontariat": {
+    "nadtytul": "Wolontariat",
+    "tytul": "dołącz do załogi",
+    "lead": "Pisało do nas już wiele osób – dziękujemy! Rekrutację wolontariuszy na Grajdół 2027 ruszamy od nowego roku.",
+    "karta": {
+      "tytul": "wolontariat stały",
+      "opis": "Dołączasz do ekipy na dłużej i bierzesz pod opiekę kawałek jednej z działek: program, stoiska, budowę, scenografię, merch albo wolontariat.",
+      "etykieta": "zapisy od nowego roku"
+    },
+    "karta_2": {
+      "tytul": "wolontariat akcyjny",
+      "opis": "Pomagasz przy samym festiwalu albo przy jednym z naszych wydarzeń w ciągu roku. Wolontariusze mają wstęp na festiwal.",
+      "etykieta": "zapisy od nowego roku"
+    },
+    "przycisk": {
+      "tekst": "Daj mi znać o starcie zapisów",
+      "link": "https://linktr.ee/grajdol.karpatart"
+    }
+  },
+  "wspoltworcy": {
+    "nadtytul": "Nabory współtwórców",
+    "tytul": "zagraj, poprowadź, wystaw",
+    "lead": "Sukcesywnie będziemy zapraszać do współtworzenia kolejnych obszarów festiwalu. Pierwsze nabory opublikujemy na przełomie listopada i grudnia, zaczynając od muzycznego.",
+    "karta": {
+      "tytul": "muzyka",
+      "opis": "Dla zespołów grających muzykę inspirowaną tradycją – z Polski i z zagranicy.",
+      "etykieta": "pierwszy nabór"
+    },
+    "karta_2": {
+      "tytul": "warsztaty i spotkania",
+      "opis": "Dla osób, które chcą poprowadzić warsztat, prelekcję albo rozmowę.",
+      "etykieta": "wkrótce"
+    },
+    "karta_3": {
+      "tytul": "sztuka i wystawy",
+      "opis": "Dla artystów i artystek, którzy chcą pokazać swoje prace na festiwalu.",
+      "etykieta": "wkrótce"
+    },
+    "karta_4": {
+      "tytul": "stoiska",
+      "opis": "Dla rękodzielników i wystawców jedzenia i picia.",
+      "etykieta": "wkrótce"
+    }
+  },
+  "wspolpraca": {
+    "nadtytul": "Współpraca",
+    "tytul": "zróbmy coś razem",
+    "lead": "Zapraszamy do wspólnego tworzenia wolnej od polaryzacji przestrzeni spotkania ludzi ciekawych świata i drugiego człowieka. Reprezentujesz firmę, instytucję lub organizację pozarządową? Masz pomysł, co moglibyśmy zrobić razem? Napisz do nas.",
+    "przycisk": {
+      "tekst": "kontakt@grajdolfestiwal.pl",
+      "link": "mailto:kontakt@grajdolfestiwal.pl?subject=Wsp%C3%B3%C5%82praca%20z%20Grajdo%C5%82em"
+    }
+  },
+  "wesprzyj": {
+    "nadtytul": "Wesprzyj nas",
+    "tytul": "jak możesz pomóc",
+    "karta": {
+      "tytul": "finansowo",
+      "opis": "Jeśli wierzysz w nasze działania, będziemy wdzięczni za każdą wpłatę na zrzutkę.",
+      "przycisk": {
+        "tekst": "Wesprzyj na zrzutce",
+        "link": "https://zrzutka.pl/g6cu2c"
+      }
+    },
+    "karta_2": {
+      "tytul": "swoim czasem",
+      "opis": "Dołącz do załogi jako wolontariusz – stały albo przy jednym wydarzeniu."
+    },
+    "karta_3": {
+      "tytul": "rzeczowo",
+      "opis": "Palety, siano, narzędzia, transport? Napisz, co możesz zaoferować."
+    }
+  }
+}

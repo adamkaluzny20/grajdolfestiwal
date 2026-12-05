@@ -3,16 +3,17 @@
    Żeby zmienić stan sprzedaży na całej stronie, zmień tylko ten blok.
    ===================================================================== */
 window.GRAJDOL_SPRZEDAZ = {
+  // Ten blok nadpisuje tools/build-tresci.mjs danymi z content/bilety.json (panel: „Bilety i sprzedaż”).
   // 'wkrotce'   – sprzedaż jeszcze nie ruszyła, bez daty
   // 'zapowiedz' – znamy datę startu (wpisz ją niżej w dataStartu)
   // 'trwa'      – sprzedaż ruszyła: przyciski prowadzą do ekobiletu
-  stan: 'wkrotce',
+  stan: "wkrotce",
 
   // np. '13 grudnia' – pokazywane w stanie 'zapowiedz'
-  dataStartu: '13 grudnia',
+  dataStartu: "13 grudnia",
 
   // Link do wydarzenia „Grajdół 2027” na ekobilet.pl (wymagany w stanie 'trwa')
-  linkSprzedazy: '',
+  linkSprzedazy: "",
 
   // Rodzaje biletów. cena: np. "250 zł" (puste = „wkrótce”).
   // link: osobny link do danej puli (puste = linkSprzedazy). widoczny: false chowa bilet.

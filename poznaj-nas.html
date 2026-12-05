@@ -45,9 +45,9 @@
   <div class="gd-media" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/img/foto/2025-trabka.jpg" data-src="assets/video/poznaj.mp4" data-src-m="assets/video/poznaj-m.mp4"></video></div>
   <div class="hp-hero-strip" aria-hidden="true"><i></i></div>
   <div class="pg-hero-in">
-    <p class="gd-eyebrow">Poznaj nas</p>
-    <h1 id="pg-h">kto robi grajdół</h1>
-    <p data-makieta="tekst">Grupa przyjaciół, która nie wyobraża sobie życia bez działania – i ludzie, którzy z widzów stali się współtwórcami.</p>
+    <p class="gd-eyebrow" data-cms="hero.nadtytul">Poznaj nas</p>
+    <h1 id="pg-h" data-cms="hero.tytul">kto robi grajdół</h1>
+    <p data-makieta="tekst" data-cms="hero.akapit">Grupa przyjaciół, która nie wyobraża sobie życia bez działania – i ludzie, którzy z widzów stali się współtwórcami.</p>
     <nav class="pg-subnav" aria-label="Na tej stronie">
       <a href="#fundacja">Fundacja</a>
       <a href="#ekipa">Ekipa</a>
@@ -63,13 +63,13 @@
       <header class="gd-section-heading">
         <span class="gd-ornament" aria-hidden="true"></span>
         <div>
-          <p class="gd-eyebrow">Organizator</p>
-          <h2 class="gd-heading" id="fund-h">fundacja karpatart</h2>
+          <p class="gd-eyebrow" data-cms="fundacja.nadtytul">Organizator</p>
+          <h2 class="gd-heading" id="fund-h" data-cms="fundacja.tytul">fundacja karpatart</h2>
         </div>
       </header>
-      <div class="pg-prose">
+      <!-- TODO(treść): 2–3 zdania o fundacji: misja, rok założenia, główne obszary działań -->
+      <div class="pg-prose" data-cms="fundacja.tresc">
         <p>Grajdół organizuje Fundacja KarpatArt z Nowego Sącza – wspólnota ludzi, którzy nie wyobrażają sobie życia bez działania.</p>
-        <!-- TODO(treść): 2–3 zdania o fundacji: misja, rok założenia, główne obszary działań -->
         <p data-makieta="tekst">Poza festiwalem fundacja prowadzi warsztaty, koncerty i projekty edukacyjne w Beskidzie Sądeckim i nie tylko.</p>
         <p><a class="gd-link" href="https://karpatart.org">Strona Fundacji KarpatArt</a></p>
       </div>
@@ -77,7 +77,7 @@
     <figure class="gd-photo-frame">
       <!-- TODO(zdjęcie): zdjęcie grupowe ekipy (assets/img/ekipa.webp, ok. 1200×900) -->
       <div class="ph" role="img" aria-label="Miejsce na zdjęcie grupowe ekipy">zdjęcie ekipy</div>
-      <figcaption>Ekipa Grajdołu</figcaption>
+      <figcaption data-cms="fundacja.podpis">Ekipa Grajdołu</figcaption>
     </figure>
   </div>
 </section>
@@ -87,17 +87,17 @@
     <header class="gd-section-heading">
       <span class="gd-ornament" aria-hidden="true"></span>
       <div>
-        <p class="gd-eyebrow">Ekipa organizatorów</p>
-        <h2 class="gd-heading" id="ekipa-h">ludzie od działek</h2>
-        <p class="gd-lead" data-makieta="tekst">Każdy z nas opiekuje się swoją działką – od programu muzycznego po budowę scen.</p>
+        <p class="gd-eyebrow" data-cms="ekipa.nadtytul">Ekipa organizatorów</p>
+        <h2 class="gd-heading" id="ekipa-h" data-cms="ekipa.tytul">ludzie od działek</h2>
+        <p class="gd-lead" data-makieta="tekst" data-cms="ekipa.lead">Każdy z nas opiekuje się swoją działką – od programu muzycznego po budowę scen.</p>
       </div>
     </header>
     <!-- TODO(ekipa): imiona, działki i zdjęcia – tylko za zgodą każdej osoby -->
     <ul class="pg-people">
-      <li><div class="ph ph-square" role="img" aria-label="Miejsce na zdjęcie">zdjęcie</div><h3>[imię]</h3><p>[działka]</p></li>
-      <li><div class="ph ph-square" role="img" aria-label="Miejsce na zdjęcie">zdjęcie</div><h3>[imię]</h3><p>[działka]</p></li>
-      <li><div class="ph ph-square" role="img" aria-label="Miejsce na zdjęcie">zdjęcie</div><h3>[imię]</h3><p>[działka]</p></li>
-      <li><div class="ph ph-square" role="img" aria-label="Miejsce na zdjęcie">zdjęcie</div><h3>[imię]</h3><p>[działka]</p></li>
+      <li><div class="ph ph-square" role="img" aria-label="Miejsce na zdjęcie">zdjęcie</div><h3 data-cms="ekipa.osoba.tytul">[imię]</h3><p data-cms="ekipa.osoba.opis">[działka]</p></li>
+      <li><div class="ph ph-square" role="img" aria-label="Miejsce na zdjęcie">zdjęcie</div><h3 data-cms="ekipa.osoba_2.tytul">[imię]</h3><p data-cms="ekipa.osoba_2.opis">[działka]</p></li>
+      <li><div class="ph ph-square" role="img" aria-label="Miejsce na zdjęcie">zdjęcie</div><h3 data-cms="ekipa.osoba_3.tytul">[imię]</h3><p data-cms="ekipa.osoba_3.opis">[działka]</p></li>
+      <li><div class="ph ph-square" role="img" aria-label="Miejsce na zdjęcie">zdjęcie</div><h3 data-cms="ekipa.osoba_4.tytul">[imię]</h3><p data-cms="ekipa.osoba_4.opis">[działka]</p></li>
     </ul>
   </div>
 </section>
@@ -107,15 +107,15 @@
     <header class="gd-section-heading">
       <span class="gd-ornament" aria-hidden="true"></span>
       <div>
-        <p class="gd-eyebrow">Załoga</p>
-        <h2 class="gd-heading" id="zal-h">bez was by nie było</h2>
+        <p class="gd-eyebrow" data-cms="zaloga.nadtytul">Załoga</p>
+        <h2 class="gd-heading" id="zal-h" data-cms="zaloga.tytul">bez was by nie było</h2>
       </div>
     </header>
-    <div class="pg-prose">
+    <div class="pg-prose" data-cms="zaloga.tresc">
       <p data-makieta="tekst">Wolontariusze budują z nami sceny, prowadzą bramki, dbają o gości i artystów. Wielu z nich zaczynało jako uczestnicy, a dziś współtworzy festiwal razem z nami.</p>
       <p>Chcesz dołączyć? Rekrutację na Grajdół 2027 ruszamy od nowego roku.</p>
     </div>
-    <div class="pg-cta-row"><a class="gd-btn gd-btn-primary" href="dzialaj-z-nami.html#wolontariat">Zostań wolontariuszem</a></div>
+    <div class="pg-cta-row"><a class="gd-btn gd-btn-primary" href="dzialaj-z-nami.html#wolontariat" data-cms="zaloga.przycisk">Zostań wolontariuszem</a></div>
   </div>
 </section>
 
@@ -124,18 +124,18 @@
     <header class="gd-section-heading">
       <span class="gd-ornament" aria-hidden="true"></span>
       <div>
-        <p class="gd-eyebrow">Inne projekty</p>
-        <h2 class="gd-heading" id="inne-h">między festiwalami</h2>
-        <p class="gd-lead" data-makieta="tekst">Grajdół to nie tylko cztery dni w sierpniu. Spotykamy się przez cały rok – w górach i w miastach.</p>
+        <p class="gd-eyebrow" data-cms="inne.nadtytul">Inne projekty</p>
+        <h2 class="gd-heading" id="inne-h" data-cms="inne.tytul">między festiwalami</h2>
+        <p class="gd-lead" data-makieta="tekst" data-cms="inne.lead">Grajdół to nie tylko cztery dni w sierpniu. Spotykamy się przez cały rok – w górach i w miastach.</p>
       </div>
     </header>
     <ul class="pg-cards">
-      <li class="pg-card" data-makieta="tekst"><h3>grajdołki</h3><p>Koncerty w mieście i w górach. Grajdołek Świąteczny w krakowskim Klubie RE to już tradycja.</p></li>
-      <li class="pg-card" data-makieta="parafraza"><h3>grajdołowa wigilia</h3><p>Wspólny stół, kolędy, warsztaty i rozmowy. Bez pośpiechu i bez 127 dań na stole.</p></li>
-      <li class="pg-card" data-makieta="tekst"><h3>pofolkuj sobie</h3><p>Otwarte spotkania z muzyką tradycyjną w krakowskiej ŻyWej Pracowni.</p></li>
-      <li class="pg-card" data-makieta="tekst"><h3>luźne zloty</h3><p>Nieformalne spotkania przyjaciół Grajdołu – natura, odpoczynek i wspólne zachody słońca.</p></li>
-      <li class="pg-card" data-makieta="parafraza"><h3>zielona szkoła</h3><p>Czterodniowy wyjazd w góry dla dorosłych: odpoczynek, ruch, warsztaty i spotkania w Bacówce nad Wierchomlą.</p></li>
-      <li class="pg-card" data-makieta="parafraza"><h3>sztuka wędrówki</h3><p>Warsztaty i instalacje inspirowane dziedzictwem Doliny Popradu i Beskidu Sądeckiego.</p><a class="gd-link" href="https://sztukawedrowki.pl">sztukawedrowki.pl</a></li>
+      <li class="pg-card" data-makieta="tekst"><h3 data-cms="inne.karta.tytul">grajdołki</h3><p data-cms="inne.karta.opis">Koncerty w mieście i w górach. Grajdołek Świąteczny w krakowskim Klubie RE to już tradycja.</p></li>
+      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="inne.karta_2.tytul">grajdołowa wigilia</h3><p data-cms="inne.karta_2.opis">Wspólny stół, kolędy, warsztaty i rozmowy. Bez pośpiechu i bez 127 dań na stole.</p></li>
+      <li class="pg-card" data-makieta="tekst"><h3 data-cms="inne.karta_3.tytul">pofolkuj sobie</h3><p data-cms="inne.karta_3.opis">Otwarte spotkania z muzyką tradycyjną w krakowskiej ŻyWej Pracowni.</p></li>
+      <li class="pg-card" data-makieta="tekst"><h3 data-cms="inne.karta_4.tytul">luźne zloty</h3><p data-cms="inne.karta_4.opis">Nieformalne spotkania przyjaciół Grajdołu – natura, odpoczynek i wspólne zachody słońca.</p></li>
+      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="inne.karta_5.tytul">zielona szkoła</h3><p data-cms="inne.karta_5.opis">Czterodniowy wyjazd w góry dla dorosłych: odpoczynek, ruch, warsztaty i spotkania w Bacówce nad Wierchomlą.</p></li>
+      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="inne.karta_6.tytul">sztuka wędrówki</h3><p data-cms="inne.karta_6.opis">Warsztaty i instalacje inspirowane dziedzictwem Doliny Popradu i Beskidu Sądeckiego.</p><a class="gd-link" href="https://sztukawedrowki.pl">sztukawedrowki.pl</a></li>
     </ul>
   </div>
 </section>
