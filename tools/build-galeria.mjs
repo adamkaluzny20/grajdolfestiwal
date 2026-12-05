@@ -57,6 +57,7 @@ ${zdj.map((z, n) => `      <li><a href="${baza}${esc(z.plik)}.webp" data-lightbo
           <h2 class="gd-heading" id="edycja-${rok}-h">grajdół ${rok}</h2>
           ${meta ? `<p class="gd-edycja-meta">${meta}</p>` : ''}
           ${e.opis ? `<p class="gd-lead">${esc(e.opis)}</p>` : ''}
+          ${e.sklad ? `<p class="gd-edycja-sklad">${esc(e.sklad)}</p>` : ''}
         </div>
       </div>
       ${zdj.length ? `<p class="gd-edycja-licznik"><strong>${zdj.length}</strong> zdjęć${filmy.length ? ` · <strong>${filmy.length}</strong> ${filmy.length === 1 ? 'film' : 'filmy'}` : ''}</p>` : ''}

@@ -8,3 +8,5 @@ RewriteEngine On
 RewriteRule ^aktualnosci\.html$ /#aktualnosci [R=301,NE,L]
 RewriteRule ^aktualnosci/([a-z0-9-]+)\.html$ /#wpis-$1 [R=301,NE,L]
 RewriteRule ^aktualnosci/?$ /#aktualnosci [R=301,NE,L]
+# Podstrona „Poprzednie edycje” zniknęła (12.2026) – zastąpiła ją galeria.
+RewriteRule ^poprzednie-edycje\.html$ /galeria.html [R=301,L]

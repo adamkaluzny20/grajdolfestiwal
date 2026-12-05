@@ -12,7 +12,7 @@ const width = Number(process.argv[3]) || 1440;
 const lorem = process.argv.includes("--lorem");
 const height = width < 720 ? 812 : 900;
 const baked = join(out, 'wypalone');
-const pages = ['index.html', 'o-festiwalu.html', 'edycja-2027.html', 'poprzednie-edycje.html', 'poznaj-nas.html', 'dzialaj-z-nami.html'];
+const pages = ['index.html', 'o-festiwalu.html', 'edycja-2027.html', 'galeria.html', 'poznaj-nas.html', 'dzialaj-z-nami.html'];
 const mime = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 const cache = new Map();
 

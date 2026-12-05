@@ -90,10 +90,6 @@
       "wartosc": "16"
     },
     "przycisk": {
-      "tekst": "Wszystkie edycje",
-      "link": "poprzednie-edycje.html"
-    },
-    "przycisk_2": {
       "tekst": "Galeria: zdjęcia i aftermovie",
       "link": "galeria.html"
     }

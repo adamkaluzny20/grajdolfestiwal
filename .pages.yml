@@ -326,16 +326,6 @@ content:
                   - name: link
                     label: 'Link (adres strony albo #kotwica)'
                     type: string
-              - name: przycisk_2
-                label: 'Przycisk 2 (galeria)'
-                type: object
-                fields:
-                  - name: tekst
-                    label: Napis
-                    type: string
-                  - name: link
-                    label: 'Link (adres strony albo #kotwica)'
-                    type: string
           - name: insta
             label: 'Instagram (na dole strony)'
             type: object
@@ -753,129 +743,6 @@ content:
               - name: nadtytul
                 label: 'Nadtytuł (mały napis nad tytułem)'
                 type: string
-      - name: strona_poprzednie_edycje
-        label: 'Poprzednie edycje'
-        type: file
-        path: 'content/strony/poprzednie-edycje.json'
-        format: json
-        fields:
-          - name: strona
-            label: 'Tytuł i opis strony (Google, Facebook)'
-            type: object
-            fields:
-              - name: tytul
-                label: 'Tytuł karty przeglądarki i w Google'
-                type: string
-              - name: opis
-                label: 'Opis w Google (ok. 150 znaków)'
-                type: text
-              - name: tytul_udostepnienia
-                label: 'Tytuł podglądu linku (Facebook, Messenger)'
-                type: string
-          - name: hero
-            label: 'Nagłówek strony (tak było)'
-            type: object
-            fields:
-              - name: nadtytul
-                label: 'Nadtytuł (mały napis nad tytułem)'
-                type: string
-              - name: tytul
-                label: 'Tytuł'
-                type: string
-              - name: akapit
-                label: Akapit
-                type: text
-          - name: tl
-            label: 'Edycja po edycji'
-            type: object
-            fields:
-              - name: nadtytul
-                label: 'Nadtytuł (mały napis nad tytułem)'
-                type: string
-              - name: tytul
-                label: 'Tytuł'
-                type: string
-              - name: edycja
-                label: Edycja
-                type: object
-                fields:
-                  - name: rok
-                    label: Rok
-                    type: string
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-                  - name: sklad
-                    label: 'Skład (line-up)'
-                    type: text
-              - name: edycja_2
-                label: 'Edycja 2'
-                type: object
-                fields:
-                  - name: rok
-                    label: Rok
-                    type: string
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: edycja_3
-                label: 'Edycja 3'
-                type: object
-                fields:
-                  - name: rok
-                    label: Rok
-                    type: string
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: edycja_4
-                label: 'Edycja 4'
-                type: object
-                fields:
-                  - name: rok
-                    label: Rok
-                    type: string
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: edycja_5
-                label: 'Edycja 5'
-                type: object
-                fields:
-                  - name: rok
-                    label: Rok
-                    type: string
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: uwaga
-                label: Dopisek
-                type: text
-          - name: gal
-            label: Galeria
-            type: object
-            fields:
-              - name: nadtytul
-                label: 'Nadtytuł (mały napis nad tytułem)'
-                type: string
-              - name: tytul
-                label: 'Tytuł'
-                type: string
       - name: strona_galeria
         label: 'Galeria'
         type: file
@@ -933,6 +800,9 @@ content:
                 type: string
               - name: opis
                 label: 'Opis (1–2 zdania)'
+                type: text
+              - name: sklad
+                label: 'Kto zagrał (np. Zagrali m.in.: … · …)'
                 type: text
               - name: filmy
                 label: 'Aftermovie i inne filmy z YouTube'
