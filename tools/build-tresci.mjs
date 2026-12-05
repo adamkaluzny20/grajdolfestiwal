@@ -52,17 +52,27 @@ const bezCR = (k, v) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n') : v);
 const wciecie = (html, pos) => html.slice(html.lastIndexOf('\n', pos) + 1, pos).match(/^\s*/)[0];
 
 // --- szablony list ------------------------------------------------------------
+const STATUSY = { nadchodzace: 'Nadchodzące', trwa: 'Trwa', zakonczone: 'Zakończone' };
+const PINEZKA = '<svg class="gd-wyd-pin" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
 const LISTY = {
   faq: (items, i) => items.map((f) =>
     `${i}<details class="gd-faq"><summary>${esc(f.pytanie)}</summary>${blok(f.odpowiedz)}</details>`).join('\n'),
+  // karta jak w kalendarzu sztukawedrowki.pl: data + status, tytuł, opis, stopka z miejscem i „Zobacz →”
   kalendarium: (items, i) => items.map((e) => {
-    const tagi = (e.etykiety || []).filter(Boolean).map((t) => `<span class="gd-tag${e.wyrozniony ? ' gd-tag-accent' : ''}">${esc(t)}</span>`).join('');
-    return `${i}<article class="gd-event">
-${i}  <div class="gd-event-date"><b>${esc(e.dzien)}</b><span>${esc(e.miesiac)}</span></div>
-${i}  <div class="gd-event-body">
-${tagi ? `${i}    <div class="gd-row">${tagi}</div>\n` : ''}${i}    <h3>${esc(e.tytul)}</h3>
-${e.opis ? `${i}    <p class="gd-event-meta">${esc(e.opis)}</p>\n` : ''}${i}  </div>
-${i}</article>`;
+    const st = STATUSY[e.status] ? e.status : 'nadchodzace';
+    const cta = e.link
+      ? `<a class="gd-btn ${st === 'zakonczone' ? 'gd-btn-secondary' : 'gd-btn-primary'} gd-btn-maly" href="${escAttr(e.link)}">Zobacz <span aria-hidden="true">→</span></a>`
+      : '';
+    return `${i}<li class="gd-wyd is-${st}">
+${i}  <div class="gd-wyd-top">
+${i}    <p class="gd-wyd-data">${esc(e.data)}</p>
+${i}    <p class="gd-wyd-status"><span>${STATUSY[st]}</span></p>
+${i}  </div>
+${i}  <h3 class="gd-wyd-tytul">${esc(e.tytul)}</h3>
+${e.opis ? `${i}  <p class="gd-wyd-opis">${esc(e.opis)}</p>\n` : ''}${i}  <div class="gd-wyd-stopka">
+${i}    <p class="gd-wyd-miejsce">${e.miejsce ? `${PINEZKA}<span>${esc(e.miejsce)}</span>` : ''}</p>
+${cta ? `${i}    ${cta}\n` : ''}${i}  </div>
+${i}</li>`;
   }).join('\n'),
 };
 // Odpowiedź z edytora: jeden akapit → <p>…</p>, kilka → jak w edytorze.

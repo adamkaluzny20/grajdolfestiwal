@@ -50,37 +50,31 @@
     "lead": "Grajdół to nie tylko festiwal, lecz cały rok aktywności. Organizujemy Grajdołki, (jednodniową skondensowaną formę mikrofestiwalu) a także warsztaty i wyjazdy integracyjne. ",
     "kalendarium": [
       {
-        "dzien": "XI",
-        "miesiac": "przełom xi/xii",
-        "etykiety": [
-          "bilety",
-          "nabory"
-        ],
-        "wyrozniony": false,
+        "data": "przełom XI/XII 2026",
+        "status": "trwa",
         "tytul": "start sprzedaży i naborów",
-        "opis": "Bilety na Grajdół 2027 i pierwsze open calle – zaczynamy od muzycznego"
+        "opis": "Bilety na Grajdół 2027 i pierwsze open calle – zaczynamy od muzycznego.",
+        "miejsce": "",
+        "link": "edycja-2027.html#bilety"
       },
       {
-        "dzien": "19",
-        "miesiac": "grudnia",
-        "etykiety": [
-          "grajdołek"
-        ],
-        "wyrozniony": false,
+        "data": "19.12.2026",
+        "status": "nadchodzace",
         "tytul": "grajdołowa wigilia i grajdołek świąteczny",
-        "opis": "Kraków · od 12:00 w ŻyWej Pracowni (wstęp wolny), wieczorem koncerty w Klubie RE"
+        "opis": "Od 12:00 w ŻyWej Pracowni (wstęp wolny), wieczorem koncerty w Klubie RE.",
+        "miejsce": "Kraków",
+        "link": ""
       },
       {
-        "dzien": "19",
-        "miesiac": "sierpnia",
-        "etykiety": [
-          "festiwal"
-        ],
-        "wyrozniony": true,
+        "data": "19–22.08.2027",
+        "status": "nadchodzace",
         "tytul": "grajdół 2027",
-        "opis": "19–22 sierpnia 2027 · Bacówka nad Wierchomlą"
+        "opis": "Szósta edycja festiwalu.",
+        "miejsce": "Bacówka nad Wierchomlą",
+        "link": "edycja-2027.html"
       }
-    ]
+    ],
+    "sezon": "Sezon 2026/27"
   },
   "past": {
     "nadtytul": "Poprzednie edycje",

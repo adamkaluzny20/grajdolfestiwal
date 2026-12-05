@@ -503,3 +503,52 @@ main [id] { scroll-margin-top: 130px; }
 .gd-btn-secondary::after, .hp-btn-ghost::after { background-color: currentColor; -webkit-mask: var(--blob-btn-obrys) center / 100% 100% no-repeat; mask: var(--blob-btn-obrys) center / 100% 100% no-repeat; }
 .gd-btn-secondary::before, .hp-btn-ghost::before { background-color: currentColor; opacity: 0; transition: opacity .15s ease; -webkit-mask: var(--blob-btn-2) center / 100% 100% no-repeat; mask: var(--blob-btn-2) center / 100% 100% no-repeat; }
 .gd-btn-secondary:hover::before, .hp-btn-ghost:hover::before { opacity: .14; }
+
+/* =====================================================================
+   KALENDARIUM – układ jak kalendarz wydarzeń sztukawedrowki.pl:
+   nagłówek z sezonem po prawej, siatka kart (data + status, tytuł, opis,
+   stopka z miejscem i „Zobacz →”). Karty jako bloby w barwach Grajdołu.
+   ===================================================================== */
+.gd-kal-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6); margin-bottom: 40px; }
+.gd-kal-head .gd-section-heading { max-width: 720px; margin: 0; }
+.gd-kal-sezon { margin: 0 0 6px; flex: none; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sliwka); }
+.gd-kalendarz { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 20px; filter: drop-shadow(0 14px 16px rgba(67, 40, 58, .25)); }
+@media (min-width: 768px) { .gd-kalendarz { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1180px) { .gd-kalendarz { grid-template-columns: repeat(3, 1fr); } }
+
+.gd-wyd { display: flex; flex-direction: column; gap: 14px; min-height: 260px; padding: 46px 50px 40px; background: var(--sliwka); color: var(--krem);
+  -webkit-mask: var(--blob-1) center / 100% 100% no-repeat; mask: var(--blob-1) center / 100% 100% no-repeat; }
+.gd-wyd:nth-child(4n+2) { -webkit-mask-image: var(--blob-2); mask-image: var(--blob-2); }
+.gd-wyd:nth-child(4n+3) { -webkit-mask-image: var(--blob-3); mask-image: var(--blob-3); }
+.gd-wyd:nth-child(4n+4) { -webkit-mask-image: var(--blob-4); mask-image: var(--blob-4); }
+.gd-wyd.is-zakonczone { background: var(--oliwka-ciemna); }
+
+.gd-wyd-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.gd-wyd-data { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--krem); }
+.is-nadchodzace .gd-wyd-data, .is-trwa .gd-wyd-data { color: var(--ochra); }
+.gd-wyd-status { margin: 0; }
+.gd-wyd-status span { display: inline-block; padding: 5px 12px 4px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1.2;
+  border: 1.5px solid currentColor; border-radius: 999px 820px 900px 760px / 760px 900px 820px 999px; color: var(--krem); }
+.is-nadchodzace .gd-wyd-status span { background: var(--ochra); border-color: var(--ochra); color: var(--sliwka); }
+.is-trwa .gd-wyd-status span { background: var(--gradient-cta); border-color: transparent; color: var(--sliwka); }
+.is-zakonczone .gd-wyd-status span { opacity: .8; }
+
+.gd-wyd-tytul { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 2.4vw, 32px); line-height: 1.04; font-weight: 650; text-transform: lowercase; text-wrap: balance; color: var(--krem); }
+.gd-wyd-opis { margin: 0; font-size: 14px; line-height: 1.55; color: rgba(237, 227, 181, .82); }
+
+.gd-wyd-stopka { margin-top: auto; padding-top: 16px; border-top: 1.5px dashed rgba(237, 227, 181, .35); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 44px; }
+.gd-wyd-miejsce { margin: 0; display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(237, 227, 181, .85); }
+.gd-wyd-pin { flex: none; color: var(--ochra); }
+.gd-wyd .gd-btn { margin-left: auto; }
+.gd-wyd-miejsce:empty { display: none; }
+.gd-wyd .gd-btn-secondary { color: var(--krem); }
+.gd-wyd:nth-child(even) .gd-btn-primary { --gpos: 60%; }
+.gd-wyd:nth-child(3n) .gd-btn-primary { --gpos: 100%; }
+
+.gd-btn-maly { min-height: 40px; padding: 8px 22px; font-size: 14px; }
+
+@media (max-width: 767px) {
+  .gd-kal-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 28px; }
+  .gd-kal-sezon { margin: 0; }
+  .gd-wyd { padding: 34px 30px 30px; min-height: 0; }
+}

@@ -236,33 +236,43 @@ content:
               - name: lead
                 label: 'Lead (zdanie pod tytułem)'
                 type: text
+              - name: sezon
+                label: 'Sezon (mały napis po prawej, np. Sezon 2026/27)'
+                type: string
               - name: kalendarium
                 label: Wydarzenia
                 type: object
                 list:
                   collapsible:
                     collapsed: true
-                    summary: '{dzien} {miesiac} – {tytul}'
+                    summary: '{data} – {tytul}'
                 fields:
-                  - name: dzien
-                    label: 'Dzień (duża liczba, np. 19 albo XI)'
+                  - name: data
+                    label: 'Data (np. 19.12.2026 albo 28.07 – 02.08.2026)'
                     type: string
-                  - name: miesiac
-                    label: 'Miesiąc (mały napis pod liczbą, np. grudnia)'
-                    type: string
-                  - name: etykiety
-                    label: 'Etykiety (np. bilety, grajdołek)'
-                    type: string
-                    list: true
-                  - name: wyrozniony
-                    label: 'Wyróżnione kolorem (sam festiwal)'
-                    type: boolean
+                  - name: status
+                    label: 'Status'
+                    type: select
+                    options:
+                      values:
+                        - value: nadchodzace
+                          label: 'Nadchodzące'
+                        - value: trwa
+                          label: 'Trwa'
+                        - value: zakonczone
+                          label: 'Zakończone'
                   - name: tytul
                     label: 'Tytuł'
                     type: string
                   - name: opis
-                    label: 'Opis (miejsce, godzina)'
+                    label: 'Opis (1–2 zdania)'
                     type: text
+                  - name: miejsce
+                    label: 'Miejsce (np. Bacówka nad Wierchomlą)'
+                    type: string
+                  - name: link
+                    label: 'Link przycisku „Zobacz” (puste = bez przycisku)'
+                    type: string
           - name: past
             label: 'Poprzednie edycje'
             type: object
