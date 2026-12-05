@@ -141,3 +141,38 @@
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) ustaw(false); });
   waski.addEventListener('change', function () { if (!waski.matches) ustaw(false); });
 })();
+
+// --- Aktualności: wpis otwiera się w okienku na stronie głównej -----------------
+// Adres index.html#wpis-<adres> otwiera wpis od razu (stare linki do aktualnosci/… tu przekierowują).
+(function () {
+  var okna = document.querySelectorAll('dialog.gd-wpis');
+  if (!okna.length || typeof HTMLDialogElement !== 'function') return;
+  document.documentElement.classList.add('ma-wpisy');
+  var skad = null;
+  function otworz(id, zrodlo) {
+    var d = document.getElementById(id);
+    if (!d || d.tagName !== 'DIALOG' || d.open) return false;
+    skad = zrodlo || null;
+    d.showModal();
+    d.scrollTop = 0;
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    return true;
+  }
+  okna.forEach(function (d) {
+    d.addEventListener('close', function () {
+      if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search + '#aktualnosci');
+      if (skad && document.contains(skad)) skad.focus();
+      skad = null;
+    });
+    // klik w tło (poza treścią) zamyka
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#wpis-"]');
+    if (!a) return;
+    if (otworz(a.getAttribute('href').slice(1), a)) e.preventDefault();
+  });
+  function zAdresu() { var h = location.hash.slice(1); if (h.indexOf('wpis-') === 0) otworz(h); }
+  window.addEventListener('hashchange', zAdresu);
+  zAdresu();
+})();

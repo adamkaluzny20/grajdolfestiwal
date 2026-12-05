@@ -1,0 +1,60 @@
+{
+  "strona": {
+    "tytul": "Galeria – Grajdół Festiwal",
+    "opis": "Zdjęcia i aftermovie z pięciu edycji Grajdołu – od sceny z palet w Magórach w 2021 do dwóch scen przy Bacówce nad Wierchomlą w 2025.",
+    "tytul_udostepnienia": "Galeria Grajdołu – zdjęcia i aftermovie",
+    "opis_udostepnienia": "Pięć edycji Grajdołu na zdjęciach i w filmach."
+  },
+  "hero": {
+    "nadtytul": "Galeria",
+    "tytul": "tak to wyglądało",
+    "akapit": "Pięć edycji na zdjęciach i w filmach. Wybierz rok i przewijaj."
+  },
+  "edycje": [
+    {
+      "rok": "2025",
+      "numer": "5. edycja",
+      "kiedy": "12–15 czerwca 2025",
+      "miejsce": "Bacówka nad Wierchomlą",
+      "opis": "Ponad 600 osób na górze i 16 zespołów na dwóch scenach – z Polski, Litwy, Ukrainy, Węgier i Estonii.",
+      "filmy": []
+    },
+    {
+      "rok": "2024",
+      "numer": "4. edycja",
+      "kiedy": "czerwiec 2024",
+      "miejsce": "Wierchomla",
+      "opis": "Edycja pod hasłem „Raźniej”.",
+      "filmy": [
+        { "tytul": "Grajdół Festiwal 2024: Raźniej – aftermovie", "link": "https://www.youtube.com/watch?v=ITlfg840Ejc" },
+        { "tytul": "Aftermovie: Grajdół Festiwal 2024", "link": "https://www.youtube.com/watch?v=8oiTRqKMVDQ" }
+      ]
+    },
+    {
+      "rok": "2023",
+      "numer": "3. edycja",
+      "kiedy": "czerwiec 2023",
+      "miejsce": "Wierchomla",
+      "opis": "",
+      "filmy": []
+    },
+    {
+      "rok": "2022",
+      "numer": "2. edycja",
+      "kiedy": "czerwiec 2022",
+      "miejsce": "Magóry",
+      "opis": "Koncerty, spotkania literackie i warsztaty w atmosferze górskiego pikniku z przyjaciółmi, z panoramą Tatr w tle.",
+      "filmy": [
+        { "tytul": "Grajdół Festiwal 2022 – Najdzikszy Festiwal w Polsce", "link": "https://www.youtube.com/watch?v=w1RJjX1A3oY" }
+      ]
+    },
+    {
+      "rok": "2021",
+      "numer": "1. edycja",
+      "kiedy": "wrzesień 2021",
+      "miejsce": "Magóry",
+      "opis": "Scena z palet, kilka zaprzyjaźnionych folkowych zespołów, ognisko i grupa przyjaciół. Tak się zaczęło.",
+      "filmy": []
+    }
+  ]
+}

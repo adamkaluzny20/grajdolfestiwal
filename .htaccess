@@ -1,3 +1,10 @@
 # Hostinger pobiera całe repozytorium – pliki robocze nie są dostępne z przeglądarki.
 RedirectMatch 404 ^/(?:.*/)?(\.git|\.github|content|partials|tools|figma-export)(/|$)
 RedirectMatch 404 ^/(?:.*/)?(README\.md|BRAKUJE\.md|\.pages\.yml|\.gitignore)$
+
+# Podstrony aktualności zniknęły (12.2026) – wpisy są na stronie głównej w sekcji „co słychać”.
+# NE: bez tego serwer zamienia „#” na %23 i kotwica nie działa.
+RewriteEngine On
+RewriteRule ^aktualnosci\.html$ /#aktualnosci [R=301,NE,L]
+RewriteRule ^aktualnosci/([a-z0-9-]+)\.html$ /#wpis-$1 [R=301,NE,L]
+RewriteRule ^aktualnosci/?$ /#aktualnosci [R=301,NE,L]

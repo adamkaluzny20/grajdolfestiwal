@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria – Grajdół Festiwal</title>
+  <meta name="description" content="Zdjęcia i aftermovie z pięciu edycji Grajdołu – od sceny z palet w Magórach w 2021 do dwóch scen przy Bacówce nad Wierchomlą w 2025.">
+  <meta name="theme-color" content="#5e5c2d">
+  <meta property="og:title" content="Galeria Grajdołu – zdjęcia i aftermovie">
+  <meta property="og:description" content="Pięć edycji Grajdołu na zdjęciach i w filmach.">
+  <meta property="og:image" content="https://www.grajdolfestiwal.pl/assets/img/hero-laka.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ojuju:wght@200..800&amp;family=Azeret+Mono:wght@300..800&amp;display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/sprzedaz.js" defer></script>
+  <script src="js/galeria.js" defer></script>
+</head>
+<body>
+<!-- @header -->
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="hp-header">
+  <div class="hp-wrap hp-header-in">
+    <a class="hp-logo" href="index.html">
+      <!-- Logo robocze od Pawiego (25.11.2026) – docelowe będzie „porysowane”, kolory do ustalenia -->
+      <img src="assets/img/logo-grajdol.svg" alt="Grajdół – strona główna" width="776" height="339">
+    </a>
+    <nav class="hp-nav" id="hp-nav" aria-label="Główne menu">
+      <a href="o-festiwalu.html">O festiwalu</a>
+      <a href="edycja-2027.html">Edycja 2027</a>
+      <a href="galeria.html" aria-current="page">Galeria</a>
+      <a href="poprzednie-edycje.html">Poprzednie edycje</a>
+      <a href="poznaj-nas.html">Poznaj nas</a>
+      <a href="dzialaj-z-nami.html">Działaj z nami</a>
+    </nav>
+    <a class="gd-btn gd-btn-primary hp-header-cta" href="edycja-2027.html#bilety" data-sprzedaz-przycisk>Bilety</a>
+    <!-- Hamburger: widoczny tylko na węższych ekranach i tylko z JS (bez JS menu zostaje przewijanym rzędem) -->
+    <button class="hp-menu-btn" type="button" aria-controls="hp-nav" aria-expanded="false" hidden>
+      <span class="hp-menu-ikona" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="gd-sr">Menu</span>
+    </button>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="tresc">
+
+<section class="pg-hero" aria-labelledby="pg-h">
+  <div class="gd-media" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/video/pas-taniec.jpg" data-src="assets/video/pas-taniec.mp4" data-src-m="assets/video/pas-taniec-m.mp4"></video></div>
+  <div class="hp-hero-strip" aria-hidden="true"><i></i></div>
+  <div class="pg-hero-in">
+    <p class="gd-eyebrow" data-cms="hero.nadtytul">Galeria</p>
+    <h1 id="pg-h" data-cms="hero.tytul">tak to wyglądało</h1>
+    <p data-cms="hero.akapit"></p>
+  </div>
+</section>
+<div class="gd-wzorek" aria-hidden="true"></div>
+
+<section class="hp-section gd-galeria-sekcja" aria-label="Zdjęcia i filmy z edycji">
+  <div class="hp-wrap">
+<!-- Galerię wstawia tools/build-galeria.mjs z content/strony/galeria.json i assets/img/galeria/<rok>/ – nie edytuj ręcznie. -->
+<!-- @galeria -->
+<div class="gd-galeria" data-galeria>
+  <nav class="gd-edycje-nav" aria-label="Wybierz edycję">
+    <ul>
+      <li><a href="#edycja-2025" data-edycja="2025"><span class="gd-edycje-rok">2025</span><span class="gd-edycje-nr">5. edycja</span></a></li>
+      <li><a href="#edycja-2024" data-edycja="2024"><span class="gd-edycje-rok">2024</span><span class="gd-edycje-nr">4. edycja</span></a></li>
+      <li><a href="#edycja-2023" data-edycja="2023"><span class="gd-edycje-rok">2023</span><span class="gd-edycje-nr">3. edycja</span></a></li>
+      <li><a href="#edycja-2022" data-edycja="2022"><span class="gd-edycje-rok">2022</span><span class="gd-edycje-nr">2. edycja</span></a></li>
+      <li><a href="#edycja-2021" data-edycja="2021"><span class="gd-edycje-rok">2021</span><span class="gd-edycje-nr">1. edycja</span></a></li>
+    </ul>
+  </nav>
+  <section class="gd-edycja" id="edycja-2025" aria-labelledby="edycja-2025-h">
+    <header class="gd-edycja-head">
+      <div class="gd-section-heading">
+        <span class="gd-ornament" aria-hidden="true"></span>
+        <div>
+          <p class="gd-eyebrow">5. edycja</p>
+          <h2 class="gd-heading" id="edycja-2025-h">grajdół 2025</h2>
+          <p class="gd-edycja-meta">12–15 czerwca 2025 · Bacówka nad Wierchomlą</p>
+          <p class="gd-lead">Ponad 600 osób na górze i 16 zespołów na dwóch scenach – z Polski, Litwy, Ukrainy, Węgier i Estonii.</p>
+        </div>
+      </div>
+      <p class="gd-edycja-licznik"><strong>37</strong> zdjęć</p>
+    </header>
+    <p class="gd-filmy-brak">Aftermovie z tej edycji nie ma na naszym kanale – <a class="gd-link" href="https://www.youtube.com/@grajdofestiwal1336">zobacz inne filmy na YouTube</a>.</p>
+    <ul class="gd-zdjecia" aria-label="Zdjęcia z 2025 roku (37)">
+      <li><a href="assets/img/galeria/2025/01.webp" data-lightbox="2025" data-w="1280" data-h="1600"><img src="assets/img/galeria/2025/01-m.webp" alt="Malowana brama na łące o zachodzie słońca, w tle góry" width="512" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/02.webp" data-lightbox="2025" data-w="1280" data-h="1600"><img src="assets/img/galeria/2025/02-m.webp" alt="Rudy pies w wysokiej trawie" width="512" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/03.webp" data-lightbox="2025" data-w="1280" data-h="1600"><img src="assets/img/galeria/2025/03-m.webp" alt="Dwie uśmiechnięte uczestniczki w długich spódnicach na festiwalowej ścieżce" width="512" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/04.webp" data-lightbox="2025" data-w="1066" data-h="1600"><img src="assets/img/galeria/2025/04-m.webp" alt="Uśmiechnięta organizatorka z krótkofalówką" width="426" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/05.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/05-m.webp" alt="Ręcznie malowany drogowskaz „Warsztaty” w lesie" width="640" height="426" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/06.webp" data-lightbox="2025" data-w="1066" data-h="1600"><img src="assets/img/galeria/2025/06-m.webp" alt="Drewniana rzeźba pod namiotem, obok odpoczywający ludzie" width="426" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/07.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/07-m.webp" alt="Uśmiechnięta dziewczyna w hamaku w bukowym lesie" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/08.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/08-m.webp" alt="Wesoła ekipa przy food trucku Chata Magóry" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/09.webp" data-lightbox="2025" data-w="1280" data-h="1600"><img src="assets/img/galeria/2025/09-m.webp" alt="Przemówienie przy mikrofonie na scenie" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/10.webp" data-lightbox="2025" data-w="1280" data-h="1600"><img src="assets/img/galeria/2025/10-m.webp" alt="Prelegent z mikrofonem na scenie pod kolorowymi wstążkami" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/11.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/11-m.webp" alt="Wykład w jurcie, słuchacze przy stołach" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/12.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/12-m.webp" alt="Uczestnicy warsztatów z namalowanymi pejzażami na łące z widokiem na góry" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/13.webp" data-lightbox="2025" data-w="1068" data-h="1600"><img src="assets/img/galeria/2025/13-m.webp" alt="Kolorowa wełniana czapka z pomponami wśród tkanin" width="427" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/14.webp" data-lightbox="2025" data-w="1066" data-h="1600"><img src="assets/img/galeria/2025/14-m.webp" alt="Warsztaty rękodzieła w jurcie w smudze światła" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/15.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/15-m.webp" alt="Dwie kobiety przy stole na warsztatach kolażu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/16.webp" data-lightbox="2025" data-w="1068" data-h="1600"><img src="assets/img/galeria/2025/16-m.webp" alt="Dłonie trzymające skórzany portfel na warsztatach kaletniczych" width="427" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/17.webp" data-lightbox="2025" data-w="1280" data-h="1600"><img src="assets/img/galeria/2025/17-m.webp" alt="Warsztaty perfum, uczestniczka z pipetą i paskiem zapachowym" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/18.webp" data-lightbox="2025" data-w="1280" data-h="1600"><img src="assets/img/galeria/2025/18-m.webp" alt="Uczestniczki wąchają paski zapachowe na warsztatach perfum" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/19.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/19-m.webp" alt="Buteleczki mgiełek „Czuję las” na drewnianym plastrze" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/20.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/20-m.webp" alt="Degustacja kawy, filiżanki i puszki na drewnianym stole" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/21.webp" data-lightbox="2025" data-w="1600" data-h="1068"><img src="assets/img/galeria/2025/21-m.webp" alt="Uśmiechnięta dziewczyna w festiwalowej bluzie w lustrze" width="640" height="427" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/22.webp" data-lightbox="2025" data-w="1280" data-h="1600"><img src="assets/img/galeria/2025/22-m.webp" alt="Para rozmawiająca na łące o zachodzie słońca" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/23.webp" data-lightbox="2025" data-w="1068" data-h="1600"><img src="assets/img/galeria/2025/23-m.webp" alt="Dziewczyna w spódnicy w panterkę pod światło zachodzącego słońca" width="427" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/24.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/24-m.webp" alt="Wieczór przy ognisku na polanie, w oddali Tatry" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/25.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/25-m.webp" alt="Roztańczony tłum z rękami w górze" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/26.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/26-m.webp" alt="Wokalistka i skrzypek na scenie pod namiotem" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/27.webp" data-lightbox="2025" data-w="1280" data-h="1600"><img src="assets/img/galeria/2025/27-m.webp" alt="Muzyk z mandoliną w różowej czapce" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/28.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/28-m.webp" alt="Śpiewający gitarzysta z brodą, czarno-białe" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/29.webp" data-lightbox="2025" data-w="1066" data-h="1600"><img src="assets/img/galeria/2025/29-m.webp" alt="Wokalistka w wianku z ukulele, czarno-białe" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/30.webp" data-lightbox="2025" data-w="1280" data-h="1600"><img src="assets/img/galeria/2025/30-m.webp" alt="Uśmiechnięty perkusista za talerzem" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/31.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/31-m.webp" alt="Muzyk przy klawiszach pod wstążkami, czarno-białe" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/32.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/32-m.webp" alt="Gitarzysta w niebieskim świetle sceny" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/33.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/33-m.webp" alt="Wokalistka w cekinowym swetrze w fioletowym świetle" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/34.webp" data-lightbox="2025" data-w="1066" data-h="1600"><img src="assets/img/galeria/2025/34-m.webp" alt="Wokalistka w haftowanej koszuli w czerwonym świetle sceny" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/35.webp" data-lightbox="2025" data-w="1066" data-h="1600"><img src="assets/img/galeria/2025/35-m.webp" alt="Akordeonista na scenie w czerwono-niebieskim świetle" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/36.webp" data-lightbox="2025" data-w="1280" data-h="1600"><img src="assets/img/galeria/2025/36-m.webp" alt="Performer w szydełkowej masce z koralikami" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2025/37.webp" data-lightbox="2025" data-w="1600" data-h="1066"><img src="assets/img/galeria/2025/37-m.webp" alt="Nocna scena, roześmiana publiczność, czarno-białe" width="640" height="426" loading="lazy" decoding="async"></a></li>
+    </ul>
+    <nav class="gd-edycja-dalej" aria-label="Inne edycje">
+      <span></span>
+      <a class="gd-btn gd-btn-secondary" href="#edycja-2024" data-edycja="2024">2024 <span aria-hidden="true">→</span></a>
+    </nav>
+  </section>
+  <section class="gd-edycja" id="edycja-2024" aria-labelledby="edycja-2024-h">
+    <header class="gd-edycja-head">
+      <div class="gd-section-heading">
+        <span class="gd-ornament" aria-hidden="true"></span>
+        <div>
+          <p class="gd-eyebrow">4. edycja</p>
+          <h2 class="gd-heading" id="edycja-2024-h">grajdół 2024</h2>
+          <p class="gd-edycja-meta">czerwiec 2024 · Wierchomla</p>
+          <p class="gd-lead">Edycja pod hasłem „Raźniej”.</p>
+        </div>
+      </div>
+      <p class="gd-edycja-licznik"><strong>41</strong> zdjęć · <strong>2</strong> filmy</p>
+    </header>
+    <div class="gd-filmy">
+      <figure class="gd-film">
+        <a class="gd-film-start" href="https://www.youtube.com/watch?v=ITlfg840Ejc" data-yt="ITlfg840Ejc" data-tytul="Grajdół Festiwal 2024: Raźniej – aftermovie">
+          <img src="assets/img/galeria/2024/01.webp" alt="" loading="lazy">
+          <span class="gd-film-play" aria-hidden="true"></span>
+          <span class="gd-sr">Odtwórz film: </span><span class="gd-film-tytul">Grajdół Festiwal 2024: Raźniej – aftermovie</span>
+        </a>
+        <figcaption>Film z YouTube – odtworzy się po kliknięciu.</figcaption>
+      </figure>
+      <figure class="gd-film">
+        <a class="gd-film-start" href="https://www.youtube.com/watch?v=8oiTRqKMVDQ" data-yt="8oiTRqKMVDQ" data-tytul="Aftermovie: Grajdół Festiwal 2024">
+          <img src="assets/img/galeria/2024/01.webp" alt="" loading="lazy">
+          <span class="gd-film-play" aria-hidden="true"></span>
+          <span class="gd-sr">Odtwórz film: </span><span class="gd-film-tytul">Aftermovie: Grajdół Festiwal 2024</span>
+        </a>
+        <figcaption>Film z YouTube – odtworzy się po kliknięciu.</figcaption>
+      </figure>
+    </div>
+    <ul class="gd-zdjecia" aria-label="Zdjęcia z 2024 roku (41)">
+      <li><a href="assets/img/galeria/2024/01.webp" data-lightbox="2024" data-w="900" data-h="1600"><img src="assets/img/galeria/2024/01-m.webp" alt="Uśmiechnięty uczestnik z głową smoka z gałęzi na tle land artowej rzeźby" width="360" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/02.webp" data-lightbox="2024" data-w="900" data-h="1600"><img src="assets/img/galeria/2024/02-m.webp" alt="Postać w masce smoka z gałęzi przed rzeźbą z patyków i lasem" width="360" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/03.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/03-m.webp" alt="Ścieżka z szyszek i zielonych liści ułożona na leśnej ściółce" width="512" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/04.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/04-m.webp" alt="Czarno-białe portrety na tkaninach zawieszone na sznurku w lesie" width="512" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/05.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/05-m.webp" alt="Dziewczyna o czerwonych włosach maluje tablicę z partnerami festiwalu" width="512" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/06.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/06-m.webp" alt="Skupiona dziewczyna z dredami maluje pędzlem dekorację" width="512" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/07.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/07-m.webp" alt="Dwóch chłopaków buduje drewnianą konstrukcję na paletach" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/08.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/08-m.webp" alt="Osoba w wianku wiąże gałęzie na trawie" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/09.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/09-m.webp" alt="Dziewczyna w fioletowym kapturze ozdabia polnymi kwiatami kolorową drabinę" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/10.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/10-m.webp" alt="Dwóch uśmiechniętych ekipantów przy namiotach, jeden nagrywa telefonem" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/11.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/11-m.webp" alt="Pole namiotowe w złotym świetle słońca nad zalesionymi górami" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/12.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/12-m.webp" alt="Zabłocone glany i trampki odstawione na trawie przy kwiatach" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/13.webp" data-lightbox="2024" data-w="900" data-h="1600"><img src="assets/img/galeria/2024/13-m.webp" alt="Rozmowa pod zadaszeniem z kolorowymi wstążkami w mglistym lesie" width="360" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/14.webp" data-lightbox="2024" data-w="900" data-h="1600"><img src="assets/img/galeria/2024/14-m.webp" alt="Scena-namiot ozdobiona kolorowymi wstążkami, fotele z patchworkowymi kocami" width="360" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/15.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/15-m.webp" alt="Roześmiani uczestnicy pod parasolami na mglistej polanie" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/16.webp" data-lightbox="2024" data-w="900" data-h="1600"><img src="assets/img/galeria/2024/16-m.webp" alt="Dziewczyna kuca pod parasolem wśród publiczności w deszczu" width="360" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/17.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/17-m.webp" alt="Świece i przypinki na stoisku z rękodziełem" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/18.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/18-m.webp" alt="Uczestniczka w kolorowym stroju robi zdjęcie telefonem przy belach siana" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/19.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/19-m.webp" alt="Uczestnicy z pomalowanymi twarzami wygłupiają się na trawie w słońcu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/20.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/20-m.webp" alt="Para wita się z psem na łące w popołudniowym świetle" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/21.webp" data-lightbox="2024" data-w="1072" data-h="1600"><img src="assets/img/galeria/2024/21-m.webp" alt="Dziewczyna zerka zza sitodrukowej ramy z festiwalowym wzorem" width="429" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/22.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/22-m.webp" alt="Relaksacja z kurantami na łące w słoneczny poranek" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/23.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/23-m.webp" alt="Lawenda i polne zioła rozłożone na drewnianym stole" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/24.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/24-m.webp" alt="Narzędzia i skrawki skóry na macie podczas warsztatów rękodzieła" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/25.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/25-m.webp" alt="Kawałki płytek ceramicznych w pudełkach na warsztatach mozaiki" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/26.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/26-m.webp" alt="Gość festiwalu opowiada ze sceny podczas rozmowy" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/27.webp" data-lightbox="2024" data-w="1066" data-h="1600"><img src="assets/img/galeria/2024/27-m.webp" alt="Skrzypaczka w okularach przeciwsłonecznych na scenie przed ludowo zdobionymi panelami" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/28.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/28-m.webp" alt="Wokalistka z dredami gra na cajonie na scenie z kolorowymi wstążkami" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/29.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/29-m.webp" alt="Boso w tańcu na polanie w popołudniowym słońcu" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/30.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/30-m.webp" alt="Splecione dłonie w korowodzie tanecznym" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/31.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/31-m.webp" alt="Dekoracje z materiałowych wstążek na drzewie pod wieczornym niebem" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/32.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/32-m.webp" alt="Uśmiechnięta dziewczyna w pomarańczowym swetrze w świetle zachodzącego słońca nad górami" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/33.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/33-m.webp" alt="Uczestnicy na ławkach przed schroniskiem podziwiają zachód słońca nad Beskidami" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/34.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/34-m.webp" alt="Perkusistka na scenie na tle projekcji starego filmu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/35.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/35-m.webp" alt="Skrzypaczka gra na scenie w czerwonym świetle" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/36.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/36-m.webp" alt="Skrzypek o długich włosach gra skupiony na tle kolorowych wstążek" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/37.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/37-m.webp" alt="Serdeczny uścisk na scenie przed ludowo zdobioną ścianą" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/38.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/38-m.webp" alt="Roześmiany basista w niebieskim świetle sceny" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/39.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/39-m.webp" alt="Taniec w błocie przed sceną w fioletowych światłach" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/40.webp" data-lightbox="2024" data-w="1280" data-h="1600"><img src="assets/img/galeria/2024/40-m.webp" alt="Pozowanie do zdjęcia przy podświetlonym smoku z gałęzi we mgle" width="512" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2024/41.webp" data-lightbox="2024" data-w="1600" data-h="1066"><img src="assets/img/galeria/2024/41-m.webp" alt="Nocny koncert pod księżycem, tłum przed rozświetloną sceną" width="640" height="426" loading="lazy" decoding="async"></a></li>
+    </ul>
+    <nav class="gd-edycja-dalej" aria-label="Inne edycje">
+      <a class="gd-btn gd-btn-secondary" href="#edycja-2025" data-edycja="2025"><span aria-hidden="true">←</span> 2025</a>
+      <a class="gd-btn gd-btn-secondary" href="#edycja-2023" data-edycja="2023">2023 <span aria-hidden="true">→</span></a>
+    </nav>
+  </section>
+  <section class="gd-edycja" id="edycja-2023" aria-labelledby="edycja-2023-h">
+    <header class="gd-edycja-head">
+      <div class="gd-section-heading">
+        <span class="gd-ornament" aria-hidden="true"></span>
+        <div>
+          <p class="gd-eyebrow">3. edycja</p>
+          <h2 class="gd-heading" id="edycja-2023-h">grajdół 2023</h2>
+          <p class="gd-edycja-meta">czerwiec 2023 · Wierchomla</p>
+          
+        </div>
+      </div>
+      <p class="gd-edycja-licznik"><strong>39</strong> zdjęć</p>
+    </header>
+    <p class="gd-filmy-brak">Aftermovie z tej edycji nie ma na naszym kanale – <a class="gd-link" href="https://www.youtube.com/@grajdofestiwal1336">zobacz inne filmy na YouTube</a>.</p>
+    <ul class="gd-zdjecia" aria-label="Zdjęcia z 2023 roku (39)">
+      <li><a href="assets/img/galeria/2023/01.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/01-m.webp" alt="Para w wysokiej trawie z kolorowymi wstążkami, w tle góry" width="640" height="426" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/02.webp" data-lightbox="2023" data-w="1072" data-h="1600"><img src="assets/img/galeria/2023/02-m.webp" alt="Namioty na polanie o zmierzchu, w tle pasmo gór" width="429" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/03.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/03-m.webp" alt="Dwie osoby idą przez festiwalową łąkę" width="640" height="426" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/04.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/04-m.webp" alt="Ekipa rozstawia barierki przed festiwalem" width="640" height="426" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/05.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/05-m.webp" alt="Ręcznie malowany drogowskaz „Scena Główna”" width="640" height="426" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/06.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/06-m.webp" alt="Kobieta w kapeluszu na tle gontowej ściany" width="640" height="426" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/07.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/07-m.webp" alt="Dwie osoby stoją na głowach na łące, w tle scena" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/08.webp" data-lightbox="2023" data-w="1600" data-h="1072"><img src="assets/img/galeria/2023/08-m.webp" alt="Zabawa w siłowanie na trawie przed sceną" width="640" height="429" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/09.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/09-m.webp" alt="Para w słuchawkach siedzi na trawie przy scenie" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/10.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/10-m.webp" alt="Uczestnicy słuchają spotkania pod kolorowymi wstążkami" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/11.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/11-m.webp" alt="Spotkanie pod zadaszeniem w lesie, kurtka z napisem „Miłość zwycięży śmierć”" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/12.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/12-m.webp" alt="Spotkanie autorskie z książkami pod wstążkami" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/13.webp" data-lightbox="2023" data-w="1066" data-h="1600"><img src="assets/img/galeria/2023/13-m.webp" alt="Prelegentka z mikrofonem w fotelu podczas rozmowy" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/14.webp" data-lightbox="2023" data-w="1600" data-h="1480"><img src="assets/img/galeria/2023/14-m.webp" alt="Malowanie twarzy na festiwalowej łące" width="640" height="592" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/15.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/15-m.webp" alt="Taniec na trawie w słońcu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/16.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/16-m.webp" alt="Tłum tańczy pod gołym niebem" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/17.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/17-m.webp" alt="Czarno-biały kadr z rozśpiewaną publicznością" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/18.webp" data-lightbox="2023" data-w="1066" data-h="1600"><img src="assets/img/galeria/2023/18-m.webp" alt="Wokalista w kapeluszu tańczy z publicznością o zmierzchu" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/19.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/19-m.webp" alt="Wieczór na łące, objęta para słucha koncertu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/20.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/20-m.webp" alt="Zespół na scenie z logo Grajdołu, trąbka i saz" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/21.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/21-m.webp" alt="Brodaty muzyk z darbuką na tle logo festiwalu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/22.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/22-m.webp" alt="Muzyk grający na nyckelharpie" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/23.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/23-m.webp" alt="Dudziarz na scenie obwieszonej zielenią i lampionami" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/24.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/24-m.webp" alt="Śpiewaczka z akordeonem i zespół pod lampionami" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/25.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/25-m.webp" alt="Śpiewaczka w turbanie gra na czerwonym akordeonie" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/26.webp" data-lightbox="2023" data-w="1066" data-h="1600"><img src="assets/img/galeria/2023/26-m.webp" alt="Wokalistka w wianku z ukulele w zielonym świetle" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/27.webp" data-lightbox="2023" data-w="1066" data-h="1600"><img src="assets/img/galeria/2023/27-m.webp" alt="Gitarzysta przy czerwonym lampionie" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/28.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/28-m.webp" alt="Gitarzysta i wokalistka śpiewają w czerwonym świetle" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/29.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/29-m.webp" alt="Wokalista z gitarą i syntezatorem" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/30.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/30-m.webp" alt="Wokalista przy syntezatorach, w tle czerwony lampion" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/31.webp" data-lightbox="2023" data-w="1066" data-h="1600"><img src="assets/img/galeria/2023/31-m.webp" alt="Klawiszowiec przy czerwonym lampionie" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/32.webp" data-lightbox="2023" data-w="1066" data-h="1600"><img src="assets/img/galeria/2023/32-m.webp" alt="Wokalistka przy klawiszach w różowym świetle" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/33.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/33-m.webp" alt="Skrzypce i gitara na scenie w różowym świetle" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/34.webp" data-lightbox="2023" data-w="1066" data-h="1600"><img src="assets/img/galeria/2023/34-m.webp" alt="Skrzypek w niebieskim świetle sceny" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/35.webp" data-lightbox="2023" data-w="1066" data-h="1600"><img src="assets/img/galeria/2023/35-m.webp" alt="Śpiewaczka w ciemności, oświetlona czerwonym światłem" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/36.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/36-m.webp" alt="Brodaty muzyk z profilu pod zwisającymi ziołami" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/37.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/37-m.webp" alt="Perkusista podczas nocnego koncertu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/38.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/38-m.webp" alt="Perkusista na tle świateł sceny" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2023/39.webp" data-lightbox="2023" data-w="1600" data-h="1066"><img src="assets/img/galeria/2023/39-m.webp" alt="Neonowe dłonie manekina w nocnej dekoracji" width="640" height="426" loading="lazy" decoding="async"></a></li>
+    </ul>
+    <nav class="gd-edycja-dalej" aria-label="Inne edycje">
+      <a class="gd-btn gd-btn-secondary" href="#edycja-2024" data-edycja="2024"><span aria-hidden="true">←</span> 2024</a>
+      <a class="gd-btn gd-btn-secondary" href="#edycja-2022" data-edycja="2022">2022 <span aria-hidden="true">→</span></a>
+    </nav>
+  </section>
+  <section class="gd-edycja" id="edycja-2022" aria-labelledby="edycja-2022-h">
+    <header class="gd-edycja-head">
+      <div class="gd-section-heading">
+        <span class="gd-ornament" aria-hidden="true"></span>
+        <div>
+          <p class="gd-eyebrow">2. edycja</p>
+          <h2 class="gd-heading" id="edycja-2022-h">grajdół 2022</h2>
+          <p class="gd-edycja-meta">czerwiec 2022 · Magóry</p>
+          <p class="gd-lead">Koncerty, spotkania literackie i warsztaty w atmosferze górskiego pikniku z przyjaciółmi, z panoramą Tatr w tle.</p>
+        </div>
+      </div>
+      <p class="gd-edycja-licznik"><strong>32</strong> zdjęć · <strong>1</strong> film</p>
+    </header>
+    <div class="gd-filmy">
+      <figure class="gd-film">
+        <a class="gd-film-start" href="https://www.youtube.com/watch?v=w1RJjX1A3oY" data-yt="w1RJjX1A3oY" data-tytul="Grajdół Festiwal 2022 – Najdzikszy Festiwal w Polsce">
+          <img src="assets/img/galeria/2022/01.webp" alt="" loading="lazy">
+          <span class="gd-film-play" aria-hidden="true"></span>
+          <span class="gd-sr">Odtwórz film: </span><span class="gd-film-tytul">Grajdół Festiwal 2022 – Najdzikszy Festiwal w Polsce</span>
+        </a>
+        <figcaption>Film z YouTube – odtworzy się po kliknięciu.</figcaption>
+      </figure>
+    </div>
+    <ul class="gd-zdjecia" aria-label="Zdjęcia z 2022 roku (32)">
+      <li><a href="assets/img/galeria/2022/01.webp" data-lightbox="2022" data-w="1066" data-h="1600"><img src="assets/img/galeria/2022/01-m.webp" alt="Zielone wzgórza i jodły nad Magórami, przy drewnianym stole siedzi człowiek" width="426" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/02.webp" data-lightbox="2022" data-w="1066" data-h="1600"><img src="assets/img/galeria/2022/02-m.webp" alt="Wejście na festiwal z koronkową firanką, uśmiechnięty mężczyzna przy stoliku" width="426" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/03.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/03-m.webp" alt="Uśmiechnięty brodacz z przypinką Grajdołu na tle lasu w popołudniowym słońcu" width="640" height="426" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/04.webp" data-lightbox="2022" data-w="1066" data-h="1600"><img src="assets/img/galeria/2022/04-m.webp" alt="Mężczyzna z psem husky odpoczywa na trawie" width="426" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/05.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/05-m.webp" alt="Roześmiana dziewczyna w chustce z piłeczkami do żonglowania na łące" width="640" height="426" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/06.webp" data-lightbox="2022" data-w="1066" data-h="1600"><img src="assets/img/galeria/2022/06-m.webp" alt="Kobieta w białej sukience i wianku z czerwonych kwiatów" width="426" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/07.webp" data-lightbox="2022" data-w="1066" data-h="1600"><img src="assets/img/galeria/2022/07-m.webp" alt="Warsztaty masażu na kocu, obok tablica z programem festiwalu" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/08.webp" data-lightbox="2022" data-w="1066" data-h="1600"><img src="assets/img/galeria/2022/08-m.webp" alt="Prowadzący opowiada pod baldachimem z kolorowych wstążek" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/09.webp" data-lightbox="2022" data-w="1066" data-h="1600"><img src="assets/img/galeria/2022/09-m.webp" alt="Leniwe popołudnie w obozowisku, hamaki i chill-out" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/10.webp" data-lightbox="2022" data-w="1066" data-h="1600"><img src="assets/img/galeria/2022/10-m.webp" alt="Uśmiechnięty muzyk gra na cajonie, obok darbuka" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/11.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/11-m.webp" alt="Basista śpiewa na scenie z logo festiwalu w tle" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/12.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/12-m.webp" alt="Gitarzysta w czerwonej koszuli śpiewa do mikrofonu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/13.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/13-m.webp" alt="Wokalistka w czerwonej sukience z uniesioną ręką, za nią zespół" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/14.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/14-m.webp" alt="Zmierzch nad górami, girlandy świateł, jurta i drewniana chata" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/15.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/15-m.webp" alt="Wieczorny koncert pod namiotem ze wstążek, dwie muzyczki przy klawiszach" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/16.webp" data-lightbox="2022" data-w="1066" data-h="1600"><img src="assets/img/galeria/2022/16-m.webp" alt="Śpiewająca dziewczyna w wianku z ukulele" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/17.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/17-m.webp" alt="Perkusista w wianku przed logo Grajdołu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/18.webp" data-lightbox="2022" data-w="1066" data-h="1600"><img src="assets/img/galeria/2022/18-m.webp" alt="Bandżysta w wilczej masce na scenie" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/19.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/19-m.webp" alt="Scena z logo Grajdołu, bandżysta i sylwetki publiczności" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/20.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/20-m.webp" alt="Bandżysta w kaszkiecie w niebiesko-czerwonym świetle" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/21.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/21-m.webp" alt="Zespół z suzafonem widziany zza tłumu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/22.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/22-m.webp" alt="Perkusista w wianku gra przed logo festiwalu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/23.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/23-m.webp" alt="Cały zespół na scenie i publiczność pod logo Grajdołu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/24.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/24-m.webp" alt="Dwóch muzyków na scenie w zielono-czerwonym świetle" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/25.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/25-m.webp" alt="Gitarzysta zerka przez ramię na scenie, na pierwszym planie wokalista tyłem" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/26.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/26-m.webp" alt="Publiczność pod wstążkami w niebieskim i czerwonym świetle" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/27.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/27-m.webp" alt="Nocne tańce pod sceną" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/28.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/28-m.webp" alt="Tańczący tłum, z przodu kobieta w kapeluszu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/29.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/29-m.webp" alt="Rozbawiony tłum, mężczyzna z uniesioną ręką" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/30.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/30-m.webp" alt="Wspólne nocne śpiewanie, dziewczyna w wianku z kwiatów" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/31.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/31-m.webp" alt="Trzech mężczyzn z ekipy festiwalu rozmawia pod wstążkami" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2022/32.webp" data-lightbox="2022" data-w="1600" data-h="1066"><img src="assets/img/galeria/2022/32-m.webp" alt="Kolorowo podświetlony namiot w środku nocy" width="640" height="426" loading="lazy" decoding="async"></a></li>
+    </ul>
+    <nav class="gd-edycja-dalej" aria-label="Inne edycje">
+      <a class="gd-btn gd-btn-secondary" href="#edycja-2023" data-edycja="2023"><span aria-hidden="true">←</span> 2023</a>
+      <a class="gd-btn gd-btn-secondary" href="#edycja-2021" data-edycja="2021">2021 <span aria-hidden="true">→</span></a>
+    </nav>
+  </section>
+  <section class="gd-edycja" id="edycja-2021" aria-labelledby="edycja-2021-h">
+    <header class="gd-edycja-head">
+      <div class="gd-section-heading">
+        <span class="gd-ornament" aria-hidden="true"></span>
+        <div>
+          <p class="gd-eyebrow">1. edycja</p>
+          <h2 class="gd-heading" id="edycja-2021-h">grajdół 2021</h2>
+          <p class="gd-edycja-meta">wrzesień 2021 · Magóry</p>
+          <p class="gd-lead">Scena z palet, kilka zaprzyjaźnionych folkowych zespołów, ognisko i grupa przyjaciół. Tak się zaczęło.</p>
+        </div>
+      </div>
+      <p class="gd-edycja-licznik"><strong>38</strong> zdjęć</p>
+    </header>
+    <p class="gd-filmy-brak">Aftermovie z tej edycji nie ma na naszym kanale – <a class="gd-link" href="https://www.youtube.com/@grajdofestiwal1336">zobacz inne filmy na YouTube</a>.</p>
+    <ul class="gd-zdjecia" aria-label="Zdjęcia z 2021 roku (38)">
+      <li><a href="assets/img/galeria/2021/01.webp" data-lightbox="2021" data-w="1600" data-h="900"><img src="assets/img/galeria/2021/01-m.webp" alt="Zalesione pasma Beskidu Sądeckiego z lotu ptaka" width="640" height="360" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/02.webp" data-lightbox="2021" data-w="1200" data-h="1600"><img src="assets/img/galeria/2021/02-m.webp" alt="Chata Magóry i polana festiwalowa widziane z drona" width="480" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/03.webp" data-lightbox="2021" data-w="1600" data-h="1066"><img src="assets/img/galeria/2021/03-m.webp" alt="Uśmiechnięta dziewczyna rozpakowuje niebieską terenówkę przed Chatą Magóry" width="640" height="426" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/04.webp" data-lightbox="2021" data-w="1600" data-h="1066"><img src="assets/img/galeria/2021/04-m.webp" alt="Młodzi ludzie budują drewnianą scenę w słońcu" width="640" height="426" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/05.webp" data-lightbox="2021" data-w="1066" data-h="1600"><img src="assets/img/galeria/2021/05-m.webp" alt="Budowa sceny z palet na górskiej polanie" width="426" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/06.webp" data-lightbox="2021" data-w="1066" data-h="1600"><img src="assets/img/galeria/2021/06-m.webp" alt="Dwóch chłopaków skręca palety na scenie" width="426" height="640" loading="eager" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/07.webp" data-lightbox="2021" data-w="1066" data-h="1600"><img src="assets/img/galeria/2021/07-m.webp" alt="Szorowanie plandek na łące z widokiem na zalesione góry" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/08.webp" data-lightbox="2021" data-w="1600" data-h="1066"><img src="assets/img/galeria/2021/08-m.webp" alt="Przygotowania strefy w lesie, w tle tipi" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/09.webp" data-lightbox="2021" data-w="1600" data-h="1066"><img src="assets/img/galeria/2021/09-m.webp" alt="Kolorowe mandale rozwieszone między świerkami" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/10.webp" data-lightbox="2021" data-w="1600" data-h="1066"><img src="assets/img/galeria/2021/10-m.webp" alt="Dziewczyna przy leśnym smoku wyrzeźbionym z pnia" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/11.webp" data-lightbox="2021" data-w="1178" data-h="1600"><img src="assets/img/galeria/2021/11-m.webp" alt="Wiszące dekoracje ze sznurka na drabinie, pod nimi przyjaciele" width="471" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/12.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/12-m.webp" alt="Uśmiechnięty chłopak w kurtce przeciwdeszczowej na błotnistej drodze" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/13.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/13-m.webp" alt="Radosny chłopak niesie kanistry z wodą obok namiotów" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/14.webp" data-lightbox="2021" data-w="1064" data-h="1600"><img src="assets/img/galeria/2021/14-m.webp" alt="Mężczyzna w kapeluszu i roboczych rękawicach na łące" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/15.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/15-m.webp" alt="Brodaty mężczyzna w norweskim swetrze przy drewnianych chatkach" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/16.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/16-m.webp" alt="Dziewczyna za oknem z czerwonymi begoniami" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/17.webp" data-lightbox="2021" data-w="1064" data-h="1600"><img src="assets/img/galeria/2021/17-m.webp" alt="Dziewczyna w okularach otulona kraciastym kocem" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/18.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/18-m.webp" alt="Rozmowy przy drewnianym stole wśród świerków" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/19.webp" data-lightbox="2021" data-w="1600" data-h="984"><img src="assets/img/galeria/2021/19-m.webp" alt="Grupa przyjaciół z psem na łące" width="640" height="394" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/20.webp" data-lightbox="2021" data-w="1600" data-h="900"><img src="assets/img/galeria/2021/20-m.webp" alt="Taniec w parach na trawie, widok z góry" width="640" height="360" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/21.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/21-m.webp" alt="Para w lesie, ona w słomkowym kapeluszu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/22.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/22-m.webp" alt="Góral w kapeluszu przytula roześmianą dziewczynę" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/23.webp" data-lightbox="2021" data-w="1064" data-h="1600"><img src="assets/img/galeria/2021/23-m.webp" alt="Mężczyzna wznosi toast kubkiem" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/24.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/24-m.webp" alt="Słuchacze podczas warsztatów" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/25.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/25-m.webp" alt="Gitarzysta z harmonijką w różowej czapce" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/26.webp" data-lightbox="2021" data-w="1064" data-h="1600"><img src="assets/img/galeria/2021/26-m.webp" alt="Gitarzysta w kapturze i skrzypaczka na scenie" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/27.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/27-m.webp" alt="Zespół z akordeonem i kontrabasem podczas koncertu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/28.webp" data-lightbox="2021" data-w="1172" data-h="1600"><img src="assets/img/galeria/2021/28-m.webp" alt="Skrzypek w trakcie gry, z bliska" width="469" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/29.webp" data-lightbox="2021" data-w="1064" data-h="1600"><img src="assets/img/galeria/2021/29-m.webp" alt="Perkusista i saksofonista na tle logo Grajdół Festiwal" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/30.webp" data-lightbox="2021" data-w="1200" data-h="1600"><img src="assets/img/galeria/2021/30-m.webp" alt="Wokalista z dredami w czerwono-zielonym świetle" width="480" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/31.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/31-m.webp" alt="Gitarzysta z profilu w ciepłym nocnym świetle" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/32.webp" data-lightbox="2021" data-w="1066" data-h="1600"><img src="assets/img/galeria/2021/32-m.webp" alt="Deszczowa noc w namiocie informacyjnym z festiwalowymi torbami" width="426" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/33.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/33-m.webp" alt="Kręconowłosa dziewczyna wśród przyjaciół nocą" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/34.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/34-m.webp" alt="Roześmiana dziewczyna nocą" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/35.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/35-m.webp" alt="Troje przyjaciół w blasku ogniska" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/36.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/36-m.webp" alt="Instalacja ze sznurka świecąca w ultrafiolecie" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/37.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/37-m.webp" alt="Tłum na scenie podczas wspólnego zakończenia" width="640" height="426" loading="lazy" decoding="async"></a></li>
+      <li><a href="assets/img/galeria/2021/38.webp" data-lightbox="2021" data-w="1600" data-h="1064"><img src="assets/img/galeria/2021/38-m.webp" alt="Wszyscy na scenie pod logo Grajdołu na finał festiwalu" width="640" height="426" loading="lazy" decoding="async"></a></li>
+    </ul>
+    <nav class="gd-edycja-dalej" aria-label="Inne edycje">
+      <a class="gd-btn gd-btn-secondary" href="#edycja-2022" data-edycja="2022"><span aria-hidden="true">←</span> 2022</a>
+      <span></span>
+    </nav>
+  </section>
+</div>
+<dialog class="gd-lightbox" aria-label="Powiększone zdjęcie">
+  <figure class="gd-lightbox-in">
+    <img alt="">
+    <figcaption><span class="gd-lightbox-opis"></span> <span class="gd-lightbox-nr"></span></figcaption>
+  </figure>
+  <button class="gd-lightbox-x" type="button" aria-label="Zamknij">×</button>
+  <button class="gd-lightbox-wstecz" type="button" aria-label="Poprzednie zdjęcie"><span aria-hidden="true">←</span></button>
+  <button class="gd-lightbox-dalej" type="button" aria-label="Następne zdjęcie"><span aria-hidden="true">→</span></button>
+</dialog>
+<!-- /@galeria -->
+  </div>
+</section>
+
+</main>
+
+<!-- @footer -->
+<footer class="gd-footer">
+  <div class="gd-footer-strip" aria-hidden="true"><div class="gd-strip-fill"></div></div>
+  <div class="gd-footer-main">
+    <div>
+      <!-- Na ciemnym tle stopki fioletowe logo znika – tu wersja pomarańczowa -->
+      <img class="hp-footer-logo" src="assets/img/logo-grajdol-pomaranczowe.svg" alt="Grajdół" width="779" height="341" loading="lazy">
+      <p class="hp-footer-date">19–22 sierpnia 2027<br>Bacówka nad Wierchomlą</p>
+      <a class="hp-footer-ka" href="https://karpatart.org"><img src="assets/img/logo-karpatart.png" alt="Fundacja KarpatArt" loading="lazy"></a>
+    </div>
+    <div>
+      <h2>festiwal</h2>
+      <ul>
+        <li><a href="o-festiwalu.html">O festiwalu</a></li>
+        <li><a href="edycja-2027.html">Edycja 2027</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="index.html#aktualnosci">Aktualności</a></li>
+        <li><a href="poprzednie-edycje.html">Poprzednie edycje</a></li>
+        <li><a href="o-festiwalu.html#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>ekipa</h2>
+      <ul>
+        <li><a href="poznaj-nas.html">Poznaj nas</a></li>
+        <li><a href="dzialaj-z-nami.html">Działaj z nami</a></li>
+        <li><a href="dzialaj-z-nami.html#wolontariat">Wolontariat</a></li>
+        <li><a href="dzialaj-z-nami.html#wesprzyj">Wesprzyj nas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>kontakt</h2>
+      <ul>
+        <li><a href="mailto:kontakt@grajdolfestiwal.pl">kontakt@grajdolfestiwal.pl</a></li>
+        <li><a href="mailto:fundacja@karpatart.org">fundacja@karpatart.org</a></li>
+        <li><a href="https://www.instagram.com/grajdol_festiwal/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/grajdolfestiwal">Facebook</a></li>
+        <li><a href="https://www.youtube.com/@grajdofestiwal1336">YouTube</a></li>
+        <li><a href="https://linktr.ee/grajdol.karpatart">Wszystkie linki</a></li>
+        <li><button class="gd-link-btn" type="button" data-newsletter-otworz>Newsletter</button></li>
+      </ul>
+    </div>
+    <div class="gd-footer-note">
+      <span>Organizator: Fundacja KarpatArt, Nowy Sącz</span>
+      <span>© <span data-year>2026</span> Fundacja KarpatArt</span>
+    </div>
+  </div>
+</footer>
+<!-- Newsletter (MailerLite). TODO(newsletter): w data-akcja wstaw adres z MailerLite:
+     Forms → Embedded form → HTML code → atrybut action formularza
+     (https://assets.mailerlite.com/jsonp/<konto>/forms/<formularz>/subscribe). Puste = okienko się nie pokazuje. -->
+<aside class="gd-newsletter" data-akcja="" role="dialog" aria-labelledby="nl-h" aria-describedby="nl-opis" hidden>
+  <button class="gd-newsletter-x" type="button" aria-label="Zamknij okienko newslettera">×</button>
+  <p class="gd-eyebrow">Newsletter</p>
+  <h2 class="gd-newsletter-h" id="nl-h">zapisz się</h2>
+  <p class="gd-newsletter-opis" id="nl-opis">Bilety, line-up, nabory i wydarzenia – raz na jakiś czas, bez spamu.</p>
+  <form class="gd-newsletter-form" method="post" novalidate>
+    <label class="gd-sr" for="nl-email">Adres e-mail</label>
+    <input id="nl-email" name="fields[email]" type="email" autocomplete="email" required placeholder="twoj@email.pl">
+    <input type="hidden" name="ml-submit" value="1">
+    <input type="hidden" name="anticsrf" value="true">
+    <button class="gd-btn gd-btn-primary gd-btn-maly" type="submit">Zapisz mnie</button>
+    <p class="gd-newsletter-zgoda">Zapisując się, zgadzasz się na wiadomości od Fundacji KarpatArt. Wypiszesz się jednym kliknięciem w każdym mailu.</p>
+    <p class="gd-newsletter-stan" role="status" aria-live="polite"></p>
+  </form>
+</aside>
+<!-- /@footer -->
+</body>
+</html>

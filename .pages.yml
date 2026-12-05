@@ -26,7 +26,7 @@ content:
         options:
           format: yyyy-MM-dd
       - name: lead
-        label: Zajawka (1–2 zdania na liście wpisów i w podglądzie linku)
+        label: Zajawka (1–2 zdania na karcie wpisu na stronie głównej)
         type: text
       - name: image
         label: Zdjęcie główne (poziome, najlepiej do 2000 px szerokości)
@@ -318,6 +318,16 @@ content:
                     type: text
               - name: przycisk
                 label: Przycisk
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+              - name: przycisk_2
+                label: 'Przycisk 2 (galeria)'
                 type: object
                 fields:
                   - name: tekst
@@ -866,6 +876,75 @@ content:
               - name: tytul
                 label: 'Tytuł'
                 type: string
+      - name: strona_galeria
+        label: 'Galeria'
+        type: file
+        path: 'content/strony/galeria.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+              - name: opis_udostepnienia
+                label: 'Opis podglądu linku'
+                type: text
+          - name: hero
+            label: 'Nagłówek strony'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: Akapit
+                type: text
+          - name: edycje
+            label: 'Edycje (kolejność = kolejność na stronie, najnowsza pierwsza). Zdjęcia edycji leżą w assets/img/galeria/<rok>/ – dodaje je Adam.'
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{rok} – {numer}'
+            fields:
+              - name: rok
+                label: 'Rok (musi się zgadzać z folderem zdjęć, np. 2025)'
+                type: string
+              - name: numer
+                label: 'Numer edycji (np. 5. edycja)'
+                type: string
+              - name: kiedy
+                label: 'Kiedy (np. 12–15 czerwca 2025)'
+                type: string
+              - name: miejsce
+                label: 'Miejsce'
+                type: string
+              - name: opis
+                label: 'Opis (1–2 zdania)'
+                type: text
+              - name: filmy
+                label: 'Aftermovie i inne filmy z YouTube'
+                type: object
+                list: true
+                fields:
+                  - name: tytul
+                    label: 'Tytuł filmu'
+                    type: string
+                  - name: link
+                    label: 'Link do filmu na YouTube'
+                    type: string
       - name: strona_poznaj_nas
         label: 'Poznaj nas'
         type: file
