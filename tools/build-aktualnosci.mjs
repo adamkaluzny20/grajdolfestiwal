@@ -113,7 +113,8 @@ const hero = (eyebrow, tytul, lead, tlo) => `<section class="pg-hero" aria-label
     <h1 id="pg-h">${esc(tytul)}</h1>
     ${lead ? `<p>${esc(lead)}</p>` : ''}
   </div>
-</section>`;
+</section>
+<div class="gd-wzorek" aria-hidden="true"></div>`;
 
 // --- strony wpisów -----------------------------------------------------------
 await rm(OUT, { recursive: true, force: true });

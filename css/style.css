@@ -347,3 +347,80 @@ main [id] { scroll-margin-top: 130px; }
   .pg-panel .gd-section-heading .gd-ornament { display: none; }
   .pg-hero::after { width: 110%; right: -40%; }
 }
+
+/* =====================================================================
+   RUNDA 2 (uwagi Adama): wszystko bardziej obłe, przyciski jako wycinki
+   z jednego gradientu, w hero drugorzędne elementy po prawej, więcej wzorków.
+   ===================================================================== */
+:root {
+  --obly: 28px;            /* karty, panele, pudełka */
+  --obly-duzy: 44px;       /* duże panele na zdjęciach */
+  /* gradient w odcieniach plakatu: rdza → pomarańcz → ochra → żółć */
+  --gradient-cta: linear-gradient(100deg, #dc6a2c 0%, #f29e01 30%, #e6a312 55%, #d8d03e 80%, #c9cf5a 100%);
+  --wzor-poziomy: url("../assets/img/2027/ozdobnik-4-poziomy.png");
+  --wzor-poziomy-2: url("../assets/img/2027/ozdobnik-7-poziomy.png");
+  --wzor-poziomy-3: url("../assets/img/2027/ozdobnik-1-poziomy.png");
+}
+
+/* Przyciski: pigułki; tło to wycinek gradientu ~2,5× szerszego od przycisku –
+   kolejne przyciski pokazują inne kawałki, po najechaniu wycinek się przesuwa */
+.gd-btn { border-radius: var(--radius-pill); }
+.gd-btn-primary, .gd-btn-band { background: var(--gradient-cta) 0% 50% / 250% 100%; color: var(--sliwka); transition: transform .15s ease, background-position .4s ease; }
+.gd-btn + .gd-btn-primary, .gd-btn + .gd-btn-band, .hp-header-cta { background-position: 55% 50%; }
+.gd-btn-band, .pg-cta-row .gd-btn-primary { background-position: 100% 50%; }
+.gd-btn-primary:hover, .gd-btn-band:hover { background-color: transparent; background-position: 35% 50%; }
+
+/* Obłe pudełka */
+.pg-panel { border-radius: var(--obly-duzy); }
+.gd-news { border-radius: var(--obly-duzy); }
+.pg-card, .hp-pillar, .hp-contact, .gd-news-card, .pg-ticket, .pg-band .hp-cal, .gd-photo-frame, .ph { border-radius: var(--obly); }
+.pg-card, .gd-news-card, .pg-ticket { overflow: hidden; }
+.gd-news-card-img { border-radius: var(--obly) var(--obly) 0 0; }
+.hp-gallery > * { border-radius: var(--obly); }
+.gd-photo-frame img { border-radius: calc(var(--obly) - 10px); }
+.gd-tag, .pg-subnav a { border-radius: var(--radius-pill); }
+.pg-ticket::after { display: none; }
+
+/* ---------- Hero: główne info po lewej, reszta po prawej ---------- */
+.hp-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: end; gap: var(--space-8) clamp(32px, 6vw, 96px); }
+.hp-hero-main { display: flex; flex-direction: column; gap: var(--space-3); align-self: center; }
+.hp-hero-side { display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: var(--space-4); }
+.hp-hero-side .hp-hero-kicker { font-size: clamp(26px, 2.6vw, 38px); }
+.hp-hero-title { width: min(100%, 520px); }
+/* nakładka cieniuje teraz obie strony, bo tekst jest też po prawej */
+.hp-hero .gd-media::after { background: linear-gradient(100deg, rgba(67, 40, 58, .82) 0%, rgba(67, 40, 58, .5) 45%, rgba(67, 40, 58, .55) 70%, rgba(67, 40, 58, .78) 100%); }
+/* o festiwalu na stronie głównej – panel po prawej */
+.pg-foto-prawo .pg-panel { margin-left: auto; }
+
+/* ---------- Wzorki ---------- */
+/* pas ze wzorkiem między nagłówkiem podstrony a treścią (rozdziela zdjęcia) */
+.gd-wzorek { height: 56px; background: var(--krem) var(--tlo-papier) center / cover; display: flex; align-items: center; border-bottom: 1.5px solid rgba(94, 92, 45, .25); }
+.gd-wzorek::before { content: ""; flex: 1; height: 30px; background-color: var(--oliwka-ciemna); -webkit-mask: var(--wzor-poziomy) left center / auto 100% repeat-x; mask: var(--wzor-poziomy) left center / auto 100% repeat-x; }
+/* karty: wzorek u góry zamiast gładkiej kreski */
+.pg-card { border-top: 0; padding-top: calc(var(--space-6) + 18px); }
+.pg-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 18px; background-color: var(--oliwka); -webkit-mask: var(--wzor-poziomy-2) left center / auto 100% repeat-x; mask: var(--wzor-poziomy-2) left center / auto 100% repeat-x; }
+.pg-cards > .pg-card:nth-child(3n+2)::before { background-color: var(--ochra); -webkit-mask-image: var(--wzor-poziomy-3); mask-image: var(--wzor-poziomy-3); }
+.pg-cards > .pg-card:nth-child(3n)::before { background-color: var(--oliwka-ciemna); -webkit-mask-image: var(--wzor-poziomy); mask-image: var(--wzor-poziomy); }
+.pg-card-band::before { background-color: var(--ochra); }
+/* baner „Ważne”: wzorek wzdłuż górnej krawędzi */
+.gd-news { position: relative; overflow: hidden; padding-top: calc(var(--space-6) + 22px); }
+.gd-news::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 20px; background-color: var(--ochra); opacity: .85; -webkit-mask: var(--wzor-poziomy-3) left center / auto 100% repeat-x; mask: var(--wzor-poziomy-3) left center / auto 100% repeat-x; }
+/* pasy akwarelowe: wzorek u góry i u dołu */
+.pg-band::after, .hp-band::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 26px; background-color: var(--oliwka-ciemna); opacity: .7; -webkit-mask: var(--wzor-poziomy-2) left center / auto 100% repeat-x; mask: var(--wzor-poziomy-2) left center / auto 100% repeat-x; pointer-events: none; z-index: 1; }
+.hp-band::after { background-color: var(--ochra); }
+/* bilety: wzorek nad ceną */
+.pg-ticket-price { position: relative; padding-top: var(--space-4); }
+.pg-ticket-price::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background-color: var(--ochra); opacity: .7; -webkit-mask: var(--wzor-poziomy) left center / auto 100% repeat-x; mask: var(--wzor-poziomy) left center / auto 100% repeat-x; }
+
+@media (max-width: 860px) {
+  .hp-hero-in { grid-template-columns: 1fr; }
+  .hp-hero-side { padding-bottom: 0; }
+  .hp-hero .gd-media::after { background: linear-gradient(180deg, rgba(67, 40, 58, .7) 0%, rgba(67, 40, 58, .62) 60%, rgba(67, 40, 58, .82) 100%); }
+  .pg-foto-prawo .pg-panel { margin-left: 0; }
+}
+@media (max-width: 720px) {
+  :root { --obly: 22px; --obly-duzy: 30px; }
+  .gd-wzorek { height: 44px; }
+  .gd-wzorek::before { height: 22px; }
+  .hp-news .gd-news { border-radius: 0; }
+}
