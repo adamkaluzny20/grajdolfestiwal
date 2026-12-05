@@ -7,7 +7,6 @@
   },
   "hero": {
     "haslo": "Górskie święto przygody, sztuki i społecznego zaangażowania",
-    "lead": "Ulubieni ludzie, muzyka, tańce, harce, figle. Tam, gdzie zawsze – Bacówka nad Wierchomlą.",
     "przycisk": {
       "tekst": "Czym jest Grajdół?",
       "link": "o-festiwalu.html"
@@ -48,13 +47,13 @@
     "nadtytul": "Kalendarium",
     "tytul": "co przed nami",
     "lead": "Grajdół to nie tylko festiwal, lecz cały rok aktywności. Organizujemy Grajdołki, (jednodniową skondensowaną formę mikrofestiwalu) a także warsztaty i wyjazdy integracyjne. ",
+    "sezon": "Sezon 2026/27",
     "kalendarium": [
       {
         "data": "przełom XI/XII 2026",
         "status": "trwa",
         "tytul": "start sprzedaży i naborów",
         "opis": "Bilety na Grajdół 2027 i pierwsze open calle – zaczynamy od muzycznego.",
-        "miejsce": "",
         "link": "edycja-2027.html#bilety"
       },
       {
@@ -62,8 +61,7 @@
         "status": "nadchodzace",
         "tytul": "grajdołowa wigilia i grajdołek świąteczny",
         "opis": "Od 12:00 w ŻyWej Pracowni (wstęp wolny), wieczorem koncerty w Klubie RE.",
-        "miejsce": "Kraków",
-        "link": ""
+        "miejsce": "Kraków"
       },
       {
         "data": "19–22.08.2027",
@@ -73,8 +71,7 @@
         "miejsce": "Bacówka nad Wierchomlą",
         "link": "edycja-2027.html"
       }
-    ],
-    "sezon": "Sezon 2026/27"
+    ]
   },
   "past": {
     "nadtytul": "Poprzednie edycje",
@@ -105,7 +102,6 @@
     "nadtytul": "Instagram",
     "tytul": "z życia grajdołu",
     "lead": "Zdjęcia, zapowiedzi i kulisy – prosto z naszego profilu.",
-    "feed_id": "",
     "przycisk": {
       "tekst": "Obserwuj @grajdol_festiwal",
       "link": "https://www.instagram.com/grajdol_festiwal/"
