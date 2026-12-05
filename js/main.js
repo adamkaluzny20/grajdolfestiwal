@@ -28,17 +28,19 @@
   if (year) year.textContent = new Date().getFullYear();
 })();
 
-// Tła wideo: wczytaj dopiero na szerszym ekranie i bez ograniczonego ruchu – inaczej zostaje kadr (poster).
+// Tła wideo: na telefonie pionowa wersja (data-src-m), na komputerze pozioma (data-src).
+// Przy ograniczonym ruchu i oszczędzaniu danych zostaje sam kadr (poster).
 (function () {
   var vids = document.querySelectorAll(".gd-media video[data-src]");
   if (!vids.length) return;
   var spokoj = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var waski = window.matchMedia("(max-width: 720px)").matches;
   var oszczedny = navigator.connection && navigator.connection.saveData;
-  if (spokoj || waski || oszczedny) return;
+  if (spokoj || oszczedny) return;
+  var telefon = window.matchMedia("(max-width: 720px)").matches;
   vids.forEach(function (v) {
+    var src = (telefon && v.getAttribute("data-src-m")) || v.getAttribute("data-src");
     v.autoplay = true;
-    v.src = v.getAttribute("data-src");
+    v.src = src;
     v.play().catch(function () {});
   });
 })();

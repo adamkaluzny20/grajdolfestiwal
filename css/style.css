@@ -266,6 +266,6 @@ main [id] { scroll-margin-top: 130px; }
 .pg-hero .gd-eyebrow { color: var(--ochra); }
 .pg-hero p { color: var(--krem); }
 .pg-hero .pg-subnav a { color: var(--sliwka); background: rgba(237, 227, 181, .88); border-color: var(--krem); }
-.pg-hero .gd-media img[src*="trabka"] { object-position: 50% 25%; }
-.pg-hero .gd-media img[src*="scena"] { object-position: 50% 40%; }
+.pg-hero .gd-media [poster*="trabka"] { object-position: 50% 25%; }
+.pg-hero .gd-media [poster*="scena"] { object-position: 50% 40%; }
 .hp-hero-paper .hp-hero-hills { height: clamp(80px, 11vw, 170px); }

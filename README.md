@@ -107,8 +107,11 @@ Ceny wpisuje się w `bilety[].cena`, pulę chowa `widoczny: false`.
 
 ## Tła z filmów i zdjęć
 
-- `assets/video/hero-dron.mp4` (hero na stronie głównej) i `pas-taniec.mp4` (pas „Bądź na bieżąco”): nieme pętle po ok. 1 MB, wycięte z aftermovie 2025. Obok każdej leży kadr `.jpg`.
-- Kadr widać na telefonie (do 720 px), przy włączonym ograniczeniu ruchu i w trybie oszczędzania danych. Odpowiada za to skrypt na końcu `js/main.js`.
-- Nagłówki podstron i galeria „Tak było” korzystają ze zdjęć z `assets/img/foto/` (2023 i 2025, z Dysku). Pliki `-m.jpg` to miniatury 800 px.
-- Zmiana tła: podmień plik albo ścieżkę w `<div class="gd-media">` na górze sekcji. Przyciemnienie ustawia `.gd-media::after` w `css/style.css`.
-- Przed publikacją warto potwierdzić u autorów zdjęć i filmu, jak mają być podpisani.
+- Wszystkie pętle są nieme i leżą w `assets/video/`. Każda ma dwie wersje: poziomą na komputer (`nazwa.mp4`, 1280 px) i pionową na telefon (`nazwa-m.mp4`, 540 px).
+- Wersje poziome są wycięte z aftermovie 2025. Pionowe pochodzą z rolek: wolontariusze, IK_dzien 1, IK_grajdolowicze i grajdół 2.
+- Strona główna: `hero-dron` w hero i `pas-taniec` w pasie „Bądź na bieżąco”.
+- Podstrony: `o-festiwalu`, `edycja`, `poprzednie`, `poznaj` i `dzialaj`. Kadrem zastępczym (`poster`) jest zdjęcie z `assets/img/foto/`.
+- Wersję wybiera skrypt na końcu `js/main.js`, przy szerokości ekranu do 720 px pionową. Przy ograniczeniu ruchu i w trybie oszczędzania danych film się nie wczytuje i zostaje sam kadr.
+- Zmiana tła: podmień pliki albo atrybuty `data-src`, `data-src-m` i `poster` w `<div class="gd-media">` na górze sekcji. Przyciemnienie ustawia `.gd-media::after` w `css/style.css`.
+- Galeria „Tak było” korzysta z miniatur `-m.jpg` z `assets/img/foto/`.
+- Przed publikacją warto potwierdzić u autorów zdjęć i filmów, jak mają być podpisani.
