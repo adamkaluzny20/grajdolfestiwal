@@ -1,22 +1,22 @@
 {
   "strona": {
-    "tytul": "O festiwalu – Grajdół Festiwal",
-    "opis": "Czym jest Grajdół, skąd się wziął, po co go robimy i jak. Historia od sceny z palet w 2021 roku i odpowiedzi na najczęstsze pytania.",
+    "tytul": "O festiwalu – Grajdół Festiwal 2027",
+    "opis": "Czym jest Grajdół, skąd się wziął, po co go robimy i jak. Historia od samego początku i odpowiedzi na najczęstsze pytania.",
     "tytul_udostepnienia": "O festiwalu Grajdół"
   },
   "hero": {
     "nadtytul": "O festiwalu",
-    "tytul": "czym jest grajdół?",
-    "akapit": "Górskie spotkanie ludzi, muzyki i rozmów, które wyrosło z ogniska i sceny z palet."
+    "tytul": "czym jest Grajdół?",
+    "akapit": "Górskie święto przygody, sztuki i społecznego zaangażowania, zapoczątkowane od spotkań przyjaciół na beskidzkim szlaku."
   },
   "historia": {
-    "nadtytul": "Skąd się wziął",
+    "nadtytul": "Skąd się wziął?",
     "tytul": "z przypadku i potrzeby serca",
-    "tresc": "\n        <p data-makieta=\"parafraza\">Było pandemiczne lato. Grupa znajomych, harcerzy i studentów co roku spędzała ostatnie dni sierpnia nad Popradem, wspierając wolontariacko organizatorów Pannoniki. Kiedy okazało się, że tamto święto się nie odbędzie, postanowiliśmy spotkać się tak czy siak – w górach, przy ognisku, z muzyką na żywo.</p>\n        <p data-makieta=\"parafraza\">Znaleźliśmy gościnne miejsce, skrzyknęliśmy przyjaciół, zrobiliśmy zrzutkę, zbudowaliśmy scenę z palet i zaprosiliśmy kilka znajomych folkowych zespołów. O zadaszeniu zapomnieliśmy, ale niebo tamtej nocy było czyściutkie.</p>\n        <p data-makieta=\"parafraza\">Kilka miesięcy później zrobiliśmy kolejne spotkanie – z większą sceną, większą liczbą zespołów i gośćmi, z którymi dyskusje toczyły się do rana. Potem jeszcze kilka. Pięć edycji, na każdej więcej uczestników. Nasz zespół urósł o osoby, które kiedyś obserwowały nas z daleka, potem kupiły bilet, zgłosiły się na wolontariat, a dziś współtworzą z nami Grajdół.</p>\n        <p data-makieta=\"parafraza\">W 2026 roku zrobiliśmy sobie przerwę, żeby przemyśleć formułę festiwalu. W 2027 wracamy.</p>\n      ",
+    "tresc": "<p>PLACEHOLDER: Było pandemiczne lato. Grupa znajomych, harcerzy i studentów co roku spędzała ostatnie dni sierpnia nad Popradem, wspierając wolontariacko organizatorów Festiwalu Pannonica. Kiedy okazało się, że tamto święto się nie odbędzie, postanowiliśmy spotkać się tak czy siak – w górach, przy ognisku, z muzyką na żywo.</p><p>Znaleźliśmy gościnne miejsce, skrzyknęliśmy przyjaciół, zrobiliśmy zrzutkę, zbudowaliśmy scenę z palet i zaprosiliśmy kilka znajomych folkowych zespołów. O zadaszeniu zapomnieliśmy, ale niebo tamtej nocy było czyściutkie.</p><p>Kilka miesięcy później zrobiliśmy kolejne spotkanie – z większą sceną, większą liczbą zespołów i gośćmi, z którymi dyskusje toczyły się do rana. Potem jeszcze kilka. Pięć edycji, na każdej więcej uczestników. Nasz zespół urósł o osoby, które kiedyś obserwowały nas z daleka, potem kupiły bilet, zgłosiły się na wolontariat, a dziś współtworzą z nami Grajdół.</p><p>W 2026 roku zrobiliśmy sobie przerwę, żeby przemyśleć formułę festiwalu. W 2027 wracamy.</p>",
     "podpis": "Grajdół 2025"
   },
   "czemu": {
-    "nadtytul": "Czemu to robimy",
+    "nadtytul": "Czemu to robimy?",
     "tytul": "potrzebujemy przestrzeni dobrych spotkań",
     "tresc": "\n      <p data-makieta=\"parafraza\">W niepewnym, coraz bardziej wirtualnym świecie potrzebujemy miejsc, które wyłamują się z logiki baniek, polaryzacji i algorytmów. Miejsc, gdzie w dobrym towarzystwie można obcować z żywą sztuką, tworzoną przez ludzi i dla ludzi, i gdzie mogą zawiązywać się społeczności.</p>\n      <p data-makieta=\"parafraza\">Czytając Wasze ankiety i rozmawiając z Wami na żywo widzimy, że w tym jesteśmy niemal jednomyślni. Wszyscy czujemy potrzebę dobrego towarzystwa. My, nieco górnolotnie, nazywamy to odbudową wspólnotowości.</p>\n    ",
     "karta": {
@@ -33,11 +33,11 @@
     }
   },
   "jak": {
-    "nadtytul": "Jak to robimy",
+    "nadtytul": "Jak to robimy?",
     "tytul": "po godzinach, cały rok",
-    "tresc": "\n      <p data-makieta=\"tekst\">Grajdół robi zespół przyjaciół i wolontariuszy, podzielony na działki: program muzyczny, warsztaty i spotkania, stoiska, budowę i infrastrukturę, scenografię, wolontariat, administrację i granty. Przygotowania trwają praktycznie cały rok – od pierwszych naborów jesienią po rozbiórkę scen po festiwalu.</p>\n      <p data-makieta=\"parafraza\">Chcemy, żeby festiwal był jednocześnie dostępny cenowo, uczciwie płacił artystom, zachował kameralny klimat, oferował ciekawy program, był bezpieczny i został w miejscu, z którym się zrośliśmy. Sama sprzedaż biletów tego nie spina – dlatego budżet opieramy też na dotacjach, współpracy z partnerami i wsparciu naszej społeczności.</p>\n      <p>Organizatorem festiwalu jest <a class=\"gd-link\" href=\"poznaj-nas.html#fundacja\">Fundacja KarpatArt</a>.</p>\n    ",
+    "tresc": "<p>Grajdół robi zespół wolontariuszy. Przygotowania trwają praktycznie cały rok – od pierwszych naborów jesienią po rozbiórkę scen po festiwalu.</p><p>Chcemy, żeby festiwal był jednocześnie dostępny cenowo, uczciwie płacił artystom, zachował kameralny klimat, oferował ciekawy program, był bezpieczny i został w miejscu, z którym się zrośliśmy. Sama sprzedaż biletów tego nie umożliwia – dlatego budżet opieramy też na dotacjach, współpracy z partnerami i wsparciu naszej społeczności.</p><p>Grajdół Festiwal jest jednym z projektów <a class=\"gd-link\" href=\"poznaj-nas.html#fundacja\">Fundacji KarpatArt</a>.</p>",
     "przycisk": {
-      "tekst": "Dołącz do nas",
+      "tekst": "Dołącz do nas!",
       "link": "dzialaj-z-nami.html"
     }
   },
@@ -47,11 +47,11 @@
     "faq": [
       {
         "pytanie": "Kiedy i gdzie odbędzie się Grajdół 2027?",
-        "odpowiedz": "19–22 sierpnia 2027 przy Bacówce nad Wierchomlą w Beskidzie Sądeckim."
+        "odpowiedz": "<p>19–22 sierpnia 2027 przy Bacówce nad Wierchomlą w Beskidzie Sądeckim.</p>"
       },
       {
         "pytanie": "Kiedy ruszy sprzedaż biletów?",
-        "odpowiedz": "Na przełomie listopada i grudnia 2026. Pierwsza pula będzie dla Grajdołowych wyjadaczy – śledź nasze kanały, żeby jej nie przegapić."
+        "odpowiedz": "<p>W połowie grudnia 2026. Pierwsza pula będzie dla Grajdołowych wyjadaczy – śledź nasze kanały, żeby jej nie przegapić.</p>"
       },
       {
         "pytanie": "Jakie będą rodzaje biletów?",
@@ -63,23 +63,23 @@
       },
       {
         "pytanie": "Czy mogę przyjechać z dziećmi?",
-        "odpowiedz": "Tak – będą bilety ulgowe dla dzieci i młodzieży."
+        "odpowiedz": "<p>Tak, Grajdół to również miejsce przyjazne dzieciom! Warto mieć jednak na uwadze, że jest to festiwal na którym bawią się też dorośli. Przewidujemy bilety ulgowe dla dzieci i młodzieży.</p>"
       },
       {
         "pytanie": "Jak zostać wolontariuszem?",
-        "odpowiedz": "Rekrutację wolontariuszy ruszymy od nowego roku. Szczegóły w zakładce <a class=\"gd-link\" href=\"dzialaj-z-nami.html#wolontariat\">Działaj z nami</a>."
+        "odpowiedz": "<p>Rekrutacja wolontariuszy rusza na początku 2027 roku. Szczegóły znajdziesz w zakładce <a class=\"gd-link\" href=\"dzialaj-z-nami.html#wolontariat\">Działaj z nami</a>.</p>"
       },
       {
         "pytanie": "Chcę wystąpić albo poprowadzić warsztat. Jak się zgłosić?",
-        "odpowiedz": "Przez open call. Pierwsze nabory – zaczynając od muzycznego – opublikujemy na przełomie listopada i grudnia."
+        "odpowiedz": "<p>Możesz zgłosić się przez open call. Pierwsze nabory – zaczynając od muzycznego – opublikujemy wkrótce.</p>"
       },
       {
-        "pytanie": "Jak dojechać?",
+        "pytanie": "Jak dojechać na Grajdół?",
         "odpowiedz": "Szczegóły dojazdu opublikujemy wkrótce."
       },
       {
         "pytanie": "Nie ma tu mojego pytania.",
-        "odpowiedz": "Napisz do nas: <a class=\"gd-link\" href=\"mailto:kontakt@grajdolfestiwal.pl\">kontakt@grajdolfestiwal.pl</a>."
+        "odpowiedz": "<p>Nic strasznego! Napisz do nas na: <a class=\"gd-link\" href=\"mailto:kontakt@grajdolfestiwal.pl\">kontakt@grajdolfestiwal.pl</a>. Chętnie odpowiemy na twoje pytanie.</p>"
       }
     ]
   }
