@@ -5,7 +5,7 @@
       <!-- Logo robocze od Pawiego (25.11.2026) – docelowe będzie „porysowane”, kolory do ustalenia -->
       <img src="assets/img/logo-grajdol.svg" alt="Grajdół – strona główna" width="776" height="339">
     </a>
-    <nav class="hp-nav" aria-label="Główne menu">
+    <nav class="hp-nav" id="hp-nav" aria-label="Główne menu">
       <a href="o-festiwalu.html">O festiwalu</a>
       <a href="edycja-2027.html">Edycja 2027</a>
       <a href="aktualnosci.html">Aktualności</a>
@@ -14,5 +14,10 @@
       <a href="dzialaj-z-nami.html">Działaj z nami</a>
     </nav>
     <a class="gd-btn gd-btn-primary hp-header-cta" href="edycja-2027.html#bilety" data-sprzedaz-przycisk>Bilety</a>
+    <!-- Hamburger: widoczny tylko na węższych ekranach i tylko z JS (bez JS menu zostaje przewijanym rzędem) -->
+    <button class="hp-menu-btn" type="button" aria-controls="hp-nav" aria-expanded="false" hidden>
+      <span class="hp-menu-ikona" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="gd-sr">Menu</span>
+    </button>
   </div>
 </header>

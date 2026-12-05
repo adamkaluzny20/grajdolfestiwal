@@ -115,3 +115,29 @@
   window.addEventListener('scroll', naScroll, { passive: true });
   setTimeout(start, 15000);
 })();
+
+// --- Menu: hamburger na węższych ekranach -------------------------------------
+// Bez JS menu zostaje przewijanym rzędem pod logo; klasa ma-js włącza hamburger (CSS).
+(function () {
+  var btn = document.querySelector('.hp-menu-btn');
+  var nav = document.getElementById('hp-nav');
+  if (!btn || !nav) return;
+  document.documentElement.classList.add('ma-js');
+  btn.hidden = false;
+  var waski = window.matchMedia('(max-width: 1240px)');
+  function ustaw(otwarte, wrocFokus) {
+    btn.setAttribute('aria-expanded', otwarte ? 'true' : 'false');
+    nav.classList.toggle('is-otwarte', otwarte);
+    if (otwarte) { var a = nav.querySelector('a'); if (a) a.focus(); }
+    else if (wrocFokus) btn.focus();
+  }
+  btn.addEventListener('click', function () { ustaw(btn.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('is-otwarte')) ustaw(false, true);
+  });
+  document.addEventListener('click', function (e) {
+    if (nav.classList.contains('is-otwarte') && !nav.contains(e.target) && !btn.contains(e.target)) ustaw(false);
+  });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) ustaw(false); });
+  waski.addEventListener('change', function () { if (!waski.matches) ustaw(false); });
+})();
