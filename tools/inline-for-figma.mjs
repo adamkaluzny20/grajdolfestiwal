@@ -1,6 +1,7 @@
 // Robi samodzielne kopie stron (CSS i obrazki wklejone do środka) do importu w Figmie.
 // Najpierw: powershell -ExecutionPolicy Bypass -File tools/wypal-dla-figmy.ps1 -root . -out <folder>/wypalone
-// Potem:    node tools/inline-for-figma.mjs <folder> [szerokość=1440]
+// Potem:    node tools/inline-for-figma.mjs <folder> [szerokość=1440] [--lorem]
+//   --lorem  podmienia tekst opisowy (akapity, leady, opisy kart) na lorem ipsum; nagłówki, menu i przyciski zostają
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const out = resolve(process.argv[2] || join(root, 'figma-export'));
 const width = Number(process.argv[3]) || 1440;
+const lorem = process.argv.includes("--lorem");
+const height = width < 720 ? 812 : 900;
 const baked = join(out, 'wypalone');
 const pages = ['index.html', 'o-festiwalu.html', 'edycja-2027.html', 'poprzednie-edycje.html', 'poznaj-nas.html', 'dzialaj-z-nami.html'];
 const mime = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
@@ -19,6 +22,42 @@ async function fileUri(p) {
 }
 const dataUri = (rel) => fileUri(join(root, rel.replace(/^\.\.\//, '')));
 const bakedUri = async (name) => `url("${await fileUri(join(baked, name + '.png'))}")`;
+// Konwerter Figmy nie zna docelowego ekranu: zapytania o szerokość rozstrzygamy z góry, a vw/vh zamieniamy na px.
+function forWidth(css) {
+  return css
+    .replace(/@media \(max-width: (\d+)px\)/g, (m, n) => (width <= Number(n) ? '@media all' : '@media not all'))
+    .replace(/(-?\d*\.?\d+)vw\b/g, (m, n) => `${+(Number(n) * width / 100).toFixed(2)}px`)
+    .replace(/(-?\d*\.?\d+)vh\b/g, (m, n) => `${+(Number(n) * height / 100).toFixed(2)}px`);
+}
+
+// Lorem ipsum o długości zbliżonej do oryginału
+const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.';
+function loremOf(len) {
+  let t = '';
+  while (t.length < len) t += (t ? ' ' : '') + LOREM;
+  t = t.slice(0, Math.max(len, 12)).replace(/[\s,]+\S*$/, '');
+  return t.replace(/[,.\s]+$/, '') + '.';
+}
+const visible = (h) => h.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/gi, 'x').replace(/\s+/g, ' ').trim();
+// Opisowe akapity: bez klasy albo z klasą leadu/opisu. Akapit będący samym linkiem (CTA) zostaje.
+const TEXT_P = /^(|gd-lead|hp-hero-lead|pg-note|pg-lineup|gd-event-meta)$/;
+function toLorem(html) {
+  const main = html.indexOf('<main');
+  const end = html.indexOf('</main>');
+  if (main < 0 || end < 0) return html;
+  let body = html.slice(main, end);
+  body = body.replace(/<p((?:\s[^>]*)?)>([\s\S]*?)<\/p>/g, (m, attrs, inner) => {
+    const cls = (attrs.match(/class="([^"]*)"/) || [, ''])[1];
+    if (!TEXT_P.test(cls)) return m;
+    if (/^\s*<a\b[^>]*>[\s\S]*<\/a>\s*$/.test(inner)) return m;
+    const t = visible(inner);
+    return t.length < 3 ? m : `<p${attrs}>${loremOf(t.length)}</p>`;
+  });
+  // punkty list w treści: same zdania, bez linków i nagłówków
+  body = body.replace(/<li>([^<]{25,})<\/li>/g, (m, inner) => `<li>${loremOf(visible(inner).length)}</li>`);
+  return html.slice(0, main) + body + html.slice(end);
+}
+
 async function inlineUrls(css) {
   const urls = [...new Set([...css.matchAll(/url\("?(\.\.\/assets\/[^")]+)"?\)/g)].map((m) => m[1]))];
   for (const u of urls) css = css.split(u).join(await dataUri(u));
@@ -51,9 +90,10 @@ for (const page of pages) {
   let html = (await readFile(join(root, page), 'utf8')).replace(/<!--[\s\S]*?-->/g, '');
   // arkusze CSS -> <style>
   for (const m of [...html.matchAll(/<link rel="stylesheet" href="(css\/[^"]+)">/g)]) {
-    const css = await inlineUrls(await readFile(join(root, m[1]), 'utf8'));
+    const css = forWidth(await inlineUrls(await readFile(join(root, m[1]), 'utf8')));
     html = html.replace(m[0], () => `<style>\n${css}\n</style>`);
   }
+  if (lorem) html = toLorem(html);
   // wideo -> kadr (poster) jako zwykły obrazek
   html = html.replace(/<video[^>]*poster="([^"]+)"[^>]*><\/video>/g, '<img src="$1" alt="">');
   // obrazki -> data URI
@@ -67,7 +107,7 @@ for (const page of pages) {
     .replace(/data-countdown="[^"]*" hidden/, 'data-countdown')
     .replace('<span class="hp-countdown-num" data-countdown-days>…</span>', '<span class="hp-countdown-num" data-countdown-days>257</span>')
     .replace('</head>', `<style>html,body{width:${width}px;margin:0}${figmaFixes}</style>\n</head>`);
-  const name = page.replace('.html', `-${width}.html`);
+  const name = page.replace('.html', `-${width}${lorem ? '-lorem' : ''}.html`);
   await writeFile(join(out, name), html);
   console.log(`${name}  ${(Buffer.byteLength(html) / 1048576).toFixed(1)} MB`);
 }

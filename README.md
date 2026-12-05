@@ -124,4 +124,5 @@ Figma nie obsługuje masek CSS, więc ozdobniki, słoje i pagórki trzeba najpie
    `powershell -ExecutionPolicy Bypass -File tools/wypal-dla-figmy.ps1 -root . -out figma-export/wypalone`
 2. Samodzielne strony HTML, z CSS i obrazkami w środku:
    `node tools/inline-for-figma.mjs figma-export 1440`
-3. Każdy plik `figma-export/*-1440.html` trzeba wysłać przez import HTML do Figmy. Plik roboczy: Grajdół – strona (Psnli3ScE4hWSxtl7QVTCz).
+   Wersja na telefon z lorem ipsum zamiast tekstu opisowego: `node tools/inline-for-figma.mjs figma-export 375 --lorem`
+3. Każdy plik `figma-export/*-1440.html` trzeba wysłać przez import HTML do Figmy. Plik roboczy: Grajdół – strona (Psnli3ScE4hWSxtl7QVTCz). Widoki na telefon wysyłaj z selektorem `body`, żeby ramka miała 375 px, a nie 1280.
