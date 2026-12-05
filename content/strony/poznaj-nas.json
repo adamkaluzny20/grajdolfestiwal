@@ -12,7 +12,7 @@
   "fundacja": {
     "nadtytul": "Organizator",
     "tytul": "fundacja karpatart",
-    "tresc": "\r\n        <p>Grajdół organizuje Fundacja KarpatArt z Nowego Sącza – wspólnota ludzi, którzy nie wyobrażają sobie życia bez działania.</p>\r\n        <p data-makieta=\"tekst\">Poza festiwalem fundacja prowadzi warsztaty, koncerty i projekty edukacyjne w Beskidzie Sądeckim i nie tylko.</p>\r\n        <p><a class=\"gd-link\" href=\"https://karpatart.org\">Strona Fundacji KarpatArt</a></p>\r\n      ",
+    "tresc": "\n        <p>Grajdół organizuje Fundacja KarpatArt z Nowego Sącza – wspólnota ludzi, którzy nie wyobrażają sobie życia bez działania.</p>\n        <p data-makieta=\"tekst\">Poza festiwalem fundacja prowadzi warsztaty, koncerty i projekty edukacyjne w Beskidzie Sądeckim i nie tylko.</p>\n        <p><a class=\"gd-link\" href=\"https://karpatart.org\">Strona Fundacji KarpatArt</a></p>\n      ",
     "podpis": "Ekipa Grajdołu"
   },
   "ekipa": {
@@ -39,7 +39,7 @@
   "zaloga": {
     "nadtytul": "Załoga",
     "tytul": "bez was by nie było",
-    "tresc": "\r\n      <p data-makieta=\"tekst\">Wolontariusze budują z nami sceny, prowadzą bramki, dbają o gości i artystów. Wielu z nich zaczynało jako uczestnicy, a dziś współtworzy festiwal razem z nami.</p>\r\n      <p>Chcesz dołączyć? Rekrutację na Grajdół 2027 ruszamy od nowego roku.</p>\r\n    ",
+    "tresc": "\n      <p data-makieta=\"tekst\">Wolontariusze budują z nami sceny, prowadzą bramki, dbają o gości i artystów. Wielu z nich zaczynało jako uczestnicy, a dziś współtworzy festiwal razem z nami.</p>\n      <p>Chcesz dołączyć? Rekrutację na Grajdół 2027 ruszamy od nowego roku.</p>\n    ",
     "przycisk": {
       "tekst": "Zostań wolontariuszem",
       "link": "dzialaj-z-nami.html#wolontariat"

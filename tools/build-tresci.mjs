@@ -46,7 +46,9 @@ function zakres(html, start) {
   throw new Error(`nie zamknięty <${tag}> @${start}`);
 }
 // Końce linii jak w pliku (na Windowsie git zamienia je na CRLF).
-const jakPlik = (stary, nowy) => (stary.includes('\r\n') ? nowy.replace(/\r?\n/g, '\r\n') : nowy);
+const jakPlik = (stary, nowy) => (stary.includes('\r\n') ? nowy.replace(/\r?\n/g, '\r\n') : nowy.replace(/\r\n/g, '\n'));
+// Teksty z panelu i z plików JSON zawsze z samym \n (inaczej na serwerze GitHuba w HTML zostają znaki \r).
+const bezCR = (k, v) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n') : v);
 const wciecie = (html, pos) => html.slice(html.lastIndexOf('\n', pos) + 1, pos).match(/^\s*/)[0];
 
 // --- szablony list ------------------------------------------------------------
@@ -109,7 +111,7 @@ function wypelnij(html, dane, strona) {
 // --- bilety --------------------------------------------------------------------------
 async function bilety() {
   let B;
-  try { B = JSON.parse(await readFile(join(root, 'content/bilety.json'), 'utf8')); } catch { return; }
+  try { B = JSON.parse(await readFile(join(root, 'content/bilety.json'), 'utf8'), bezCR); } catch { return; }
   const J = (s) => JSON.stringify(s ?? '');
   const lista = (B.bilety || []).map((b) => `    { nazwa: ${J(b.nazwa)}, opis: ${J(b.opis)}, cena: ${J(b.cena)}, link: ${J(b.link)}, widoczny: ${b.widoczny !== false}${b.makieta ? `, makieta: ${J(b.makieta)}` : ''} },`).join('\n');
   const konfig = `window.GRAJDOL_SPRZEDAZ = {
@@ -144,7 +146,8 @@ ${lista}
   const cena = (b) => (trwa ? b.cena || 'sprawdź cenę' : B.stan === 'zapowiedz' ? `od ${B.dataStartu}` : 'wkrótce');
   for (const f of ['edycja-2027.html']) {
     const fp = join(root, f);
-    let html = await readFile(fp, 'utf8');
+    const stary = await readFile(fp, 'utf8');
+    let html = stary;
     const m = html.match(/<ul[^>]*data-sprzedaz-lista[^>]*>/);
     if (!m) continue;
     const { closeStart } = zakres(html, m.index);
@@ -152,7 +155,7 @@ ${lista}
     const li = (B.bilety || []).filter((b) => b.widoczny !== false).map((b) =>
       `${i}<li class="pg-ticket"><h3>${esc(b.nazwa)}</h3><p${b.makieta ? ` data-makieta="${escAttr(b.makieta)}"` : ''}>${esc(b.opis)}</p><span class="pg-ticket-price">${esc(cena(b))}</span>${trwa ? `<a class="gd-btn gd-btn-band" href="${escAttr(b.link || B.linkSprzedazy)}">Kup</a>` : ''}</li>`).join('\n');
     html = html.slice(0, m.index + m[0].length) + `\n${li}\n${wciecie(html, m.index)}` + html.slice(closeStart);
-    await writeFile(fp, jakPlik(html, html));
+    await writeFile(fp, jakPlik(stary, html));
   }
   console.log('✓ bilety (js/sprzedaz.js, edycja-2027.html)');
 }
@@ -162,7 +165,7 @@ const pliki = (await readdir(join(root, 'content/strony')).catch(() => [])).filt
 for (const f of pliki) {
   const strona = f.replace(/\.json$/, '');
   let dane;
-  try { dane = JSON.parse(await readFile(join(root, 'content/strony', f), 'utf8')); } catch (e) { uwaga(`${f}: zły plik (${e.message})`); continue; }
+  try { dane = JSON.parse(await readFile(join(root, 'content/strony', f), 'utf8'), bezCR); } catch (e) { uwaga(`${f}: zły plik (${e.message})`); continue; }
   const p = join(root, `${strona}.html`);
   const html = await readFile(p, 'utf8').catch(() => null);
   if (html == null) { uwaga(`${f}: nie ma strony ${strona}.html`); continue; }

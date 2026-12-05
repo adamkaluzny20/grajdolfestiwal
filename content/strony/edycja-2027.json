@@ -12,14 +12,14 @@
   "kiedy_gdzie": {
     "nadtytul": "Jak, gdzie, kiedy",
     "tytul": "widzimy się na górze",
-    "tresc": "\r\n        <p data-makieta=\"parafraza\"><strong>Kiedy:</strong> 19–22 sierpnia 2027. W tym roku próbujemy małej zmiany – festiwal odbędzie się nie w czerwcu, tylko w sierpniu.</p>\r\n        <p data-makieta=\"parafraza\"><strong>Gdzie:</strong> Bacówka nad Wierchomlą w Beskidzie Sądeckim, jedno z najpiękniej położonych schronisk w Beskidach. 19 sierpnia wspólnie obejrzymy zachód słońca z widokiem na Tatry.</p>\r\n        <p><strong>Nocleg:</strong> w cenie karnetu jest nocleg na polu namiotowym przy Bacówce.</p>\r\n        <p><strong>Dojazd:</strong> szczegóły dojazdu i mapę terenu opublikujemy wkrótce.</p>\r\n      ",
+    "tresc": "\n        <p data-makieta=\"parafraza\"><strong>Kiedy:</strong> 19–22 sierpnia 2027. W tym roku próbujemy małej zmiany – festiwal odbędzie się nie w czerwcu, tylko w sierpniu.</p>\n        <p data-makieta=\"parafraza\"><strong>Gdzie:</strong> Bacówka nad Wierchomlą w Beskidzie Sądeckim, jedno z najpiękniej położonych schronisk w Beskidach. 19 sierpnia wspólnie obejrzymy zachód słońca z widokiem na Tatry.</p>\n        <p><strong>Nocleg:</strong> w cenie karnetu jest nocleg na polu namiotowym przy Bacówce.</p>\n        <p><strong>Dojazd:</strong> szczegóły dojazdu i mapę terenu opublikujemy wkrótce.</p>\n      ",
     "podpis": "Bacówka nad Wierchomlą"
   },
   "idea": {
     "nadtytul": "Idea i podejście",
     "tytul": "po co światu festiwale?",
     "lead": "Bo są jednymi z ostatnich przestrzeni, gdzie ludzie z różnych baniek mogą się spotkać, porozmawiać i zobaczyć świat z nieco innej perspektywy, w oderwaniu od codziennego pędu.",
-    "tresc": "\r\n      <p>Tym chcemy dla Was być – przestrzenią dobrych spotkań, z kulturą i naturą w tle. Grajdół to jedyna taka impreza w Polsce, która łączy kulturę niezależną, sztukę inspirowaną tradycją, outdoor i społeczną wrażliwość.</p>\r\n      <p data-makieta=\"parafraza\">Czego się spodziewać? Wspólnego oglądania zachodów słońca. Długich rozmów przy ogniskach. Spotkań z inspirującymi gośćmi, z którymi można dyskutować, aż zrobi się ciemno. I muzyki korzeni, przy której ciało samo zaczyna się bujać. Będzie też przestrzeń na poważne rozmowy o sprawach społecznych – i przede wszystkim czas, żeby przystanąć i odpocząć.</p>\r\n    ",
+    "tresc": "\n      <p>Tym chcemy dla Was być – przestrzenią dobrych spotkań, z kulturą i naturą w tle. Grajdół to jedyna taka impreza w Polsce, która łączy kulturę niezależną, sztukę inspirowaną tradycją, outdoor i społeczną wrażliwość.</p>\n      <p data-makieta=\"parafraza\">Czego się spodziewać? Wspólnego oglądania zachodów słońca. Długich rozmów przy ogniskach. Spotkań z inspirującymi gośćmi, z którymi można dyskutować, aż zrobi się ciemno. I muzyki korzeni, przy której ciało samo zaczyna się bujać. Będzie też przestrzeń na poważne rozmowy o sprawach społecznych – i przede wszystkim czas, żeby przystanąć i odpocząć.</p>\n    ",
     "karta": {
       "tytul": "muzyczna różnorodność",
       "opis": "Program budujemy wokół muzyki inspirowanej tradycją, ale otwieramy się szerzej na jej interpretacje i kierunki geograficzne."
