@@ -4,7 +4,7 @@
     {
       "name": "grajdol",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["tools/serve.mjs"],
+      "runtimeArgs": ["tools/serve.mjs", "--pobieraj"],
       "port": 8080
     }
   ]
