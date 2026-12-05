@@ -44,3 +44,71 @@
     v.play().catch(function () {});
   });
 })();
+
+// --- Newsletter: okienko w prawym dolnym rogu ---------------------------------
+// Pokazuje się po 15 s albo po przewinięciu połowy strony; po zamknięciu wraca za 30 dni,
+// po zapisie już nie wraca. Bez adresu MailerLite (data-akcja) nic się nie pokazuje.
+(function () {
+  const okno = document.querySelector('.gd-newsletter');
+  if (!okno) return;
+  const akcja = (okno.dataset.akcja || '').trim();
+  const otwieracze = document.querySelectorAll('[data-newsletter-otworz]');
+  if (!/^https:\/\/[a-z0-9.-]*mailerlite\.com\//.test(akcja)) {
+    otwieracze.forEach((b) => b.closest('li')?.remove());
+    return;
+  }
+  const KLUCZ = 'gd-newsletter';
+  const DNI_30 = 30 * 24 * 3600 * 1000;
+  const stan = () => { try { return JSON.parse(localStorage.getItem(KLUCZ)) || {}; } catch (e) { return {}; } };
+  const zapamietaj = (v) => { try { localStorage.setItem(KLUCZ, JSON.stringify(v)); } catch (e) {} };
+  const form = okno.querySelector('form');
+  const info = okno.querySelector('.gd-newsletter-stan');
+  const pole = okno.querySelector('input[type=email]');
+  form.action = akcja;
+  let poprzedniFokus = null;
+
+  function pokaz(zFokusem) {
+    if (!okno.hidden) return;
+    okno.hidden = false;
+    requestAnimationFrame(() => okno.classList.add('is-widoczne'));
+    if (zFokusem) { poprzedniFokus = document.activeElement; pole.focus(); }
+  }
+  function zamknij() {
+    okno.classList.remove('is-widoczne');
+    okno.hidden = true;
+    const s = stan();
+    if (!s.zapisany) zapamietaj({ zamkniete: Date.now() });
+    if (poprzedniFokus && document.contains(poprzedniFokus)) poprzedniFokus.focus();
+    poprzedniFokus = null;
+  }
+  okno.querySelector('.gd-newsletter-x').addEventListener('click', zamknij);
+  okno.addEventListener('keydown', (e) => { if (e.key === 'Escape') zamknij(); });
+  otwieracze.forEach((b) => b.addEventListener('click', () => pokaz(true)));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!pole.checkValidity()) { info.textContent = 'Wpisz poprawny adres e-mail.'; pole.focus(); return; }
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    info.textContent = 'Zapisuję…';
+    try {
+      const r = await fetch(akcja, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || d.success === false) throw new Error();
+      zapamietaj({ zapisany: true });
+      form.reset();
+      info.textContent = 'Dzięki! Sprawdź skrzynkę i potwierdź zapis.';
+    } catch (err) {
+      info.textContent = 'Nie udało się zapisać. Spróbuj za chwilę albo napisz do nas.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  const s = stan();
+  if (s.zapisany || (s.zamkniete && Date.now() - s.zamkniete < DNI_30)) return;
+  const start = () => { window.removeEventListener('scroll', naScroll); pokaz(false); };
+  const naScroll = () => { if (window.scrollY > (document.documentElement.scrollHeight - innerHeight) / 2) start(); };
+  window.addEventListener('scroll', naScroll, { passive: true });
+  setTimeout(start, 15000);
+})();

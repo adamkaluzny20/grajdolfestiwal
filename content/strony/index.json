@@ -97,6 +97,16 @@
       "link": "poprzednie-edycje.html"
     }
   },
+  "insta": {
+    "nadtytul": "Instagram",
+    "tytul": "z życia grajdołu",
+    "lead": "Zdjęcia, zapowiedzi i kulisy – prosto z naszego profilu.",
+    "feed_id": "",
+    "przycisk": {
+      "tekst": "Obserwuj @grajdol_festiwal",
+      "link": "https://www.instagram.com/grajdol_festiwal/"
+    }
+  },
   "na_biezaco": {
     "tytul": "bądź na bieżąco",
     "akapit": "Bilety, line-up, nabory i wydarzenia - wszystko ogłaszamy najpierw na naszych kanałach.",
@@ -111,6 +121,10 @@
     "przycisk_3": {
       "tekst": "Facebook",
       "link": "https://www.facebook.com/grajdolfestiwal"
+    },
+    "przycisk_4": {
+      "tekst": "YouTube",
+      "link": "https://www.youtube.com/@grajdofestiwal1336"
     },
     "tytul_2": "kontakt",
     "pozycja": {

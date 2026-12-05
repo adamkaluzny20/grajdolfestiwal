@@ -326,6 +326,32 @@ content:
                   - name: link
                     label: 'Link (adres strony albo #kotwica)'
                     type: string
+          - name: insta
+            label: 'Instagram (na dole strony)'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Nadtytuł (mały napis nad tytułem)'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: lead
+                label: 'Lead (zdanie pod tytułem)'
+                type: text
+              - name: feed_id
+                label: 'ID feedu z behold.so (Feeds → feed → JSON → ostatni fragment adresu). Puste = bez zdjęć, sam przycisk'
+                type: string
+              - name: przycisk
+                label: Przycisk
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link do profilu'
+                    type: string
           - name: na_biezaco
             label: 'bądź na bieżąco'
             type: object
@@ -358,6 +384,16 @@ content:
                     type: string
               - name: przycisk_3
                 label: 'Przycisk 3'
+                type: object
+                fields:
+                  - name: tekst
+                    label: Napis
+                    type: string
+                  - name: link
+                    label: 'Link (adres strony albo #kotwica)'
+                    type: string
+              - name: przycisk_4
+                label: 'Przycisk 4'
                 type: object
                 fields:
                   - name: tekst

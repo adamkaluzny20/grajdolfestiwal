@@ -181,7 +181,11 @@
       <ul>
         <li><a href="mailto:kontakt@grajdolfestiwal.pl">kontakt@grajdolfestiwal.pl</a></li>
         <li><a href="mailto:fundacja@karpatart.org">fundacja@karpatart.org</a></li>
-        <li><a href="https://linktr.ee/grajdol.karpatart">Instagram, Facebook i reszta linków</a></li>
+        <li><a href="https://www.instagram.com/grajdol_festiwal/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/grajdolfestiwal">Facebook</a></li>
+        <li><a href="https://www.youtube.com/@grajdofestiwal1336">YouTube</a></li>
+        <li><a href="https://linktr.ee/grajdol.karpatart">Wszystkie linki</a></li>
+        <li><button class="gd-link-btn" type="button" data-newsletter-otworz>Newsletter</button></li>
       </ul>
     </div>
     <div class="gd-footer-note">
@@ -190,6 +194,24 @@
     </div>
   </div>
 </footer>
+<!-- Newsletter (MailerLite). TODO(newsletter): w data-akcja wstaw adres z MailerLite:
+     Forms → Embedded form → HTML code → atrybut action formularza
+     (https://assets.mailerlite.com/jsonp/<konto>/forms/<formularz>/subscribe). Puste = okienko się nie pokazuje. -->
+<aside class="gd-newsletter" data-akcja="" role="dialog" aria-labelledby="nl-h" aria-describedby="nl-opis" hidden>
+  <button class="gd-newsletter-x" type="button" aria-label="Zamknij okienko newslettera">×</button>
+  <p class="gd-eyebrow">Newsletter</p>
+  <h2 class="gd-newsletter-h" id="nl-h">zapisz się</h2>
+  <p class="gd-newsletter-opis" id="nl-opis">Bilety, line-up, nabory i wydarzenia – raz na jakiś czas, bez spamu.</p>
+  <form class="gd-newsletter-form" method="post" novalidate>
+    <label class="gd-sr" for="nl-email">Adres e-mail</label>
+    <input id="nl-email" name="fields[email]" type="email" autocomplete="email" required placeholder="twoj@email.pl">
+    <input type="hidden" name="ml-submit" value="1">
+    <input type="hidden" name="anticsrf" value="true">
+    <button class="gd-btn gd-btn-primary gd-btn-maly" type="submit">Zapisz mnie</button>
+    <p class="gd-newsletter-zgoda">Zapisując się, zgadzasz się na wiadomości od Fundacji KarpatArt. Wypiszesz się jednym kliknięciem w każdym mailu.</p>
+    <p class="gd-newsletter-stan" role="status" aria-live="polite"></p>
+  </form>
+</aside>
 <!-- /@footer -->
 </body>
 </html>
