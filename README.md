@@ -60,6 +60,14 @@ node tools/serve.mjs
 
 Potem otwórz http://localhost:8080.
 
+Zmiany zapisane w panelu Pages CMS trafiają na GitHuba, nie na komputer. Żeby podgląd sam je pobierał (co minutę, z gałęzi `main`), uruchom go z opcją:
+
+```
+node tools/serve.mjs --pobieraj
+```
+
+Pobieranie się wstrzymuje, gdy w plikach są niezapisane zmiany albo bieżąca gałąź ma własne commity – serwer wypisuje wtedy, co trzeba zrobić. Ręcznie: `git pull origin main`.
+
 ## Wdrożenie (dla Wojtka)
 
 Na hosting wgrywamy **tylko**:
