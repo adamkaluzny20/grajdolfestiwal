@@ -30,8 +30,8 @@
   --shadow-paper: 0 1px 0 rgba(67, 40, 58, 0.12), 0 18px 30px -22px rgba(67, 40, 58, 0.5);
 
   /* typografia */
-  --font-display: "Ojuju", "Rubik", system-ui, sans-serif;
-  --font-body: "Rubik", system-ui, sans-serif;
+  --font-display: "Ojuju", "Azeret Mono", system-ui, sans-serif;
+  --font-body: "Azeret Mono", ui-monospace, monospace;
 
   /* odstępy */
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;

@@ -18,8 +18,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 .hp-header-in { display: flex; align-items: center; gap: var(--space-6); padding-block: var(--space-3); flex-wrap: wrap; }
 .hp-logo { display: block; }
 .hp-logo img { display: block; height: 56px; width: auto; }
-.hp-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); flex: 1 1 auto; justify-content: center; }
-.hp-nav a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; padding-block: var(--space-2); }
+.hp-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) 20px; flex: 1 1 auto; justify-content: center; }
+.hp-nav a { color: var(--ink); text-decoration: none; font-size: 14px; letter-spacing: -.02em; font-weight: 500; padding-block: var(--space-2); }
 .hp-nav a:hover { color: var(--oliwka-ciemna); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--ochra); text-decoration-thickness: 2px; }
 .hp-nav a[aria-current="page"] { color: var(--oliwka-ciemna); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--ochra); }
 

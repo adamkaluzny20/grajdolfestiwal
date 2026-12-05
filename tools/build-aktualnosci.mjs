@@ -65,7 +65,7 @@ function strona({ prefix, tytul, opis, obraz, url, main }) {
   <meta property="og:image" content="${esc(og)}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ojuju:wght@200..800&amp;family=Rubik:wght@300..800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ojuju:wght@200..800&amp;family=Azeret+Mono:wght@300..800&amp;display=swap">
   <link rel="stylesheet" href="${prefix}css/tokens.css">
   <link rel="stylesheet" href="${prefix}css/components.css">
   <link rel="stylesheet" href="${prefix}css/style.css">
