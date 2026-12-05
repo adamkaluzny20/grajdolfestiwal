@@ -42,14 +42,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 .hp-hero-paper { position: relative; display: flex; flex-direction: column; justify-content: space-between; background: var(--krem) var(--tlo-papier) center / cover; overflow: hidden; }
 .hp-hero-paper::before { content: ""; position: absolute; right: -8%; top: -14%; width: 62%; aspect-ratio: 972 / 1260; background-color: var(--oliwka); opacity: .35; -webkit-mask: var(--sloje) center / contain no-repeat; mask: var(--sloje) center / contain no-repeat; transform: rotate(-12deg); pointer-events: none; }
 .hp-hero-copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-18) clamp(24px, 6vw, 96px) var(--space-8); max-width: 760px; }
-.hp-hero-kicker { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(56px, 7vw, 96px); line-height: .9; color: var(--oliwka-ciemna); }
+.hp-hero-kicker { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 4vw, 58px); line-height: 1.02; text-wrap: balance; color: var(--oliwka-ciemna); }
 .hp-hero-lead { margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; max-width: 44ch; }
 .hp-countdown { margin: var(--space-2) 0 0; display: flex; align-items: baseline; gap: var(--space-3); color: var(--ink); }
 .hp-countdown-num { font-family: var(--font-display); font-size: 52px; line-height: 1; font-weight: 700; color: var(--oliwka-ciemna); }
 .hp-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
 .hp-hero-hills { height: clamp(140px, 22vw, 300px); }
-.hp-hero-hills .h-ciemny { left: 6%; width: 86%; height: auto; bottom: -10%; }
-.hp-hero-hills .h-ochra { right: -12%; width: 60%; height: auto; bottom: -34%; }
+/* Wielkość pagórków liczona od wysokości pasa, nie od szerokości ekranu – inaczej na szerokim ekranie widać tylko płaski środek. */
+.hp-hero-hills .h-ciemny { left: 4%; width: auto; height: 115%; bottom: -15%; }
+.hp-hero-hills .h-ochra { right: -6%; width: auto; height: 125%; bottom: -35%; }
 .hp-hero-hills::after { display: none; }
 
 /* ---------- Aktualność ---------- */
@@ -208,7 +209,7 @@ main [id] { scroll-margin-top: 130px; }
   .hp-hero-poster { padding: var(--space-8) 64px; }
   .hp-orn { width: 30px; }
   .hp-orn-bl, .hp-orn-br { width: 34px; }
-  .hp-hero-kicker { font-size: 56px; }
+  .hp-hero-kicker { font-size: 36px; }
   .hp-countdown-num { font-size: 40px; }
   .hp-news { margin-top: 0; padding-inline: 0; }
   .hp-news .gd-news { padding: var(--space-6) var(--space-4); }
