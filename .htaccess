@@ -1,0 +1,3 @@
+# Hostinger pobiera całe repozytorium – pliki robocze nie są dostępne z przeglądarki.
+RedirectMatch 404 ^/(?:.*/)?(\.git|\.github|content|partials|tools|figma-export)(/|$)
+RedirectMatch 404 ^/(?:.*/)?(README\.md|BRAKUJE\.md|\.pages\.yml|\.gitignore)$

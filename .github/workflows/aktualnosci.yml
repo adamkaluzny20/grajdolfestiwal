@@ -1,0 +1,41 @@
+# Po każdym zapisie w panelu Pages CMS (commit w content/) buduje strony aktualności
+# i dopisuje je do repozytorium. Hostinger pobiera wynik tak jak każdą inną zmianę.
+name: Aktualności
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - 'assets/img/aktualnosci/**'
+      - 'partials/**'
+      - 'tools/build-aktualnosci.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aktualnosci
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Nagłówek i stopka na wszystkich stronach
+        run: node tools/sync-partials.mjs
+      - name: Strony aktualności
+        run: node tools/build-aktualnosci.mjs
+      - name: Zapis zmian
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' aktualnosci
+          if git diff --cached --quiet; then echo "Bez zmian"; exit 0; fi
+          git commit -m "Aktualności: przebudowa stron"
+          git push

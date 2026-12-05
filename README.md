@@ -13,6 +13,7 @@ Na podstawie „Pomysł na nową stronę – Adam” i makiety w Claude Design.
 | `o-festiwalu.html` | O festiwalu | skąd się wziął, czemu to robimy, jak to robimy, FAQ |
 | `poprzednie-edycje.html` | Poprzednie edycje | oś czasu edycji, galeria |
 | `poznaj-nas.html` | Poznaj nas | fundacja, ekipa, załoga, inne projekty |
+| `aktualnosci.html` | Aktualności | lista wpisów z panelu Pages CMS |
 | `dzialaj-z-nami.html` | Działaj z nami | nasza praca, wolontariat, nabory, współpraca, wesprzyj nas |
 
 ## Struktura plików
@@ -28,6 +29,9 @@ js/main.js             licznik dni do festiwalu + rok w stopce
 assets/img/            grafiki i zdjęcia
 tools/serve.mjs        podgląd lokalny
 tools/sync-partials.mjs  wstawia nagłówek i stopkę do podstron
+tools/build-aktualnosci.mjs  buduje aktualności z wpisów w content/aktualnosci
+content/aktualnosci/   wpisy z panelu Pages CMS (.pages.yml)
+aktualnosci/           strony wpisów (budowane, nie edytować)
 BRAKUJE.md             lista brakujących grafik i treści
 ```
 
@@ -64,7 +68,7 @@ js/
 assets/
 ```
 
-Nie wgrywamy: `README.md`, `BRAKUJE.md`, `partials/`, `tools/`, `.claude/`, `.git/`.
+Nie wgrywamy: `README.md`, `BRAKUJE.md`, `partials/`, `tools/`, `content/`, `.github/`, `.claude/`, `.git/`. Przy wdrożeniu z GitHuba Hostinger pobiera całe repozytorium – wtedy te ścieżki chowa reguła w `.htaccess`.
 
 Do sprawdzenia po wdrożeniu:
 - https i przekierowanie `grajdolfestiwal.pl` → `www.grajdolfestiwal.pl` (albo odwrotnie – adres w `og:url` w `index.html` trzeba dopasować),
@@ -94,6 +98,17 @@ Wygląd opiera się na tablicy Pawiego w Canvie („Grajdół 2027 – Elementy 
   - `ozdobnik-1…9.png` – ozdobniki ludowe jako maski (kolor nadaje CSS); zmiana wzoru: `--orn` w tokens.css,
   - `sloje-*.png` – słoje drewna jako maski.
 - Żeby podmienić grafikę na lepszą wersję od Pawiego, wgraj plik o tej samej nazwie.
+
+## Aktualności (panel Pages CMS)
+
+Artykuły dodaje się w panelu https://app.pagescms.org – bez znajomości kodu, jak wpis w WordPressie.
+
+- **Dostęp:** Adam (właściciel repozytorium) loguje się do Pages CMS przez GitHub, instaluje aplikację Pages CMS na repozytorium i zaprasza osoby z zespołu w zakładce **Collaborators**, podając ich e-mail. Zaproszeni nie potrzebują konta na GitHubie.
+- **Pisanie:** Aktualności → nowy wpis: tytuł, data, zajawka, zdjęcie, podpis, treść. Pole „Opublikowany” chowa wpis bez usuwania.
+- **Co się dzieje po zapisie:** wpis trafia do `content/aktualnosci/*.json`, zdjęcia do `assets/img/aktualnosci/`. GitHub Action (`.github/workflows/aktualnosci.yml`) uruchamia `tools/build-aktualnosci.mjs`, który buduje `aktualnosci.html`, `aktualnosci/<adres>.html` i trzy najnowsze wpisy na stronie głównej (między znacznikami `<!-- @aktualnosci -->`). Potem Hostinger pobiera zmiany jak każdy inny commit.
+- **Konfiguracja panelu:** `.pages.yml`.
+- **Ręcznie:** `node tools/build-aktualnosci.mjs` (np. po zmianie wyglądu kart).
+- Plików w `aktualnosci/` i sekcji między znacznikami w `index.html` nie edytuje się ręcznie – nadpisze je kolejne budowanie.
 
 ## Sprzedaż biletów
 

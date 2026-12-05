@@ -1,0 +1,44 @@
+# Panel treści Pages CMS (https://app.pagescms.org). Zespół loguje się linkiem z zaproszenia e-mailowego.
+# Każdy zapis w panelu to commit w tym repozytorium. Strony aktualności buduje potem
+# GitHub Action (.github/workflows/aktualnosci.yml → tools/build-aktualnosci.mjs).
+media:
+  input: assets/img/aktualnosci
+  output: /assets/img/aktualnosci
+
+content:
+  - name: aktualnosci
+    label: Aktualności
+    type: collection
+    path: content/aktualnosci
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    view:
+      primary: title
+    fields:
+      - name: title
+        label: Tytuł
+        type: string
+        required: true
+      - name: date
+        label: Data
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: lead
+        label: Zajawka (1–2 zdania na liście wpisów i w podglądzie linku)
+        type: text
+      - name: image
+        label: Zdjęcie główne (poziome, najlepiej do 2000 px szerokości)
+        type: image
+      - name: image_alt
+        label: Podpis zdjęcia (co na nim widać, kto jest autorem)
+        type: string
+      - name: body
+        label: Treść
+        type: rich-text
+        options:
+          format: html
+      - name: published
+        label: Opublikowany (odznacz, żeby schować wpis ze strony)
+        type: boolean
+        default: true
