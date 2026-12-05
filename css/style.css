@@ -559,7 +559,7 @@ main [id] { scroll-margin-top: 130px; }
 .gd-insta .gd-kal-head { align-items: flex-end; }
 .gd-insta .gd-kal-head .gd-btn { flex: none; }
 .gd-insta-siatka { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; filter: drop-shadow(0 12px 14px rgba(67, 40, 58, .22)); }
-@media (min-width: 768px) { .gd-insta-siatka { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+@media (min-width: 768px) { .gd-insta-siatka { grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 980px; margin-inline: auto; } }
 .gd-insta-siatka[hidden] { display: none; }
 .gd-insta-post a { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--sliwka); color: var(--krem); text-decoration: none;
   -webkit-mask: var(--blob-1) center / 100% 100% no-repeat; mask: var(--blob-1) center / 100% 100% no-repeat; }

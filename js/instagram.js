@@ -8,7 +8,7 @@
   const id = idEl.textContent.trim();
   if (!/^[A-Za-z0-9_-]+$/.test(id)) return;
 
-  const ILE = 8;
+  const ILE = 6; // darmowy plan Behold daje max 6 postów; siatka 3×2 (telefon 2×3)
   const skroc = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t);
 
   function kafel(p) {

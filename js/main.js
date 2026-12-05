@@ -47,16 +47,14 @@
 
 // --- Newsletter: okienko w prawym dolnym rogu ---------------------------------
 // Pokazuje się po 15 s albo po przewinięciu połowy strony; po zamknięciu wraca za 30 dni,
-// po zapisie już nie wraca. Bez adresu MailerLite (data-akcja) nic się nie pokazuje.
+// po zapisie już nie wraca. Bez adresu MailerLite (data-akcja) okienko działa jako ATRAPA:
+// wygląda tak samo, ale niczego nie wysyła ani nie zapamiętuje adresu – mówi tylko, że zapisy ruszą wkrótce.
 (function () {
   const okno = document.querySelector('.gd-newsletter');
   if (!okno) return;
   const akcja = (okno.dataset.akcja || '').trim();
   const otwieracze = document.querySelectorAll('[data-newsletter-otworz]');
-  if (!/^https:\/\/[a-z0-9.-]*mailerlite\.com\//.test(akcja)) {
-    otwieracze.forEach((b) => b.closest('li')?.remove());
-    return;
-  }
+  const atrapa = !/^https:\/\/[a-z0-9.-]*mailerlite\.com\//.test(akcja);
   const KLUCZ = 'gd-newsletter';
   const DNI_30 = 30 * 24 * 3600 * 1000;
   const stan = () => { try { return JSON.parse(localStorage.getItem(KLUCZ)) || {}; } catch (e) { return {}; } };
@@ -64,7 +62,7 @@
   const form = okno.querySelector('form');
   const info = okno.querySelector('.gd-newsletter-stan');
   const pole = okno.querySelector('input[type=email]');
-  form.action = akcja;
+  if (!atrapa) form.action = akcja;
   let poprzedniFokus = null;
 
   function pokaz(zFokusem) {
@@ -88,6 +86,11 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!pole.checkValidity()) { info.textContent = 'Wpisz poprawny adres e-mail.'; pole.focus(); return; }
+    if (atrapa) {
+      form.reset();
+      info.textContent = 'Newsletter rusza już niedługo – zapisy jeszcze nie działają, Twój adres nigdzie nie trafił. Do tego czasu zajrzyj na nasz Instagram.';
+      return;
+    }
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     info.textContent = 'Zapisuję…';
