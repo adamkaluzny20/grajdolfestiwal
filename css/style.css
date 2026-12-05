@@ -472,3 +472,34 @@ main [id] { scroll-margin-top: 130px; }
   .pg-panel { -webkit-mask: none; mask: none; border-radius: 56px 30px 64px 34px / 40px 58px 34px 52px; }
   .pg-foto-prawo .pg-panel { -webkit-mask: none; mask: none; border-radius: 34px 60px 30px 58px / 54px 36px 60px 32px; }
 }
+
+/* =====================================================================
+   PRZYCISKI JAKO BLOBY. Kształt rysuje warstwa ::after pod tekstem (maska SVG),
+   a nie maska na całym przycisku – dzięki temu obwódka fokusu z klawiatury
+   zostaje widoczna. Główne: wycinek gradientu w blobie; drugorzędne: obrys bloba
+   w kolorze tekstu (::after) + delikatne wypełnienie po najechaniu (::before).
+   ===================================================================== */
+:root {
+  --blob-btn-1: url("../assets/img/2027/blob-btn-1.svg");
+  --blob-btn-2: url("../assets/img/2027/blob-btn-2.svg");
+  --blob-btn-obrys: url("../assets/img/2027/blob-btn-2-obrys.svg");
+}
+.gd-btn { position: relative; isolation: isolate; border-radius: 0; border-color: transparent; padding-inline: 30px; --gpos: 0%; }
+.gd-btn::before, .gd-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.gd-btn, .gd-btn:hover { background: none; }
+
+/* główne */
+.gd-btn-primary, .gd-btn-band, .gd-btn-primary:hover, .gd-btn-band:hover, .hp-hero .gd-btn-primary { background: none; border-color: transparent; }
+.gd-btn-primary::after, .gd-btn-band::after { background: var(--gradient-cta) var(--gpos) 50% / 250% 100%; -webkit-mask: var(--blob-btn-1) center / 100% 100% no-repeat; mask: var(--blob-btn-1) center / 100% 100% no-repeat; transition: background-position .4s ease; }
+.gd-btn + .gd-btn-primary, .gd-btn + .gd-btn-band, .hp-header-cta { --gpos: 55%; }
+.gd-btn-band, .pg-cta-row .gd-btn-primary { --gpos: 100%; }
+.gd-btn-band::after, .hp-header-cta::after, .gd-btn + .gd-btn-primary::after { -webkit-mask-image: var(--blob-btn-2); mask-image: var(--blob-btn-2); }
+.gd-btn-primary:hover::after, .gd-btn-band:hover::after { background-position: 35% 50%; }
+
+/* drugorzędne (obrys) */
+.gd-btn-secondary, .hp-btn-ghost, .gd-btn-secondary:hover, .hp-btn-ghost:hover,
+.hp-hero .gd-btn-secondary, .hp-hero .gd-btn-secondary:hover, .pg-foto .gd-btn-secondary, .pg-foto .gd-btn-secondary:hover,
+.hp-band .hp-btn-ghost, .hp-band .hp-btn-ghost:hover { background: none; border-color: transparent; }
+.gd-btn-secondary::after, .hp-btn-ghost::after { background-color: currentColor; -webkit-mask: var(--blob-btn-obrys) center / 100% 100% no-repeat; mask: var(--blob-btn-obrys) center / 100% 100% no-repeat; }
+.gd-btn-secondary::before, .hp-btn-ghost::before { background-color: currentColor; opacity: 0; transition: opacity .15s ease; -webkit-mask: var(--blob-btn-2) center / 100% 100% no-repeat; mask: var(--blob-btn-2) center / 100% 100% no-repeat; }
+.gd-btn-secondary:hover::before, .hp-btn-ghost:hover::before { opacity: .14; }
