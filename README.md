@@ -115,3 +115,13 @@ Ceny wpisuje się w `bilety[].cena`, pulę chowa `widoczny: false`.
 - Zmiana tła: podmień pliki albo atrybuty `data-src`, `data-src-m` i `poster` w `<div class="gd-media">` na górze sekcji. Przyciemnienie ustawia `.gd-media::after` w `css/style.css`.
 - Galeria „Tak było” korzysta z miniatur `-m.jpg` z `assets/img/foto/`.
 - Przed publikacją warto potwierdzić u autorów zdjęć i filmów, jak mają być podpisani.
+
+## Eksport do Figmy
+
+Figma nie obsługuje masek CSS, więc ozdobniki, słoje i pagórki trzeba najpierw zamienić na gotowe kolorowe PNG. Filmy w eksporcie zastępuje ich kadr.
+
+1. Wypalenie masek do PNG:
+   `powershell -ExecutionPolicy Bypass -File tools/wypal-dla-figmy.ps1 -root . -out figma-export/wypalone`
+2. Samodzielne strony HTML, z CSS i obrazkami w środku:
+   `node tools/inline-for-figma.mjs figma-export 1440`
+3. Każdy plik `figma-export/*-1440.html` trzeba wysłać przez import HTML do Figmy. Plik roboczy: Grajdół – strona (Psnli3ScE4hWSxtl7QVTCz).
