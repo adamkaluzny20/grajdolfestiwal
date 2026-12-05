@@ -263,7 +263,7 @@ main [id] { scroll-margin-top: 130px; }
   --gorka-trawa: url("../assets/img/2027/gorka-trawa.webp");     /* 1080×884 */
   --sloj-luk: url("../assets/img/2027/sloj-luk.png");            /* 520×533, maska */
   --sloj-fala: url("../assets/img/2027/sloj-fala.png");          /* 260×755, maska */
-  --nakladka-fiolet: rgba(70, 36, 72, .74);
+
   --ksztalt: 30px 22px 28px 20px / 22px 28px 20px 30px;          /* „kamyk” – przyciski */
 }
 
@@ -280,8 +280,9 @@ main [id] { scroll-margin-top: 130px; }
 
 /* ---------- Hero strony głównej: samo wideo + fioletowa nakładka ---------- */
 .hp-hero { position: relative; overflow: hidden; min-height: min(820px, 92vh); display: flex; flex-direction: column; justify-content: center; color: var(--krem); }
-.hp-hero .gd-media::after { background: linear-gradient(180deg, rgba(70, 36, 72, .66) 0%, var(--nakladka-fiolet) 45%, rgba(62, 32, 60, .86) 100%); }
-.hp-hero .gd-media video, .hp-hero .gd-media img { filter: saturate(.75); }
+/* nakładka jak wcześniej: cień ze śliwki od lewej, kolory wideo zostają */
+.hp-hero .gd-media::after { background: linear-gradient(100deg, rgba(67, 40, 58, .86) 0%, rgba(67, 40, 58, .62) 50%, rgba(67, 40, 58, .25) 100%); }
+
 .hp-hero-in { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding-block: var(--space-12) clamp(120px, 13vw, 200px); }
 .hp-hero-title { margin: 0; display: flex; flex-direction: column; align-items: flex-end; width: min(100%, 440px); }
 .hp-hero-title img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 14px rgba(30, 16, 26, .45)); }
@@ -299,15 +300,17 @@ main [id] { scroll-margin-top: 130px; }
 .hp-hero .gd-btn-secondary:hover, .pg-foto .gd-btn-secondary:hover { background: rgba(237, 227, 181, .15); }
 
 /* Nowe górki: kwiatki + kremowy obrys (PNG z przezroczystością, bez masek) */
-.gd-gorka { position: absolute; inset: auto 0 -1px 0; z-index: 1; height: clamp(120px, 16vw, 250px); pointer-events: none; }
-.gd-gorka::before, .gd-gorka::after { content: ""; position: absolute; bottom: 0; height: 100%; background: center top / 100% auto no-repeat; }
-.gd-gorka::before { left: -5%; aspect-ratio: 1080 / 573; height: 82%; background-image: var(--gorka-kwiatki); transform: scaleX(-1); }
-.gd-gorka::after { right: -3%; aspect-ratio: 1080 / 573; background-image: var(--gorka-kwiatki); }
+/* Ucięte boki grafik zawsze poza ekranem albo pod dolną krawędzią pasa – żadnych pionowych cięć.
+   Górka z kwiatkami ma ucięty lewy bok od 42% wysokości, dlatego pokazujemy najwyżej górne 40% (wysokość 250% pasa). */
+.gd-gorka { position: absolute; inset: auto 0 -1px 0; z-index: 1; height: clamp(110px, 15vw, 230px); overflow: hidden; pointer-events: none; background: var(--gorka-trawa) center top -60px / 100% auto no-repeat; }
+.gd-gorka::before, .gd-gorka::after { content: ""; position: absolute; top: 0; height: 250%; aspect-ratio: 1080 / 573; background: var(--gorka-kwiatki) center top / 100% auto no-repeat; }
+.gd-gorka::before { left: -14%; top: 8%; transform: scaleX(-1); }
+.gd-gorka::after { right: -16%; }
 .hp-news { z-index: 3; }
 
 /* Podstrony – fioletowa nakładka i nowa górka zamiast starej */
-.pg-hero .gd-media::after { background: linear-gradient(100deg, rgba(67, 40, 58, .85) 0%, var(--nakladka-fiolet) 55%, rgba(67, 40, 58, .35) 100%); }
-.pg-hero::after { right: -3%; bottom: -1px; width: min(520px, 46%); aspect-ratio: 1080 / 573; background: var(--gorka-kwiatki) center top / 100% auto no-repeat; -webkit-mask: none; mask: none; transform: translateY(28%); }
+
+.pg-hero::after { right: -10%; bottom: -1px; width: min(820px, 70%); aspect-ratio: 1080 / 573; background: var(--gorka-kwiatki) center top / 100% auto no-repeat; -webkit-mask: none; mask: none; transform: translateY(62%); }
 
 /* ---------- Sekcje ze zdjęciem w tle (zamiast zdjęć w ramkach obok tekstu) ---------- */
 .pg-foto { overflow: hidden; color: var(--krem); padding-block: clamp(96px, 12vw, 170px); }
@@ -342,5 +345,5 @@ main [id] { scroll-margin-top: 130px; }
   .pg-foto { padding-block: var(--space-18); }
   .pg-panel .gd-section-heading { grid-template-columns: 1fr; }
   .pg-panel .gd-section-heading .gd-ornament { display: none; }
-  .pg-hero::after { width: 62%; }
+  .pg-hero::after { width: 110%; right: -40%; }
 }
