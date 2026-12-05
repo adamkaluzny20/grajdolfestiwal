@@ -424,3 +424,51 @@ main [id] { scroll-margin-top: 130px; }
   .gd-wzorek::before { height: 22px; }
   .hp-news .gd-news { border-radius: 0; }
 }
+
+/* =====================================================================
+   BLOBY: zamiast prostokątów z zaokrąglonymi rogami – amorficzne kształty.
+   Kształt to maska SVG (assets/img/2027/blob-1…4.svg) rozciągana na całe pudełko,
+   więc każde pudełko ma inne proporcje bloba. Większy padding, żeby tekst nie
+   wchodził w wcięcia kształtu. Maska zabiera cień – pudełka są płaskie.
+   ===================================================================== */
+:root {
+  --blob-1: url("../assets/img/2027/blob-1.svg");
+  --blob-2: url("../assets/img/2027/blob-2.svg");
+  --blob-3: url("../assets/img/2027/blob-3.svg");
+  --blob-4: url("../assets/img/2027/blob-4.svg");
+}
+.pg-panel, .gd-news, .pg-card, .hp-contact, .pg-ticket, .pg-band .hp-cal, .gd-news-card, .hp-pillar {
+  border-radius: 0; box-shadow: none;
+  -webkit-mask: var(--blob-1) center / 100% 100% no-repeat; mask: var(--blob-1) center / 100% 100% no-repeat;
+}
+.gd-news, .pg-band .hp-cal { -webkit-mask-image: var(--blob-4); mask-image: var(--blob-4); }
+.hp-contact, .pg-cards > .pg-card:nth-child(3n+2), .pg-tickets > .pg-ticket:nth-child(3n+2), .gd-news-grid > .gd-news-card:nth-child(3n+2) { -webkit-mask-image: var(--blob-2); mask-image: var(--blob-2); }
+.pg-cards > .pg-card:nth-child(3n), .pg-tickets > .pg-ticket:nth-child(3n), .gd-news-grid > .gd-news-card:nth-child(3n), .pg-foto-prawo .pg-panel { -webkit-mask-image: var(--blob-3); mask-image: var(--blob-3); }
+.gd-news-card-img { border-radius: 0; }
+
+/* więcej miejsca w środku */
+.pg-panel { padding: clamp(44px, 5.5vw, 72px) clamp(36px, 5vw, 64px); }
+.gd-news { padding: calc(var(--space-8) + 18px) clamp(32px, 5vw, 64px) var(--space-8); }
+.pg-card { padding: calc(var(--space-8) + 18px) var(--space-8) var(--space-8); }
+.hp-contact { padding: var(--space-12) clamp(32px, 4vw, 48px); }
+.pg-ticket { padding: var(--space-8) var(--space-8) var(--space-8); }
+.pg-band .hp-cal { padding: var(--space-6) clamp(28px, 4vw, 48px); }
+.gd-news-card-body { padding: var(--space-6) var(--space-8) var(--space-8); }
+
+/* wzorki u góry pudełek – odsunięte od wcięć bloba */
+.pg-card::before { inset: 14px 14% auto 14%; }
+.gd-news::before { inset: 12px 12% auto 12%; }
+
+@media (max-width: 720px) {
+  .pg-panel { padding: var(--space-12) var(--space-6); }
+  .hp-news .gd-news { -webkit-mask: none; mask: none; }
+}
+/* cień po kształcie bloba: filtr na rodzicu (maska na dziecku zabiera mu box-shadow) */
+.pg-cards, .pg-tickets, .gd-news-grid, .hp-news, .hp-contact-wrap { filter: drop-shadow(0 14px 16px rgba(67, 40, 58, .2)); }
+.pg-card:not(.pg-card-band), .gd-news-card { background: linear-gradient(rgba(142, 138, 95, .16), rgba(142, 138, 95, .16)), var(--krem) var(--tlo-papier) center / cover; }
+/* telefon: wysokie, wąskie panele – blob rozciągnięty w pionie wchodziłby w tekst,
+   więc nieregularne zaokrąglenia w pikselach (dalej amorficzne, ale bez cięcia treści) */
+@media (max-width: 720px) {
+  .pg-panel { -webkit-mask: none; mask: none; border-radius: 56px 30px 64px 34px / 40px 58px 34px 52px; }
+  .pg-foto-prawo .pg-panel { -webkit-mask: none; mask: none; border-radius: 34px 60px 30px 58px / 54px 36px 60px 32px; }
+}
