@@ -359,16 +359,6 @@ content:
               - name: akapit
                 label: Akapit
                 type: text
-              - name: przycisk
-                label: Przycisk
-                type: object
-                fields:
-                  - name: tekst
-                    label: Napis
-                    type: string
-                  - name: link
-                    label: 'Link (adres strony albo #kotwica)'
-                    type: string
               - name: przycisk_2
                 label: 'Przycisk 2'
                 type: object
@@ -875,46 +865,9 @@ content:
               - name: lead
                 label: 'Lead (zdanie pod tytułem)'
                 type: text
-              - name: osoba
-                label: Osoba
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: osoba_2
-                label: 'Osoba 2'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: osoba_3
-                label: 'Osoba 3'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: osoba_4
-                label: 'Osoba 4'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
+              - name: podpis
+                label: 'Podpis pod zdjęciem grupowym'
+                type: string
           - name: zaloga
             label: 'Załoga'
             type: object
@@ -1102,15 +1055,8 @@ content:
                     label: Etykieta
                     type: string
               - name: przycisk
-                label: Przycisk
-                type: object
-                fields:
-                  - name: tekst
-                    label: Napis
-                    type: string
-                  - name: link
-                    label: 'Link (adres strony albo #kotwica)'
-                    type: string
+                label: 'Przycisk (otwiera okienko newslettera)'
+                type: string
           - name: wspoltworcy
             label: 'Nabory współtwórców'
             type: object

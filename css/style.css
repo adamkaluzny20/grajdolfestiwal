@@ -786,3 +786,56 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
 }
 /* Długie adresy e-mail w stopce łamią się zamiast wychodzić poza ekran */
 .gd-footer a { overflow-wrap: anywhere; }
+
+/* =====================================================================
+   PORZĄDKI (12.2026): bez pionowych pasków, hero na cały pierwszy ekran,
+   kafelki odcinają się od tła, odchudzona stopka, FAQ w dwóch kolumnach,
+   zdjęcie grupowe ekipy zamiast kafelków z osobami.
+   ===================================================================== */
+
+/* --- Hero: wideo i tekst wypełniają pierwszy ekran (--naglowek ustawia main.js) --- */
+.pg-hero { grid-template-columns: 1fr; min-height: calc(100svh - var(--naglowek, 84px)); align-items: center; }
+.pg-hero-in { width: 100%; max-width: 1000px; padding: clamp(64px, 9vw, 120px) max(20px, 6vw) clamp(140px, 16vw, 220px); gap: var(--space-4); }
+.hp-hero { min-height: calc(100svh - var(--naglowek, 84px)); }
+@media (max-width: 720px) {
+  .pg-hero, .hp-hero { min-height: calc(100svh - var(--naglowek, 64px)); }
+  .pg-hero-in { padding-block: var(--space-12) 150px; }
+}
+
+/* --- Kafelki: ciemne na jasnym tle (nigdy w odcieniu tła) --- */
+.pg-card:not(.pg-card-band), .gd-news-card, .hp-pillar, .pg-band .hp-cal { background: var(--oliwka-ciemna); color: var(--krem); }
+.pg-cards > .pg-card:nth-child(3n+2), .gd-news-grid > .gd-news-card:nth-child(3n+2), .hp-pillar:nth-child(3n+2) { background: var(--sliwka); }
+.pg-card h3, .gd-news-card h2, .gd-news-card h3, .hp-pillar h3 { color: var(--ochra); }
+.pg-card p, .gd-news-card p, .hp-pillar p, .pg-band .pg-card { color: var(--krem); }
+.gd-news-card-date { color: var(--zolc); }
+.pg-card .gd-link, .gd-news-card .gd-link, .gd-news-card-wiecej, .hp-pillar .gd-link { color: var(--krem); text-decoration-color: var(--ochra); }
+.pg-card .gd-tag { color: var(--krem); border-color: rgba(237, 227, 181, .6); background: transparent; }
+.pg-card::before, .pg-cards > .pg-card:nth-child(3n)::before { background-color: var(--zolc); }
+.pg-cards > .pg-card:nth-child(3n+2)::before { background-color: var(--ochra); }
+.pg-band .hp-cal, .pg-band .hp-cal .gd-event, .pg-band .hp-cal a { color: var(--krem); }
+.pg-band .hp-cal .gd-event { border-color: rgba(237, 227, 181, .3); }
+
+/* --- Stopka bez paska z ornamentem --- */
+.gd-footer { grid-template-columns: 1fr; }
+.gd-footer-main { padding-inline: max(20px, 6vw); }
+.gd-footer-social { flex-direction: row !important; gap: var(--space-3) !important; margin-top: var(--space-4) !important; }
+.gd-footer-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(237, 227, 181, .5); color: var(--krem); transition: background-color .15s ease, color .15s ease; }
+.gd-footer-social a:hover { background: var(--ochra); border-color: var(--ochra); color: var(--sliwka); text-decoration: none; }
+.gd-footer-note { justify-content: flex-end; }
+
+/* --- FAQ: dwie kolumny na komputerze, jedna na telefonie --- */
+.pg-faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 72px); align-items: start; }
+.pg-faq-list .gd-faq { max-width: none; border-bottom: 1.5px solid var(--line); }
+.pg-faq-list .gd-faq:nth-child(n+3) { border-top: 0; }
+@media (max-width: 860px) {
+  .pg-faq-list { grid-template-columns: 1fr; }
+  .pg-faq-list .gd-faq:nth-child(2) { border-top: 0; }
+}
+
+/* --- Ekipa: jedno zdjęcie grupowe --- */
+.pg-ekipa-foto { margin: var(--space-12) 0 0; }
+.pg-ekipa-foto .ph { aspect-ratio: 16 / 9; min-height: 0; border-radius: var(--obly, 24px); }
+.pg-ekipa-foto figcaption { margin-top: var(--space-3); font-size: 15px; color: var(--ink-muted); }
+.gd-footer-main { grid-template-columns: minmax(200px, 1.2fr) minmax(150px, 1fr) minmax(260px, 1.3fr); }
+@media (max-width: 760px) { .gd-footer-main { grid-template-columns: 1fr 1fr; } .gd-footer-main > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 460px) { .gd-footer-main { grid-template-columns: 1fr; } }

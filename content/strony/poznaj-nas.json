@@ -19,22 +19,7 @@
     "nadtytul": "Ekipa organizatorów",
     "tytul": "nasi ludzie",
     "lead": "PLACEHOLDER: Każdy z nas opiekuje się swoją działką – od programu muzycznego po budowę scen.",
-    "osoba": {
-      "tytul": "[imię]",
-      "opis": "[działka]"
-    },
-    "osoba_2": {
-      "tytul": "[imię]",
-      "opis": "[działka]"
-    },
-    "osoba_3": {
-      "tytul": "[imię]",
-      "opis": "[działka]"
-    },
-    "osoba_4": {
-      "tytul": "[imię]",
-      "opis": "[działka]"
-    }
+    "podpis": "Ekipa Grajdołu"
   },
   "zaloga": {
     "nadtytul": "Załoga",

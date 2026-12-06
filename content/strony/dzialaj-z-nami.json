@@ -28,10 +28,7 @@
       "opis": "Pomagasz przy samym festiwalu albo przy jednym z naszych wydarzeń w ciągu roku. Wolontariusze mają wstęp na festiwal.",
       "etykieta": "zapisy od nowego roku"
     },
-    "przycisk": {
-      "tekst": "Daj mi znać o starcie zapisów",
-      "link": "https://linktr.ee/grajdol.karpatart"
-    }
+    "przycisk": "Daj mi znać o starcie zapisów"
   },
   "wspoltworcy": {
     "nadtytul": "Nabory współtwórców",

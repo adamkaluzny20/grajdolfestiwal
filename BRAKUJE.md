@@ -19,8 +19,7 @@ Teksty pochodzą z dokumentu „Baza tekstów – sociale Grajdół i Fundacja�
 | Co | Plik | Rozmiar | Gdzie |
 |---|---|---|---|
 | Bacówka / panorama Tatr | `assets/img/bacowka.webp` | ok. 1200×900 | Edycja 2027 → kiedy i gdzie |
-| Zdjęcie grupowe ekipy | `assets/img/ekipa.webp` | ok. 1200×900 | Poznaj nas → fundacja |
-| Portrety ekipy | `assets/img/ekipa-<imie>.webp` | kwadrat ok. 600×600 | Poznaj nas → ekipa (tylko za zgodą osób) |
+| Zdjęcie grupowe ekipy | `assets/img/ekipa.webp` | poziome, ok. 2000×1125 (16:9) | Poznaj nas → nasi ludzie (zamiast portretów) |
 | Galeria z poprzednich edycji | `assets/img/galeria-<rok>-<n>.webp` | ok. 800×600 | strona główna, Poprzednie edycje |
 
 ## Treści do potwierdzenia przez zespół
@@ -34,7 +33,7 @@ Teksty pochodzą z dokumentu „Baza tekstów – sociale Grajdół i Fundacja�
 - [ ] **Fundacja**: 2–3 zdania o misji i działaniach (Poznaj nas).
 - [ ] **Ekipa**: imiona i działki osób, które chcą być na stronie.
 - [ ] **1,5% podatku** – czy fundacja ma status OPP? Jeśli tak, dodać KRS na Działaj z nami.
-- [ ] **Linki do IG i FB Grajdołu** – na razie wszędzie Linktree.
+- [x] **Linki do IG, FB i YouTube Grajdołu** – są (ikony w stopce, przyciski w „bądź na bieżąco”); Linktree usunięte ze strony (12.2026).
 - [ ] **Polityka prywatności** – potrzebna, jeśli dojdą formularze albo analityka.
 
 ## Gdy ruszą bilety, nabory i wolontariat

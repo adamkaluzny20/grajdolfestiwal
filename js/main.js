@@ -53,7 +53,6 @@
   const okno = document.querySelector('.gd-newsletter');
   if (!okno) return;
   const akcja = (okno.dataset.akcja || '').trim();
-  const otwieracze = document.querySelectorAll('[data-newsletter-otworz]');
   const atrapa = !/^https:\/\/[a-z0-9.-]*mailerlite\.com\//.test(akcja);
   const KLUCZ = 'gd-newsletter';
   const DNI_30 = 30 * 24 * 3600 * 1000;
@@ -81,7 +80,10 @@
   }
   okno.querySelector('.gd-newsletter-x').addEventListener('click', zamknij);
   okno.addEventListener('keydown', (e) => { if (e.key === 'Escape') zamknij(); });
-  otwieracze.forEach((b) => b.addEventListener('click', () => pokaz(true)));
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-newsletter-otworz]');
+    if (b) { e.preventDefault(); pokaz(true); }
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -175,4 +177,14 @@
   function zAdresu() { var h = location.hash.slice(1); if (h.indexOf('wpis-') === 0) otworz(h); }
   window.addEventListener('hashchange', zAdresu);
   zAdresu();
+})();
+
+// --- Wysokość nagłówka w CSS (--naglowek): hero ma wypełniać ekran pod przyklejonym menu ---
+(function () {
+  var h = document.querySelector('.hp-header');
+  if (!h) return;
+  function ustaw() { document.documentElement.style.setProperty('--naglowek', h.offsetHeight + 'px'); }
+  ustaw();
+  if ('ResizeObserver' in window) new ResizeObserver(ustaw).observe(h);
+  else window.addEventListener('resize', ustaw);
 })();

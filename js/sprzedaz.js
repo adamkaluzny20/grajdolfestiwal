@@ -32,7 +32,6 @@ window.GRAJDOL_SPRZEDAZ = {
   var S = window.GRAJDOL_SPRZEDAZ;
   var trwa = S.stan === 'trwa' && !!S.linkSprzedazy;
   var stan = trwa ? 'trwa' : (S.stan === 'zapowiedz' ? 'zapowiedz' : 'wkrotce');
-  var LINKTREE = 'https://linktr.ee/grajdol.karpatart';
 
   var teksty = {
     wkrotce: 'Sprzedaż biletów ruszy już wkrótce – pierwsza pula dla Grajdołowych wyjadaczy.',
@@ -75,6 +74,7 @@ window.GRAJDOL_SPRZEDAZ = {
   // Główny przycisk pod listą biletów
   document.querySelectorAll('[data-sprzedaz-cta]').forEach(function (a) {
     if (trwa) { a.href = S.linkSprzedazy; a.textContent = 'Przejdź do sprzedaży na ekobilet.pl'; }
-    else { a.href = LINKTREE; a.textContent = 'Daj mi znać o starcie sprzedaży'; }
+    // przed startem sprzedaży przycisk otwiera okienko newslettera (data-newsletter-otworz w HTML)
+    if (trwa) a.removeAttribute('data-newsletter-otworz');
   });
 })();
