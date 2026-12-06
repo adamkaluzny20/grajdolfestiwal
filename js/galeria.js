@@ -8,6 +8,32 @@
   if (!edycje.length) return;
   galeria.classList.add('is-js');
 
+  // --- pasek edycji: gdy przełącznik z hero zniknie pod menu, pod menu wysuwa się jego kopia ---
+  var pasek = null;
+  if (nav && "IntersectionObserver" in window) {
+    pasek = document.createElement("div");
+    pasek.className = "gd-edycje-pasek";
+    var kopia = nav.cloneNode(true);
+    kopia.setAttribute("aria-label", "Wybierz edycję – pasek u góry");
+    pasek.appendChild(kopia);
+    document.body.appendChild(pasek);
+    var obserwator = null;
+    var obserwuj = function () {
+      if (obserwator) obserwator.disconnect();
+      var naglowek = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--naglowek"), 10) || 84;
+      obserwator = new IntersectionObserver(function (wpisy) {
+        var w = wpisy[0];
+        var pokazany = !w.isIntersecting && w.boundingClientRect.top < naglowek;
+        pasek.classList.toggle("is-widoczny", pokazany);
+        if (pokazany) pasek.removeAttribute("inert"); else pasek.setAttribute("inert", "");
+      }, { rootMargin: "-" + naglowek + "px 0px 0px 0px" });
+      obserwator.observe(nav);
+    };
+    pasek.setAttribute("inert", "");
+    obserwuj();
+    window.addEventListener("resize", obserwuj);
+  }
+
   // --- edycje ---------------------------------------------------------------
   function pokaz(rok, przewin) {
     var cel = document.getElementById('edycja-' + rok) || edycje[0];
@@ -19,6 +45,7 @@
     if (przewin) {
       // przewiń do zdjęć wybranej edycji, pod przyklejone menu (--naglowek ustawia main.js)
       var naglowek = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--naglowek'), 10) || 84;
+      if (pasek) naglowek += pasek.offsetHeight;
       window.scrollTo({ top: galeria.getBoundingClientRect().top + window.scrollY - naglowek - 16, behavior: 'smooth' });
     }
     return cel;

@@ -903,3 +903,15 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
 .gd-footer .gd-footer-nav a, .gd-footer .gd-footer-maile a { font-size: 13px; }
 @media (max-width: 1380px) { .gd-footer-rzad { justify-content: center; } }
 @media (max-width: 860px) { .gd-footer-rzad { flex-direction: row; align-items: center; } .gd-footer .gd-footer-nav ul, .gd-footer .gd-footer-maile { flex-wrap: wrap; justify-content: center; } }
+/* Galeria: przyklejony pasek wyboru edycji (kopię przełącznika z hero dokłada galeria.js) */
+.gd-edycje-pasek { position: fixed; left: 0; right: 0; top: var(--naglowek, 84px); z-index: 4; padding: 6px max(20px, 4vw);
+  background: var(--krem) var(--tlo-papier) center / cover; border-bottom: 1.5px solid rgba(94, 92, 45, .35); box-shadow: 0 8px 18px rgba(30, 16, 26, .12);
+  transform: translateY(-120%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; }
+.gd-edycje-pasek.is-widoczny { transform: none; visibility: visible; transition: transform .25s ease; }
+.gd-edycje-pasek .gd-edycje-nav { position: static; margin: 0; padding: 0; }
+.gd-edycje-pasek .gd-edycje-nav ul { padding: 0; gap: 4px; }
+.gd-edycje-pasek .gd-edycje-nav a { min-width: 0; padding: 7px 16px 6px; }
+.gd-edycje-pasek .gd-edycje-rok { font-size: 18px; }
+.gd-edycje-pasek .gd-edycje-nr { display: none; }
+@media (max-width: 560px) { .gd-edycje-pasek { padding-inline: 12px; } .gd-edycje-pasek .gd-edycje-nav ul { gap: 0; } .gd-edycje-pasek .gd-edycje-nav a { padding: 7px 9px 6px; } .gd-edycje-pasek .gd-edycje-rok { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .gd-edycje-pasek, .gd-edycje-pasek.is-widoczny { transition: none; } }
