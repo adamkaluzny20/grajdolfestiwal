@@ -21,21 +21,21 @@
   },
   "y27": {
     "nadtytul": "Edycja 2027",
-    "tytul": "grajdół w 2027 roku to",
+    "tytul": "Grajdół w 2027 roku to:",
     "karta": {
       "tytul": "nowa data!",
       "opis": "Spotykamy się 19–22 sierpnia 2027, a nie jak dotąd w czerwcu."
     },
     "karta_2": {
-      "tytul": "muzyczna różnorodność",
-      "opis": "Program zostaje zbudowany wokół muzyki inspirowanej tradycją, ale otwieramy się szerzej na jej interpretacje i kierunki geograficzne."
+      "tytul": "Muzyczna różnorodność",
+      "opis": "Program zostaje zbudowany wokół muzyki inspirowanej tradycją, ale tym razem otwieramy się szerzej na jej interpretacje i kierunki geograficzne."
     },
     "karta_3": {
       "tytul": "interdyscyplinarność",
-      "opis": "Nie tylko muzyka i literatura dobrze smakują z szumem beskidzkiego lasu w tle."
+      "opis": "Nie tylko muzyka i literatura dobrze smakują z szumem beskidzkiego lasu w tle. Zajmujesz się sztuką wizualną? Prowadzisz zajecia ruchowe? Napisz do nas!"
     },
     "karta_4": {
-      "tytul": "oddolność i współtworzenie",
+      "tytul": "Oddolność i współtworzenie",
       "opis": "Jesteśmy inicjatywą grupy przyjaciół, a nasza formuła jest otwarta dla wszystkich, którzy chcą ją z nami tworzyć."
     },
     "przycisk": {
@@ -45,12 +45,12 @@
   },
   "cal": {
     "nadtytul": "Kalendarium",
-    "tytul": "co przed nami",
-    "lead": "Grajdół to nie tylko festiwal, lecz cały rok aktywności. Organizujemy Grajdołki, (jednodniową skondensowaną formę mikrofestiwalu) a także warsztaty i wyjazdy integracyjne. ",
+    "tytul": "Co przed nami?",
+    "lead": "Grajdół to nie tylko festiwal, lecz cały rok aktywności. Organizujemy Grajdołki, (jednodniową skondensowaną miniformę festiwalu) a także warsztaty i wyjazdy integracyjne. ",
     "sezon": "Sezon 2026/27",
     "kalendarium": [
       {
-        "data": "przełom XI/XII 2026",
+        "data": "połowa grudnia 2026",
         "status": "trwa",
         "tytul": "start sprzedaży i naborów",
         "opis": "Bilety na Grajdół 2027 i pierwsze open calle – zaczynamy od muzycznego.",
