@@ -129,9 +129,6 @@ content:
               - name: haslo
                 label: 'Hasło (duży napis)'
                 type: string
-              - name: lead
-                label: 'Lead (zdanie pod tytułem)'
-                type: text
               - name: przycisk
                 label: Przycisk
                 type: object

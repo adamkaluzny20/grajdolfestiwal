@@ -770,3 +770,19 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
 .gd-film iframe, .gd-film:nth-child(2) iframe { -webkit-mask: none; mask: none; border-radius: 30px 24px 34px 22px / 24px 32px 22px 34px; }
 .gd-edycje-nr { white-space: nowrap; }
 @media (max-width: 560px) { .gd-edycje-nav ul { justify-content: center; gap: 2px; padding: 6px; } .gd-edycje-nav a { min-width: 0; padding: 9px 8px 8px; } .gd-edycje-rok { font-size: 21px; } .gd-edycje-nr { display: none; } }
+
+/* =====================================================================
+   WIĘCEJ ODDECHU (12.2026) – mniej upchane hero i sekcje,
+   wyeksponowany „Kup bilet”, „Czym jest Grajdół?” mniejszy.
+   ===================================================================== */
+.hp-section { padding-block: clamp(96px, 11vw, 152px); }
+.hp-hero-in { padding-block: clamp(64px, 8vw, 112px) clamp(150px, 15vw, 230px); row-gap: var(--space-12); }
+.hp-hero-main { gap: var(--space-6); }
+.hp-hero-side { gap: var(--space-6); }
+.hp-hero-actions { align-items: center; gap: var(--space-4) var(--space-6); margin-top: var(--space-4); }
+.gd-btn-duzy { min-height: 62px; padding: 16px 48px; font-size: 20px; letter-spacing: .02em; }
+@media (max-width: 560px) {
+  .gd-btn-duzy { min-height: 56px; padding: 14px 40px; font-size: 18px; }
+}
+/* Długie adresy e-mail w stopce łamią się zamiast wychodzić poza ekran */
+.gd-footer a { overflow-wrap: anywhere; }
