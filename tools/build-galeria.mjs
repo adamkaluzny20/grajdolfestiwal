@@ -1,10 +1,11 @@
 // Buduje galerię (galeria.html, między znacznikami <!-- @galeria -->) z:
-//   - content/strony/galeria.json            → edycje: rok, opis, aftermovie (edytowane w panelu),
-//   - assets/img/galeria/<rok>/galeria.json  → lista zdjęć edycji (NN.webp + NN-m.webp, wymiary, opis).
+//   content/strony/galeria.json (panel: Galeria) → edycje: rok, opis, aftermovie i zdjęcia z opisami.
+// Zdjęcia wgrywa się w panelu (biblioteka „Zdjęcia”); lekkie wersje robi tools/obrazy.mjs w assets/img/_auto/galeria/.
 // Uruchamia go GitHub Action po każdym zapisie w panelu. Ręcznie: node tools/build-galeria.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { obraz, sprzataj } from './obrazy.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -37,15 +38,26 @@ function film(f, plakat) {
 const sekcje = [];
 for (const [i, e] of edycje.entries()) {
   const rok = esc(e.rok);
-  const zdj = await czytajJson(`assets/img/galeria/${e.rok}/galeria.json`, []);
-  const baza = `assets/img/galeria/${e.rok}/`;
-  const plakat = zdj.length ? `${baza}${zdj[0].plik}.webp` : '';
-  const filmy = (e.filmy || []).map((f) => film(f, plakat)).filter(Boolean);
+  // zdjęcia edycji z panelu: duże (do 1600 px, w powiększeniu) + miniatura 640 px w siatce
+  const zdj = [];
+  for (const z of e.zdjecia || []) {
+    if (!z || !z.zdjecie) continue;
+    const o = await obraz(z.zdjecie, { folder: 'galeria', szerokosci: [1600, 640] });
+    if (o) zdj.push({ duze: o.warianty[1600] || o, mini: o.warianty[640] || o, alt: z.opis || '' });
+  }
+  const filmy = [];
+  for (const f of e.filmy || []) {
+    // kadr filmu: własny z panelu albo pierwsze zdjęcie edycji
+    const kadr = f.kadr ? await obraz(f.kadr, { folder: 'galeria', szerokosci: [1600] }) : null;
+    const h = film(f, kadr ? kadr.src : zdj.length ? zdj[0].duze.src : '');
+    if (h) filmy.push(h);
+  }
   const poprz = edycje[i - 1], nast = edycje[i + 1];
   const meta = [e.kiedy, e.miejsce].filter(Boolean).map(esc).join(' · ');
+  const wym = (v) => (v.w ? ` width="${v.w}" height="${v.h}"` : '');
   const siatka = zdj.length
     ? `    <ul class="gd-zdjecia" aria-label="Zdjęcia z ${rok} roku (${zdj.length})">
-${zdj.map((z, n) => `      <li><a href="${baza}${esc(z.plik)}.webp" data-lightbox="${rok}" data-w="${z.w}" data-h="${z.h}"><img src="${baza}${esc(z.plik)}-m.webp" alt="${esc(z.alt)}" width="${Math.round(640 * Math.min(1, z.w / Math.max(z.w, z.h)) )}" height="${Math.round(640 * Math.min(1, z.h / Math.max(z.w, z.h)))}" loading="${n < 6 ? 'eager' : 'lazy'}" decoding="async"></a></li>`).join('\n')}
+${zdj.map((z, n) => `      <li><a href="${esc(z.duze.src)}" data-lightbox="${rok}"${z.duze.w ? ` data-w="${z.duze.w}" data-h="${z.duze.h}"` : ''}><img src="${esc(z.mini.src)}" alt="${esc(z.alt)}"${wym(z.mini)} loading="${n < 6 ? 'eager' : 'lazy'}" decoding="async"></a></li>`).join('\n')}
     </ul>`
     : `    <p class="gd-zdjecia-brak">Zdjęcia z tej edycji wkrótce.</p>`;
   sekcje.push(`  <section class="gd-edycja" id="edycja-${rok}" aria-labelledby="edycja-${rok}-h">
@@ -71,6 +83,8 @@ ${siatka}
   </section>`);
 }
 
+await sprzataj('galeria');
+
 const przelacznik = `  <nav class="gd-edycje-nav" aria-label="Wybierz edycję">
     <ul>
 ${edycje.map((e) => `      <li><a href="#edycja-${esc(e.rok)}" data-edycja="${esc(e.rok)}"><span class="gd-edycje-rok">${esc(e.rok)}</span><span class="gd-edycje-nr">${esc(e.numer)}</span></a></li>`).join('\n')}
@@ -83,7 +97,7 @@ ${sekcje.join('\n')}
 <dialog class="gd-lightbox" aria-label="Powiększone zdjęcie">
   <figure class="gd-lightbox-in">
     <img alt="">
-    <figcaption><span class="gd-lightbox-opis"></span> <span class="gd-lightbox-nr"></span></figcaption>
+    <figcaption><span class="gd-lightbox-nr"></span></figcaption>
   </figure>
   <button class="gd-lightbox-x" type="button" aria-label="Zamknij">×</button>
   <button class="gd-lightbox-wstecz" type="button" aria-label="Poprzednie zdjęcie"><span aria-hidden="true">←</span></button>

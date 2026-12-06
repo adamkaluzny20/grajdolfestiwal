@@ -2,18 +2,22 @@
   "strona": {
     "tytul": "O festiwalu – Grajdół Festiwal 2027",
     "opis": "Czym jest Grajdół, skąd się wziął, po co go robimy i jak. Historia od samego początku i odpowiedzi na najczęstsze pytania.",
-    "tytul_udostepnienia": "O festiwalu Grajdół"
+    "tytul_udostepnienia": "O festiwalu Grajdół",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
   },
   "hero": {
     "nadtytul": "O festiwalu",
     "tytul": "czym jest Grajdół?",
-    "akapit": "Górskie święto przygody, sztuki i społecznego zaangażowania, zapoczątkowane od spotkań przyjaciół na beskidzkim szlaku."
+    "akapit": "Górskie święto przygody, sztuki i społecznego zaangażowania, zapoczątkowane od spotkań przyjaciół na beskidzkim szlaku.",
+    "wideo": "/assets/media/wideo/o-festiwalu.mp4",
+    "wideo_telefon": "/assets/media/wideo/o-festiwalu-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/2023-spotkanie.jpg"
   },
   "historia": {
     "nadtytul": "Skąd się wziął?",
     "tytul": "z przypadku i potrzeby serca",
     "tresc": "<p>PLACEHOLDER: Było pandemiczne lato. Grupa znajomych, harcerzy i studentów co roku spędzała ostatnie dni sierpnia nad Popradem, wspierając wolontariacko organizatorów Festiwalu Pannonica. Kiedy okazało się, że tamto święto się nie odbędzie, postanowiliśmy spotkać się tak czy siak – w górach, przy ognisku, z muzyką na żywo.</p><p>Znaleźliśmy gościnne miejsce, skrzyknęliśmy przyjaciół, zrobiliśmy zrzutkę, zbudowaliśmy scenę z palet i zaprosiliśmy kilka znajomych folkowych zespołów. O zadaszeniu zapomnieliśmy, ale niebo tamtej nocy było czyściutkie.</p><p>Kilka miesięcy później zrobiliśmy kolejne spotkanie – z większą sceną, większą liczbą zespołów i gośćmi, z którymi dyskusje toczyły się do rana. Potem jeszcze kilka. Pięć edycji, na każdej więcej uczestników. Nasz zespół urósł o osoby, które kiedyś obserwowały nas z daleka, potem kupiły bilet, zgłosiły się na wolontariat, a dziś współtworzą z nami Grajdół.</p><p>W 2026 roku zrobiliśmy sobie przerwę, żeby przemyśleć formułę festiwalu. W 2027 wracamy.</p>",
-    "podpis": "Grajdół 2025"
+    "zdjecie": "/assets/media/zdjecia/warsztaty-ruchu.webp"
   },
   "czemu": {
     "nadtytul": "Czemu to robimy?",

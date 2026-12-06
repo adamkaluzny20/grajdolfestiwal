@@ -2,24 +2,29 @@
   "strona": {
     "tytul": "Poznaj nas – Grajdół Festiwal",
     "opis": "PLACEHOLDER: Kto robi Grajdół: Fundacja KarpatArt, ekipa organizatorów i załoga. Co jeszcze robimy między festiwalami: Grajdołki, zloty, warsztaty, Sztuka Wędrówki.",
-    "tytul_udostepnienia": "Poznaj ekipę Grajdołu"
+    "tytul_udostepnienia": "Poznaj ekipę Grajdołu",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
   },
   "hero": {
     "nadtytul": "Poznaj nas",
     "tytul": "kto robi grajdół",
-    "akapit": "Grupa przyjaciół, która nie wyobraża sobie życia bez działania – i ludzie, którzy z widzów stali się współtwórcami."
+    "akapit": "Grupa przyjaciół, która nie wyobraża sobie życia bez działania – i ludzie, którzy z widzów stali się współtwórcami.",
+    "wideo": "/assets/media/wideo/poznaj.mp4",
+    "wideo_telefon": "/assets/media/wideo/poznaj-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/2025-trabka.jpg"
   },
   "fundacja": {
     "nadtytul": "Organizator",
     "tytul": "fundacja karpatart",
     "tresc": "<p>Grajdół organizuje Fundacja KarpatArt – wspólnota ludzi, którzy nie wyobrażają sobie życia bez działania.</p><p>Poza festiwalem fundacja prowadzi warsztaty, koncerty i projekty edukacyjne w Beskidzie Sądeckim i nie tylko.</p><p><a class=\"gd-link\" href=\"https://karpatart.org\">Strona Fundacji KarpatArt</a></p>",
-    "podpis": "Ekipa Grajdołu"
+    "zdjecie": "/assets/media/zdjecia/2025-noc-bebny.jpg"
   },
   "ekipa": {
     "nadtytul": "Ekipa organizatorów",
     "tytul": "nasi ludzie",
     "lead": "PLACEHOLDER: Każdy z nas opiekuje się swoją działką – od programu muzycznego po budowę scen.",
-    "podpis": "Ekipa Grajdołu"
+    "zdjecie": "",
+    "zdjecie_opis": "Ekipa Grajdołu – zdjęcie grupowe"
   },
   "zaloga": {
     "nadtytul": "Załoga",

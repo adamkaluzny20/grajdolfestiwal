@@ -8,6 +8,7 @@
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { obraz, sprzataj, sciezka } from './obrazy.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -86,6 +87,7 @@ function blok(v) {
 }
 
 // --- strony ------------------------------------------------------------------------
+let odlozone = [];
 function wypelnij(html, dane, strona) {
   // od końca, żeby pozycje się nie przesuwały
   const miejsca = [...html.matchAll(/<[a-zA-Z0-9]+\s[^>]*?\sdata-cms(-lista)?="([^"]+)"[^>]*>/g)].reverse();
@@ -97,7 +99,10 @@ function wypelnij(html, dane, strona) {
     let nowyOtw = otwarcie, srodek;
     if (lista) {
       const i = wciecie(html, m.index);
-      srodek = `\n${LISTY[klucz.split('.').pop()](v || [], i + '  ')}\n${i}`;
+      const rodzaj = klucz.split('.').pop();
+      // listę zdjęć wstawia potem media() (zdjęcia trzeba najpierw przeliczyć, a to trwa)
+      if (rodzaj === 'zdjecia') { odlozone.push({ klucz, v, i }); srodek = `\n${i}  <!--zdjecia:${klucz}-->\n${i}`; }
+      else srodek = `\n${LISTY[rodzaj](v || [], i + '  ')}\n${i}`;
     } else if (v && typeof v === 'object') { // przycisk: napis + link
       srodek = esc(v.tekst);
       if (v.link) nowyOtw = otwarcie.replace(/\shref="[^"]*"/, ` href="${escAttr(v.link)}"`);
@@ -116,6 +121,73 @@ function wypelnij(html, dane, strona) {
   podmien(/(<meta property="og:title" content=")[^"]*(">)/, s.tytul_udostepnienia);
   podmien(/(<meta property="og:description" content=")[^"]*(">)/, s.opis_udostepnienia);
   return html;
+}
+
+// --- zdjęcia i filmy z panelu ----------------------------------------------------------
+// <div data-cms-zdjecie="sekcja.zdjecie" [data-cms-szer="2000"] [data-cms-brak="opis zaślepki"]>
+//   → w środku <img> z lekką wersją zdjęcia (alt z „sekcja.zdjecie_opis”, chyba że element jest aria-hidden);
+//     bez zdjęcia – zaślepka z data-cms-brak (albo nic).
+// <video data-cms-wideo="sekcja"> → data-src = sekcja.wideo, data-src-m = sekcja.wideo_telefon,
+//   poster = sekcja.wideo_kadr (zmniejszony do 1920 px).
+// <div data-cms-lista="sekcja.zdjecia"> → lista zdjęć (szablon „zdjecia” niżej).
+const wym = (v) => (v && v.w ? ` width="${v.w}" height="${v.h}"` : '');
+async function media(html, dane, strona) {
+  const zdj = [...html.matchAll(/<[a-zA-Z0-9]+\s[^>]*?\sdata-cms-zdjecie="([^"]+)"[^>]*>/g)].reverse();
+  for (const m of zdj) {
+    const [otwarcie, klucz] = m;
+    const v = get(dane, klucz);
+    if (v === undefined) { uwaga(`${strona}: brak „${klucz}” w content/strony/${strona}.json`); continue; }
+    const szer = Number((otwarcie.match(/\sdata-cms-szer="(\d+)"/) || [])[1]) || 2000;
+    const brak = (otwarcie.match(/\sdata-cms-brak="([^"]*)"/) || [])[1];
+    const ukryty = /\saria-hidden="true"/.test(otwarcie);
+    const { openEnd, closeStart } = zakres(html, m.index);
+    const i = wciecie(html, m.index);
+    let srodek;
+    const o = v ? await obraz(v, { folder: 'strony', szerokosci: [szer] }) : null;
+    if (o) {
+      const alt = ukryty ? '' : get(dane, `${klucz}_opis`) || '';
+      srodek = `<img src="${escAttr(o.src)}" alt="${escAttr(alt)}"${wym(o)} loading="lazy" decoding="async">`;
+    } else {
+      srodek = brak ? `<div class="ph" role="img" aria-label="${brak}">${brak}</div>` : '';
+    }
+    // krótki element (jedna linia) zostaje w jednej linii
+    const wielolinijkowy = html.slice(openEnd, closeStart).includes('\n');
+    srodek = wielolinijkowy ? `\n${i}  ${srodek}\n${i}` : srodek;
+    html = html.slice(0, openEnd) + srodek + html.slice(closeStart);
+  }
+  const wid = [...html.matchAll(/<video\b[^>]*?\sdata-cms-wideo="([^"]+)"[^>]*>/g)].reverse();
+  for (const m of wid) {
+    const [otwarcie, klucz] = m;
+    const s = get(dane, klucz);
+    if (!s || typeof s !== 'object') { uwaga(`${strona}: brak „${klucz}” (wideo) w content/strony/${strona}.json`); continue; }
+    const kadr = s.wideo_kadr ? await obraz(s.wideo_kadr, { folder: 'strony', szerokosci: [1920] }) : null;
+    const atr = { 'data-src': sciezka(s.wideo), 'data-src-m': sciezka(s.wideo_telefon), poster: kadr ? kadr.src : '' };
+    let nowy = otwarcie;
+    for (const [a, w] of Object.entries(atr)) {
+      nowy = nowy.replace(new RegExp(`\\s${a}="[^"]*"`), '');
+      if (w) nowy = nowy.replace(/\s*>$/, ` ${a}="${escAttr(w)}">`);
+    }
+    html = html.slice(0, m.index) + nowy + html.slice(m.index + otwarcie.length);
+  }
+  // obrazek do udostępniania (Facebook, Messenger…): pełny adres
+  const og = get(dane, 'strona.obraz_udostepnienia');
+  if (og) {
+    const o = await obraz(og, { folder: 'strony', szerokosci: [1200] });
+    const url = /^https?:/i.test(o.src) ? o.src : `${ADRES}/${o.src}`;
+    html = html.replace(/(<meta property="og:image" content=")[^"]*(">)/, (all, a, b) => `${a}${escAttr(url)}${b}`);
+  }
+  return html;
+}
+const ADRES = 'https://www.grajdolfestiwal.pl';
+// lista zdjęć (np. „tak było” na głównej): pierwsze szerokie, reszta miniatury
+async function listaZdjec(items, i) {
+  const out = [];
+  for (const [n, z] of (items || []).entries()) {
+    if (!z || !z.zdjecie) continue;
+    const o = await obraz(z.zdjecie, { folder: 'strony', szerokosci: [n === 0 ? 1600 : 800] });
+    out.push(`${i}<figure${n === 0 ? ' class="hp-g-wide"' : ''}><img src="${escAttr(o.src)}" alt="${escAttr(z.opis)}"${wym(o)} loading="lazy" decoding="async"></figure>`);
+  }
+  return out.join('\n');
 }
 
 // --- bilety --------------------------------------------------------------------------
@@ -179,9 +251,13 @@ for (const f of pliki) {
   const p = join(root, `${strona}.html`);
   const html = await readFile(p, 'utf8').catch(() => null);
   if (html == null) { uwaga(`${f}: nie ma strony ${strona}.html`); continue; }
-  const nowy = jakPlik(html, wypelnij(html, dane, strona));
+  odlozone = [];
+  let gotowy = await media(wypelnij(html, dane, strona), dane, strona);
+  for (const { klucz, v, i } of odlozone) gotowy = gotowy.replace(`${i}  <!--zdjecia:${klucz}-->`, await listaZdjec(v, i + '  '));
+  const nowy = jakPlik(html, gotowy);
   if (nowy !== html) await writeFile(p, nowy);
   console.log(`✓ ${strona}.html${nowy === html ? ' (bez zmian)' : ''}`);
 }
+await sprzataj('strony');
 await bilety();
 if (ostrzezenia) console.warn(`${ostrzezenia} ostrzeżeń`);

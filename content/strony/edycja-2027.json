@@ -2,18 +2,22 @@
   "strona": {
     "tytul": "Edycja 2027 – Grajdół Festiwal",
     "opis": "Grajdół 2027: 19–22 sierpnia, Bacówka nad Wierchomlą. PLACEHOLDER: Termin, miejsce, idea, program i bilety szóstej edycji festiwalu.",
-    "tytul_udostepnienia": "Grajdół 2027 – 19–22 sierpnia, Bacówka nad Wierchomlą"
+    "tytul_udostepnienia": "Grajdół 2027 – 19–22 sierpnia, Bacówka nad Wierchomlą",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
   },
   "hero": {
     "nadtytul": "Szósta edycja",
     "tytul": "Grajdół 2027",
-    "akapit": "19–22 sierpnia 2027 · Bacówka nad Wierchomlą, Beskid Sądecki. Wracamy po przerwie – tam, gdzie zawsze."
+    "akapit": "19–22 sierpnia 2027 · Bacówka nad Wierchomlą, Beskid Sądecki. Wracamy po przerwie – tam, gdzie zawsze.",
+    "wideo": "/assets/media/wideo/edycja.mp4",
+    "wideo_telefon": "/assets/media/wideo/edycja-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/2025-noc-scena.jpg"
   },
   "kiedy_gdzie": {
     "nadtytul": "Jak, gdzie, kiedy?",
     "tytul": "Widzimy się na górze!",
     "tresc": "<p><strong>Kiedy:</strong> 19–22 sierpnia 2027. </p><p><strong>Gdzie:</strong> Bacówka nad Wierchomlą w Beskidzie Sądeckim, Najpiękniejsze schroniso w Beskidach. Dokładny adres to: Wierchomla Mała 50, 33-350 Wierchomla Mała.</p><p><strong>Nocleg:</strong> Możliwy jest we własnym namiocie obok Bacówki. Cena karnetu obejmuje nocleg na polu namiotowym. </p><p><strong>Dojazd:</strong> W pobliżu Hotelu Wierchomla Ski &amp; Spa Resort znajduje się parking, na którym można zostawić samochód. Grajdół to festiwal na szczycie góry - do Bacówki trzeba więc wyjść szlakiem, o własnych siłach. Szczegóły dojazdu i mapę terenu opublikujemy wkrótce.</p>",
-    "podpis": "Bacówka nad Wierchomlą"
+    "zdjecie": "/assets/media/zdjecia/hero-laka.webp"
   },
   "idea": {
     "nadtytul": "Idea i nasze podejście",

@@ -3,21 +3,26 @@
     "tytul": "Grajdół Festiwal 2027 – 19–22 sierpnia, Bacówka nad Wierchomlą",
     "opis": "Grajdół Festiwal 2027 | 19–22 sierpnia, Bacówka nad Wierchomlą. Górskie święto przygody, sztuki i społecznego zaangażowania w Beskidzie Sądeckim z widokiem na Tatry. Muzyka inspirowana tradycją, warsztaty i spotkania. Organizator: Fundacja KarppatArt",
     "tytul_udostepnienia": "Grajdół Festiwal 2027 | 19–22 sierpnia, Bacówka nad Wierchomlą",
-    "opis_udostepnienia": "19–22 sierpnia 2027 · Bacówka nad Wierchomlą. · Górskie święto przygody, sztuki i społecznego zaangażowania."
+    "opis_udostepnienia": "19–22 sierpnia 2027 · Bacówka nad Wierchomlą. · Górskie święto przygody, sztuki i społecznego zaangażowania.",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
   },
   "hero": {
     "haslo": "Górskie święto przygody, sztuki i społecznego zaangażowania",
     "przycisk": {
       "tekst": "Czym jest Grajdół?",
       "link": "o-festiwalu.html"
-    }
+    },
+    "wideo": "/assets/media/wideo/hero-dron.mp4",
+    "wideo_telefon": "/assets/media/wideo/hero-dron-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/kadry/hero-dron.jpg"
   },
   "about": {
     "nadtytul": "O festiwalu",
     "tytul": "Czym jest grajdół?",
     "lead": "Przestrzenią dobrych spotkań, z kulturą i naturą w tle. Trzy dni muzyki, warsztatów i inspirujących spotkań w Beskidzie Sądeckim, z widokiem na Tatry.",
     "akapit": "PLACEHOLDER: Grajdół łączy kulturę niezależną, sztukę inspirowaną tradycją, outdoor i aktywizację społeczną. Zaczęło się w czasie pandemii od sceny z palet, kilku zaprzyjaźnionych zespołów i ogniska. Pięć edycji później (2021–2025) wciąż robimy go oddolnie – po godzinach, razem z ludźmi, którzy na niego przyjeżdżają.",
-    "akapit_2": "<p><a class=\"gd-link\" href=\"o-festiwalu.html\">Dowiedz się skąd się wzięliśmy i po co to robimy</a></p>"
+    "akapit_2": "<p><a class=\"gd-link\" href=\"o-festiwalu.html\">Dowiedz się skąd się wzięliśmy i po co to robimy</a></p>",
+    "zdjecie": "/assets/media/zdjecia/2023-spotkanie.jpg"
   },
   "y27": {
     "nadtytul": "Edycja 2027",
@@ -92,7 +97,29 @@
     "przycisk": {
       "tekst": "Galeria: zdjęcia i aftermovie",
       "link": "galeria.html"
-    }
+    },
+    "zdjecia": [
+      {
+        "zdjecie": "/assets/media/zdjecia/hero-laka.webp",
+        "opis": "Relaksacja na łące podczas warsztatów"
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/warsztaty-ruchu.webp",
+        "opis": "Warsztaty ruchu pod zadaszeniem"
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/2023-taniec.jpg",
+        "opis": "Taniec w lesie na Grajdole 2023"
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/2025-noc-bebny.jpg",
+        "opis": "Perkusista w świetle UV, Grajdół 2025"
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/2023-spotkanie.jpg",
+        "opis": "Spotkanie pod namiotem przy chatce, Grajdół 2023"
+      }
+    ]
   },
   "insta": {
     "nadtytul": "Instagram",
@@ -126,6 +153,9 @@
     "pozycja_2": {
       "nazwa": "W sprawie innych działań Fundacji:",
       "wartosc": "<a class=\"gd-link\" href=\"mailto:fundacja@karpatart.org\">fundacja@karpatart.org</a>"
-    }
+    },
+    "wideo": "/assets/media/wideo/pas-taniec.mp4",
+    "wideo_telefon": "/assets/media/wideo/pas-taniec-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/kadry/pas-taniec.jpg"
   }
 }

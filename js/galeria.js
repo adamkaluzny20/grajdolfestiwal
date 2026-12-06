@@ -81,7 +81,6 @@
   var okno = document.querySelector('.gd-lightbox');
   if (!okno || typeof okno.showModal !== 'function') return;
   var img = okno.querySelector('img');
-  var opis = okno.querySelector('.gd-lightbox-opis');
   var nr = okno.querySelector('.gd-lightbox-nr');
   var lista = [], i = 0, skad = null;
 
@@ -90,7 +89,6 @@
     var a = lista[i], miniatura = a.querySelector('img');
     img.src = a.getAttribute('href');
     img.alt = miniatura.alt;
-    opis.textContent = miniatura.alt;
     nr.textContent = (i + 1) + ' / ' + lista.length;
     [lista[(i + 1) % lista.length], lista[(i - 1 + lista.length) % lista.length]].forEach(function (s) { new Image().src = s.getAttribute('href'); });
   }

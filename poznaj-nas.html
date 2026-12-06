@@ -7,7 +7,7 @@
   <meta name="description" content="PLACEHOLDER: Kto robi Grajdół: Fundacja KarpatArt, ekipa organizatorów i załoga. Co jeszcze robimy między festiwalami: Grajdołki, zloty, warsztaty, Sztuka Wędrówki.">
   <meta name="theme-color" content="#5e5c2d">
   <meta property="og:title" content="Poznaj ekipę Grajdołu">
-  <meta property="og:image" content="https://www.grajdolfestiwal.pl/assets/img/hero-laka.webp">
+  <meta property="og:image" content="https://www.grajdolfestiwal.pl/assets/media/zdjecia/hero-laka.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ojuju:wght@200..800&amp;family=Azeret+Mono:wght@300..800&amp;display=swap">
@@ -49,7 +49,7 @@
 <main id="tresc">
 
 <section class="pg-hero" aria-labelledby="pg-h">
-  <div class="gd-media" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/img/foto/2025-trabka.jpg" data-src="assets/video/poznaj.mp4" data-src-m="assets/video/poznaj-m.mp4"></video></div>
+  <div class="gd-media" aria-hidden="true"><video data-cms-wideo="hero" muted loop playsinline preload="none" data-src="assets/media/wideo/poznaj.mp4" data-src-m="assets/media/wideo/poznaj-m.mp4" poster="assets/img/_auto/strony/2025-trabka-310f29c451-1920.webp"></video></div>
   <div class="pg-hero-in">
     <p class="gd-eyebrow" data-cms="hero.nadtytul">Poznaj nas</p>
     <h1 id="pg-h" data-cms="hero.tytul">kto robi grajdół</h1>
@@ -66,7 +66,7 @@
 
 <section class="hp-section pg-foto" id="fundacja" aria-labelledby="fund-h">
   <!-- TODO(zdjęcie): docelowo zdjęcie grupowe ekipy -->
-  <div class="gd-media" aria-hidden="true"><img src="assets/img/foto/2025-noc-bebny.jpg" alt="" loading="lazy"></div>
+  <div class="gd-media" aria-hidden="true" data-cms-zdjecie="fundacja.zdjecie"><img src="assets/img/_auto/strony/2025-noc-bebny-336c7518bb-2000.webp" alt="" width="1667" height="2500" loading="lazy" decoding="async"></div>
   <div class="hp-wrap">
     <div class="pg-panel">
       <header class="gd-section-heading">
@@ -81,7 +81,6 @@
 <p>Poza festiwalem fundacja prowadzi warsztaty, koncerty i projekty edukacyjne w Beskidzie Sądeckim i nie tylko.</p>
 <p><a class="gd-link" href="https://karpatart.org">Strona Fundacji KarpatArt</a></p></div>
     </div>
-    <p class="pg-foto-podpis" data-cms="fundacja.podpis">Ekipa Grajdołu</p>
   </div>
 </section>
 
@@ -95,10 +94,9 @@
         <p class="gd-lead" data-makieta="tekst" data-cms="ekipa.lead">PLACEHOLDER: Każdy z nas opiekuje się swoją działką – od programu muzycznego po budowę scen.</p>
       </div>
     </header>
-    <!-- TODO(ekipa): zdjęcie grupowe ekipy (ok. 1600×1200, 4:3) – podmienić zaślepkę na <img>; kształt bloba nadaje CSS -->
+    <!-- Zdjęcie grupowe ekipy dodaje się w panelu (Poznaj nas → Ekipa); kształt bloba nadaje CSS -->
     <figure class="pg-ekipa-foto">
-      <div class="ph" role="img" aria-label="Miejsce na zdjęcie grupowe ekipy">zdjęcie grupowe ekipy</div>
-      <figcaption data-cms="ekipa.podpis">Ekipa Grajdołu</figcaption>
+      <div class="pg-ekipa-zdjecie" data-cms-zdjecie="ekipa.zdjecie" data-cms-szer="1600" data-cms-brak="zdjęcie grupowe ekipy"><div class="ph" role="img" aria-label="zdjęcie grupowe ekipy">zdjęcie grupowe ekipy</div></div>
     </figure>
   </div>
 </section>

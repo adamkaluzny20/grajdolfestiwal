@@ -3,12 +3,16 @@
     "tytul": "Galeria – Grajdół Festiwal",
     "opis": "Zdjęcia i aftermovie z pięciu edycji Grajdołu – od sceny z palet w Magórach w 2021 do dwóch scen przy Bacówce nad Wierchomlą w 2025.",
     "tytul_udostepnienia": "Galeria Grajdołu – zdjęcia i aftermovie",
-    "opis_udostepnienia": "Pięć edycji Grajdołu na zdjęciach i w filmach."
+    "opis_udostepnienia": "Pięć edycji Grajdołu na zdjęciach i w filmach.",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
   },
   "hero": {
     "nadtytul": "Galeria",
     "tytul": "tak to wyglądało",
-    "akapit": "Pięć edycji na zdjęciach i w filmach. Wybierz rok i przewijaj."
+    "akapit": "Pięć edycji na zdjęciach i w filmach. Wybierz rok i przewijaj.",
+    "wideo": "/assets/media/wideo/pas-taniec.mp4",
+    "wideo_telefon": "/assets/media/wideo/pas-taniec-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/kadry/pas-taniec.jpg"
   },
   "edycje": [
     {
@@ -18,7 +22,157 @@
       "miejsce": "Bacówka nad Wierchomlą",
       "opis": "Ponad 600 osób na górze i 16 zespołów na dwóch scenach – z Polski, Litwy, Ukrainy, Węgier i Estonii.",
       "sklad": "Zagrali m.in.: Dikanda · Kirszenbaum · Girių Dvasios & Marushka · Gordiy Starukh · Sw@da x Niczos · Rézeleje Fanfárosok · Mando Trio · Chrust · Furda · Morye · Sviatyj · Karakal · Surtarang · Ramzi Atta · Traszno · Błękitno",
-      "filmy": []
+      "filmy": [],
+      "zdjecia": [
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/01.webp",
+          "opis": "Malowana brama na łące o zachodzie słońca, w tle góry"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/02.webp",
+          "opis": "Rudy pies w wysokiej trawie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/03.webp",
+          "opis": "Dwie uśmiechnięte uczestniczki w długich spódnicach na festiwalowej ścieżce"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/04.webp",
+          "opis": "Uśmiechnięta organizatorka z krótkofalówką"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/05.webp",
+          "opis": "Ręcznie malowany drogowskaz „Warsztaty” w lesie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/06.webp",
+          "opis": "Drewniana rzeźba pod namiotem, obok odpoczywający ludzie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/07.webp",
+          "opis": "Uśmiechnięta dziewczyna w hamaku w bukowym lesie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/08.webp",
+          "opis": "Wesoła ekipa przy food trucku Chata Magóry"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/09.webp",
+          "opis": "Przemówienie przy mikrofonie na scenie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/10.webp",
+          "opis": "Prelegent z mikrofonem na scenie pod kolorowymi wstążkami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/11.webp",
+          "opis": "Wykład w jurcie, słuchacze przy stołach"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/12.webp",
+          "opis": "Uczestnicy warsztatów z namalowanymi pejzażami na łące z widokiem na góry"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/13.webp",
+          "opis": "Kolorowa wełniana czapka z pomponami wśród tkanin"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/14.webp",
+          "opis": "Warsztaty rękodzieła w jurcie w smudze światła"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/15.webp",
+          "opis": "Dwie kobiety przy stole na warsztatach kolażu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/16.webp",
+          "opis": "Dłonie trzymające skórzany portfel na warsztatach kaletniczych"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/17.webp",
+          "opis": "Warsztaty perfum, uczestniczka z pipetą i paskiem zapachowym"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/18.webp",
+          "opis": "Uczestniczki wąchają paski zapachowe na warsztatach perfum"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/19.webp",
+          "opis": "Buteleczki mgiełek „Czuję las” na drewnianym plastrze"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/20.webp",
+          "opis": "Degustacja kawy, filiżanki i puszki na drewnianym stole"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/21.webp",
+          "opis": "Uśmiechnięta dziewczyna w festiwalowej bluzie w lustrze"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/22.webp",
+          "opis": "Para rozmawiająca na łące o zachodzie słońca"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/23.webp",
+          "opis": "Dziewczyna w spódnicy w panterkę pod światło zachodzącego słońca"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/24.webp",
+          "opis": "Wieczór przy ognisku na polanie, w oddali Tatry"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/25.webp",
+          "opis": "Roztańczony tłum z rękami w górze"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/26.webp",
+          "opis": "Wokalistka i skrzypek na scenie pod namiotem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/27.webp",
+          "opis": "Muzyk z mandoliną w różowej czapce"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/28.webp",
+          "opis": "Śpiewający gitarzysta z brodą, czarno-białe"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/29.webp",
+          "opis": "Wokalistka w wianku z ukulele, czarno-białe"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/30.webp",
+          "opis": "Uśmiechnięty perkusista za talerzem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/31.webp",
+          "opis": "Muzyk przy klawiszach pod wstążkami, czarno-białe"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/32.webp",
+          "opis": "Gitarzysta w niebieskim świetle sceny"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/33.webp",
+          "opis": "Wokalistka w cekinowym swetrze w fioletowym świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/34.webp",
+          "opis": "Wokalistka w haftowanej koszuli w czerwonym świetle sceny"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/35.webp",
+          "opis": "Akordeonista na scenie w czerwono-niebieskim świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/36.webp",
+          "opis": "Performer w szydełkowej masce z koralikami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/37.webp",
+          "opis": "Nocna scena, roześmiana publiczność, czarno-białe"
+        }
+      ]
     },
     {
       "rok": "2024",
@@ -36,6 +190,172 @@
           "tytul": "Aftermovie: Grajdół Festiwal 2024",
           "link": "https://www.youtube.com/watch?v=8oiTRqKMVDQ"
         }
+      ],
+      "zdjecia": [
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/01.webp",
+          "opis": "Uśmiechnięty uczestnik z głową smoka z gałęzi na tle land artowej rzeźby"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/02.webp",
+          "opis": "Postać w masce smoka z gałęzi przed rzeźbą z patyków i lasem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/03.webp",
+          "opis": "Ścieżka z szyszek i zielonych liści ułożona na leśnej ściółce"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/04.webp",
+          "opis": "Czarno-białe portrety na tkaninach zawieszone na sznurku w lesie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/05.webp",
+          "opis": "Dziewczyna o czerwonych włosach maluje tablicę z partnerami festiwalu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/06.webp",
+          "opis": "Skupiona dziewczyna z dredami maluje pędzlem dekorację"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/07.webp",
+          "opis": "Dwóch chłopaków buduje drewnianą konstrukcję na paletach"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/08.webp",
+          "opis": "Osoba w wianku wiąże gałęzie na trawie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/09.webp",
+          "opis": "Dziewczyna w fioletowym kapturze ozdabia polnymi kwiatami kolorową drabinę"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/10.webp",
+          "opis": "Dwóch uśmiechniętych ekipantów przy namiotach, jeden nagrywa telefonem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/11.webp",
+          "opis": "Pole namiotowe w złotym świetle słońca nad zalesionymi górami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/12.webp",
+          "opis": "Zabłocone glany i trampki odstawione na trawie przy kwiatach"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/13.webp",
+          "opis": "Rozmowa pod zadaszeniem z kolorowymi wstążkami w mglistym lesie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/14.webp",
+          "opis": "Scena-namiot ozdobiona kolorowymi wstążkami, fotele z patchworkowymi kocami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/15.webp",
+          "opis": "Roześmiani uczestnicy pod parasolami na mglistej polanie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/16.webp",
+          "opis": "Dziewczyna kuca pod parasolem wśród publiczności w deszczu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/17.webp",
+          "opis": "Świece i przypinki na stoisku z rękodziełem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/18.webp",
+          "opis": "Uczestniczka w kolorowym stroju robi zdjęcie telefonem przy belach siana"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/19.webp",
+          "opis": "Uczestnicy z pomalowanymi twarzami wygłupiają się na trawie w słońcu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/20.webp",
+          "opis": "Para wita się z psem na łące w popołudniowym świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/21.webp",
+          "opis": "Dziewczyna zerka zza sitodrukowej ramy z festiwalowym wzorem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/22.webp",
+          "opis": "Relaksacja z kurantami na łące w słoneczny poranek"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/23.webp",
+          "opis": "Lawenda i polne zioła rozłożone na drewnianym stole"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/24.webp",
+          "opis": "Narzędzia i skrawki skóry na macie podczas warsztatów rękodzieła"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/25.webp",
+          "opis": "Kawałki płytek ceramicznych w pudełkach na warsztatach mozaiki"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/26.webp",
+          "opis": "Gość festiwalu opowiada ze sceny podczas rozmowy"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/27.webp",
+          "opis": "Skrzypaczka w okularach przeciwsłonecznych na scenie przed ludowo zdobionymi panelami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/28.webp",
+          "opis": "Wokalistka z dredami gra na cajonie na scenie z kolorowymi wstążkami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/29.webp",
+          "opis": "Boso w tańcu na polanie w popołudniowym słońcu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/30.webp",
+          "opis": "Splecione dłonie w korowodzie tanecznym"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/31.webp",
+          "opis": "Dekoracje z materiałowych wstążek na drzewie pod wieczornym niebem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/32.webp",
+          "opis": "Uśmiechnięta dziewczyna w pomarańczowym swetrze w świetle zachodzącego słońca nad górami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/33.webp",
+          "opis": "Uczestnicy na ławkach przed schroniskiem podziwiają zachód słońca nad Beskidami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/34.webp",
+          "opis": "Perkusistka na scenie na tle projekcji starego filmu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/35.webp",
+          "opis": "Skrzypaczka gra na scenie w czerwonym świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/36.webp",
+          "opis": "Skrzypek o długich włosach gra skupiony na tle kolorowych wstążek"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/37.webp",
+          "opis": "Serdeczny uścisk na scenie przed ludowo zdobioną ścianą"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/38.webp",
+          "opis": "Roześmiany basista w niebieskim świetle sceny"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/39.webp",
+          "opis": "Taniec w błocie przed sceną w fioletowych światłach"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/40.webp",
+          "opis": "Pozowanie do zdjęcia przy podświetlonym smoku z gałęzi we mgle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2024/41.webp",
+          "opis": "Nocny koncert pod księżycem, tłum przed rozświetloną sceną"
+        }
       ]
     },
     {
@@ -45,7 +365,165 @@
       "miejsce": "Wierchomla",
       "opis": "",
       "sklad": "",
-      "filmy": []
+      "filmy": [],
+      "zdjecia": [
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/01.webp",
+          "opis": "Para w wysokiej trawie z kolorowymi wstążkami, w tle góry"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/02.webp",
+          "opis": "Namioty na polanie o zmierzchu, w tle pasmo gór"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/03.webp",
+          "opis": "Dwie osoby idą przez festiwalową łąkę"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/04.webp",
+          "opis": "Ekipa rozstawia barierki przed festiwalem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/05.webp",
+          "opis": "Ręcznie malowany drogowskaz „Scena Główna”"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/06.webp",
+          "opis": "Kobieta w kapeluszu na tle gontowej ściany"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/07.webp",
+          "opis": "Dwie osoby stoją na głowach na łące, w tle scena"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/08.webp",
+          "opis": "Zabawa w siłowanie na trawie przed sceną"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/09.webp",
+          "opis": "Para w słuchawkach siedzi na trawie przy scenie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/10.webp",
+          "opis": "Uczestnicy słuchają spotkania pod kolorowymi wstążkami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/11.webp",
+          "opis": "Spotkanie pod zadaszeniem w lesie, kurtka z napisem „Miłość zwycięży śmierć”"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/12.webp",
+          "opis": "Spotkanie autorskie z książkami pod wstążkami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/13.webp",
+          "opis": "Prelegentka z mikrofonem w fotelu podczas rozmowy"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/14.webp",
+          "opis": "Malowanie twarzy na festiwalowej łące"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/15.webp",
+          "opis": "Taniec na trawie w słońcu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/16.webp",
+          "opis": "Tłum tańczy pod gołym niebem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/17.webp",
+          "opis": "Czarno-biały kadr z rozśpiewaną publicznością"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/18.webp",
+          "opis": "Wokalista w kapeluszu tańczy z publicznością o zmierzchu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/19.webp",
+          "opis": "Wieczór na łące, objęta para słucha koncertu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/20.webp",
+          "opis": "Zespół na scenie z logo Grajdołu, trąbka i saz"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/21.webp",
+          "opis": "Brodaty muzyk z darbuką na tle logo festiwalu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/22.webp",
+          "opis": "Muzyk grający na nyckelharpie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/23.webp",
+          "opis": "Dudziarz na scenie obwieszonej zielenią i lampionami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/24.webp",
+          "opis": "Śpiewaczka z akordeonem i zespół pod lampionami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/25.webp",
+          "opis": "Śpiewaczka w turbanie gra na czerwonym akordeonie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/26.webp",
+          "opis": "Wokalistka w wianku z ukulele w zielonym świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/27.webp",
+          "opis": "Gitarzysta przy czerwonym lampionie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/28.webp",
+          "opis": "Gitarzysta i wokalistka śpiewają w czerwonym świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/29.webp",
+          "opis": "Wokalista z gitarą i syntezatorem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/30.webp",
+          "opis": "Wokalista przy syntezatorach, w tle czerwony lampion"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/31.webp",
+          "opis": "Klawiszowiec przy czerwonym lampionie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/32.webp",
+          "opis": "Wokalistka przy klawiszach w różowym świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/33.webp",
+          "opis": "Skrzypce i gitara na scenie w różowym świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/34.webp",
+          "opis": "Skrzypek w niebieskim świetle sceny"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/35.webp",
+          "opis": "Śpiewaczka w ciemności, oświetlona czerwonym światłem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/36.webp",
+          "opis": "Brodaty muzyk z profilu pod zwisającymi ziołami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/37.webp",
+          "opis": "Perkusista podczas nocnego koncertu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/38.webp",
+          "opis": "Perkusista na tle świateł sceny"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2023/39.webp",
+          "opis": "Neonowe dłonie manekina w nocnej dekoracji"
+        }
+      ]
     },
     {
       "rok": "2022",
@@ -59,6 +537,136 @@
           "tytul": "Grajdół Festiwal 2022 – Najdzikszy Festiwal w Polsce",
           "link": "https://www.youtube.com/watch?v=w1RJjX1A3oY"
         }
+      ],
+      "zdjecia": [
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/01.webp",
+          "opis": "Zielone wzgórza i jodły nad Magórami, przy drewnianym stole siedzi człowiek"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/02.webp",
+          "opis": "Wejście na festiwal z koronkową firanką, uśmiechnięty mężczyzna przy stoliku"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/03.webp",
+          "opis": "Uśmiechnięty brodacz z przypinką Grajdołu na tle lasu w popołudniowym słońcu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/04.webp",
+          "opis": "Mężczyzna z psem husky odpoczywa na trawie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/05.webp",
+          "opis": "Roześmiana dziewczyna w chustce z piłeczkami do żonglowania na łące"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/06.webp",
+          "opis": "Kobieta w białej sukience i wianku z czerwonych kwiatów"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/07.webp",
+          "opis": "Warsztaty masażu na kocu, obok tablica z programem festiwalu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/08.webp",
+          "opis": "Prowadzący opowiada pod baldachimem z kolorowych wstążek"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/09.webp",
+          "opis": "Leniwe popołudnie w obozowisku, hamaki i chill-out"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/10.webp",
+          "opis": "Uśmiechnięty muzyk gra na cajonie, obok darbuka"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/11.webp",
+          "opis": "Basista śpiewa na scenie z logo festiwalu w tle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/12.webp",
+          "opis": "Gitarzysta w czerwonej koszuli śpiewa do mikrofonu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/13.webp",
+          "opis": "Wokalistka w czerwonej sukience z uniesioną ręką, za nią zespół"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/14.webp",
+          "opis": "Zmierzch nad górami, girlandy świateł, jurta i drewniana chata"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/15.webp",
+          "opis": "Wieczorny koncert pod namiotem ze wstążek, dwie muzyczki przy klawiszach"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/16.webp",
+          "opis": "Śpiewająca dziewczyna w wianku z ukulele"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/17.webp",
+          "opis": "Perkusista w wianku przed logo Grajdołu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/18.webp",
+          "opis": "Bandżysta w wilczej masce na scenie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/19.webp",
+          "opis": "Scena z logo Grajdołu, bandżysta i sylwetki publiczności"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/20.webp",
+          "opis": "Bandżysta w kaszkiecie w niebiesko-czerwonym świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/21.webp",
+          "opis": "Zespół z suzafonem widziany zza tłumu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/22.webp",
+          "opis": "Perkusista w wianku gra przed logo festiwalu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/23.webp",
+          "opis": "Cały zespół na scenie i publiczność pod logo Grajdołu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/24.webp",
+          "opis": "Dwóch muzyków na scenie w zielono-czerwonym świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/25.webp",
+          "opis": "Gitarzysta zerka przez ramię na scenie, na pierwszym planie wokalista tyłem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/26.webp",
+          "opis": "Publiczność pod wstążkami w niebieskim i czerwonym świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/27.webp",
+          "opis": "Nocne tańce pod sceną"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/28.webp",
+          "opis": "Tańczący tłum, z przodu kobieta w kapeluszu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/29.webp",
+          "opis": "Rozbawiony tłum, mężczyzna z uniesioną ręką"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/30.webp",
+          "opis": "Wspólne nocne śpiewanie, dziewczyna w wianku z kwiatów"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/31.webp",
+          "opis": "Trzech mężczyzn z ekipy festiwalu rozmawia pod wstążkami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2022/32.webp",
+          "opis": "Kolorowo podświetlony namiot w środku nocy"
+        }
       ]
     },
     {
@@ -68,7 +676,161 @@
       "miejsce": "Magóry",
       "opis": "Scena z palet, kilka zaprzyjaźnionych folkowych zespołów, ognisko i grupa przyjaciół. Tak się zaczęło.",
       "sklad": "",
-      "filmy": []
+      "filmy": [],
+      "zdjecia": [
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/01.webp",
+          "opis": "Zalesione pasma Beskidu Sądeckiego z lotu ptaka"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/02.webp",
+          "opis": "Chata Magóry i polana festiwalowa widziane z drona"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/03.webp",
+          "opis": "Uśmiechnięta dziewczyna rozpakowuje niebieską terenówkę przed Chatą Magóry"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/04.webp",
+          "opis": "Młodzi ludzie budują drewnianą scenę w słońcu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/05.webp",
+          "opis": "Budowa sceny z palet na górskiej polanie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/06.webp",
+          "opis": "Dwóch chłopaków skręca palety na scenie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/07.webp",
+          "opis": "Szorowanie plandek na łące z widokiem na zalesione góry"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/08.webp",
+          "opis": "Przygotowania strefy w lesie, w tle tipi"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/09.webp",
+          "opis": "Kolorowe mandale rozwieszone między świerkami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/10.webp",
+          "opis": "Dziewczyna przy leśnym smoku wyrzeźbionym z pnia"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/11.webp",
+          "opis": "Wiszące dekoracje ze sznurka na drabinie, pod nimi przyjaciele"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/12.webp",
+          "opis": "Uśmiechnięty chłopak w kurtce przeciwdeszczowej na błotnistej drodze"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/13.webp",
+          "opis": "Radosny chłopak niesie kanistry z wodą obok namiotów"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/14.webp",
+          "opis": "Mężczyzna w kapeluszu i roboczych rękawicach na łące"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/15.webp",
+          "opis": "Brodaty mężczyzna w norweskim swetrze przy drewnianych chatkach"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/16.webp",
+          "opis": "Dziewczyna za oknem z czerwonymi begoniami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/17.webp",
+          "opis": "Dziewczyna w okularach otulona kraciastym kocem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/18.webp",
+          "opis": "Rozmowy przy drewnianym stole wśród świerków"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/19.webp",
+          "opis": "Grupa przyjaciół z psem na łące"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/20.webp",
+          "opis": "Taniec w parach na trawie, widok z góry"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/21.webp",
+          "opis": "Para w lesie, ona w słomkowym kapeluszu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/22.webp",
+          "opis": "Góral w kapeluszu przytula roześmianą dziewczynę"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/23.webp",
+          "opis": "Mężczyzna wznosi toast kubkiem"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/24.webp",
+          "opis": "Słuchacze podczas warsztatów"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/25.webp",
+          "opis": "Gitarzysta z harmonijką w różowej czapce"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/26.webp",
+          "opis": "Gitarzysta w kapturze i skrzypaczka na scenie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/27.webp",
+          "opis": "Zespół z akordeonem i kontrabasem podczas koncertu"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/28.webp",
+          "opis": "Skrzypek w trakcie gry, z bliska"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/29.webp",
+          "opis": "Perkusista i saksofonista na tle logo Grajdół Festiwal"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/30.webp",
+          "opis": "Wokalista z dredami w czerwono-zielonym świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/31.webp",
+          "opis": "Gitarzysta z profilu w ciepłym nocnym świetle"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/32.webp",
+          "opis": "Deszczowa noc w namiocie informacyjnym z festiwalowymi torbami"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/33.webp",
+          "opis": "Kręconowłosa dziewczyna wśród przyjaciół nocą"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/34.webp",
+          "opis": "Roześmiana dziewczyna nocą"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/35.webp",
+          "opis": "Troje przyjaciół w blasku ogniska"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/36.webp",
+          "opis": "Instalacja ze sznurka świecąca w ultrafiolecie"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/37.webp",
+          "opis": "Tłum na scenie podczas wspólnego zakończenia"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2021/38.webp",
+          "opis": "Wszyscy na scenie pod logo Grajdołu na finał festiwalu"
+        }
+      ]
     }
   ]
 }

@@ -2,12 +2,16 @@
   "strona": {
     "tytul": "Działaj z nami – Grajdół Festiwal",
     "opis": "Jak możesz współtworzyć Grajdół: wolontariat, nabory dla artystów i warsztatowców, współpraca dla firm i instytucji, darowizny i pomoc rzeczowa.",
-    "tytul_udostepnienia": "Działaj z nami – Grajdół"
+    "tytul_udostepnienia": "Działaj z nami – Grajdół",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
   },
   "hero": {
     "nadtytul": "Działaj z nami",
     "tytul": "grajdół to inicjatywa otwarta",
-    "akapit": "Grajdół nie odbędzie się bez magicznego składnika „X” – czyli Was. <span data-makieta=\"tekst\">Zobacz, jak możesz go z nami współtworzyć.</span>"
+    "akapit": "Grajdół nie odbędzie się bez magicznego składnika „X” – czyli Was. <span data-makieta=\"tekst\">Zobacz, jak możesz go z nami współtworzyć.</span>",
+    "wideo": "/assets/media/wideo/dzialaj.mp4",
+    "wideo_telefon": "/assets/media/wideo/dzialaj-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/2023-warsztat.jpg"
   },
   "praca": {
     "nadtytul": "Jak wygląda nasza praca",

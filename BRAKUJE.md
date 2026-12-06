@@ -12,15 +12,14 @@ Teksty pochodzą z dokumentu „Baza tekstów – sociale Grajdół i Fundacja�
 | Tła, pagórki, ozdobniki, słoje – **są, wycięte z tablicy w Canvie** (4.12) | `assets/img/2027/` | wycinki z eksportu tablicy; pliki źródłowe od Pawiego podniosą jakość (zwłaszcza akwarela: ok. 1050 px) | całe tło strony, hero, pasy, stopka |
 | Favicon – **jest** (6.12, „Logo litera.png” z Dysku Pawiego) | `assets/img/favicon-32/180/512.png`, `favicon.ico` | – | wszystkie strony |
 | Odręczne napisy z plakatu 2027: „festiwal”, „bacówka nad Wierchomlą”, „19–22 sierpnia 2027” – **brak osobnych plików** | PNG z przezroczystym tłem (albo SVG), każdy napis osobno, ok. 1200 px szerokości | na razie font Ojuju | strona główna, hero (`TODO(napisy)` w `index.html`) |
-| Obrazek do podglądu linku | `assets/img/og-2027.jpg` | JPG 1200×630, z datą i logo | podgląd na FB / Messengerze / WhatsAppie |
+| Obrazek do podglądu linku | panel: każda strona → Tytuł i opis strony → obrazek | JPG 1200×630, z datą i logo | podgląd na FB / Messengerze / WhatsAppie |
 
 ## Zdjęcia
 
-| Co | Plik | Rozmiar | Gdzie |
+| Co | Gdzie wgrać | Rozmiar | Gdzie na stronie |
 |---|---|---|---|
-| Bacówka / panorama Tatr | `assets/img/bacowka.webp` | ok. 1200×900 | Edycja 2027 → kiedy i gdzie |
-| Zdjęcie grupowe ekipy | `assets/img/ekipa.webp` | ok. 1600×1200 (4:3), wycinane w blob | Poznaj nas → nasi ludzie (zamiast portretów) |
-| Galeria z poprzednich edycji | `assets/img/galeria-<rok>-<n>.webp` | ok. 800×600 | strona główna, Poprzednie edycje |
+| Bacówka / panorama Tatr | panel: Edycja 2027 → Kiedy i gdzie → zdjęcie | ok. 1200×900 | Edycja 2027 → kiedy i gdzie |
+| Zdjęcie grupowe ekipy | panel: Poznaj nas → Ekipa → zdjęcie | ok. 1600×1200 (4:3), wycinane w blob | Poznaj nas → nasi ludzie (zamiast portretów) |
 
 ## Treści do potwierdzenia przez zespół
 

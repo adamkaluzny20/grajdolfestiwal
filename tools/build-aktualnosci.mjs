@@ -5,6 +5,7 @@
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { obraz, sprzataj } from './obrazy.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SRC = join(root, 'content/aktualnosci');
@@ -31,8 +32,14 @@ for (const f of pliki) {
   try { w = JSON.parse(await readFile(join(SRC, f), 'utf8')); } catch (e) { console.warn(`! ${f}: zły plik (${e.message})`); continue; }
   if (w.published === false || !w.title) continue;
   const adres = f.replace(/\.json$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
-  wpisy.push({ ...w, adres, date: String(w.date || f.slice(0, 10)).slice(0, 10) });
+  // zdjęcie z panelu → lekkie webp: 800 px na karcie, 1600 px w okienku z pełnym wpisem
+  const foto = w.image ? await obraz(w.image, { folder: 'aktualnosci', szerokosci: [1600, 800] }) : null;
+  wpisy.push({ ...w, foto, adres, date: String(w.date || f.slice(0, 10)).slice(0, 10) });
 }
+await sprzataj('aktualnosci');
+// wymiary zdjęcia (jeśli znane) – przeglądarka rezerwuje miejsce, strona nie skacze przy ładowaniu
+const wym = (v) => (v && v.w ? ` width="${v.w}" height="${v.h}"` : '');
+const wariant = (f, szer) => (f.warianty && f.warianty[szer]) || f;
 wpisy.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
 // --- strona główna: aktualności schowane w sekcji „co słychać” ------------------
@@ -42,7 +49,8 @@ wpisy.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.tit
 // Bez JS link #wpis-… pokazuje wpis pod sekcją (CSS :target).
 function karta(w) {
   const href = `#wpis-${w.adres}`;
-  const img = w.image ? `<a class="gd-news-card-img" href="${href}" tabindex="-1" aria-hidden="true"><img src="${esc(sciezka(w.image, ''))}" alt="" loading="lazy"></a>` : '';
+  const m = w.foto && wariant(w.foto, 800);
+  const img = m ? `<a class="gd-news-card-img" href="${href}" tabindex="-1" aria-hidden="true"><img src="${esc(sciezka(m.src, ''))}" alt=""${wym(m)} loading="lazy"></a>` : '';
   return `<article class="gd-news-card">
   ${img}
   <div class="gd-news-card-body">
@@ -55,7 +63,8 @@ function karta(w) {
 }
 
 function okno(w) {
-  const foto = w.image ? `<figure class="gd-wpis-foto"><img src="${esc(sciezka(w.image, ''))}" alt="${esc(w.image_alt)}" loading="lazy">${w.image_alt ? `<figcaption>${esc(w.image_alt)}</figcaption>` : ''}</figure>` : '';
+  const d = w.foto && wariant(w.foto, 1600);
+  const foto = d ? `<figure class="gd-wpis-foto"><img src="${esc(sciezka(d.src, ''))}" alt="${esc(w.image_alt)}"${wym(d)} loading="lazy"></figure>` : '';
   return `<dialog class="gd-wpis" id="wpis-${w.adres}" aria-labelledby="wpis-${w.adres}-h">
   <div class="gd-wpis-in">
     <form method="dialog" class="gd-wpis-zamknij-form"><button class="gd-wpis-zamknij" type="submit" aria-label="Zamknij wpis">×</button></form>

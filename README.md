@@ -26,7 +26,9 @@ css/tokens.css         kolory, fonty, odstępy z identyfikacji 2027 – zmiany m
 css/components.css     komponenty identyfikacji (przyciski, tagi, ozdobniki, FAQ, stopka…)
 css/style.css          układ stron
 js/main.js             licznik dni do festiwalu + rok w stopce
-assets/img/            grafiki i zdjęcia
+assets/img/            grafiki identyfikacji (logo, faktury, górki); _auto/ – lekkie wersje zdjęć robione przy budowaniu
+assets/media/          zdjęcia (zdjecia/) i filmy (wideo/) – biblioteki panelu Pages CMS
+tools/obrazy.mjs       zmniejsza zdjęcia z panelu do webp (ffmpeg)
 tools/serve.mjs        podgląd lokalny
 tools/sync-partials.mjs  wstawia nagłówek i stopkę do podstron
 tools/build-tresci.mjs  wstawia do stron teksty z content/strony i bilety z content/bilety.json
@@ -115,20 +117,20 @@ Wygląd opiera się na tablicy Pawiego w Canvie („Grajdół 2027 – Elementy 
 Artykuły dodaje się w panelu https://app.pagescms.org – bez znajomości kodu, jak wpis w WordPressie.
 
 - **Dostęp:** Adam (właściciel repozytorium) loguje się do Pages CMS przez GitHub, instaluje aplikację Pages CMS na repozytorium i zaprasza osoby z zespołu w zakładce **Collaborators**, podając ich e-mail. Zaproszeni nie potrzebują konta na GitHubie.
-- **Pisanie:** Aktualności → nowy wpis: tytuł, data, zajawka, zdjęcie, podpis, treść. Pole „Opublikowany” chowa wpis bez usuwania.
-- **Co się dzieje po zapisie:** wpis trafia do `content/aktualnosci/*.json`, zdjęcia do `assets/img/aktualnosci/`. GitHub Action (`.github/workflows/panel.yml`) uruchamia `tools/build-aktualnosci.mjs`, który buduje `aktualnosci.html`, `aktualnosci/<adres>.html` i trzy najnowsze wpisy na stronie głównej (między znacznikami `<!-- @aktualnosci -->`). Potem Hostinger pobiera zmiany jak każdy inny commit.
+- **Pisanie:** Aktualności → nowy wpis: tytuł, data, zajawka, zdjęcie, opis zdjęcia (tylko dla niewidomych, na stronie się nie wyświetla), treść. Pole „Opublikowany” chowa wpis bez usuwania.
+- **Co się dzieje po zapisie:** wpis trafia do `content/aktualnosci/*.json`, zdjęcia do biblioteki „Zdjęcia” (`assets/media/zdjecia/`). GitHub Action (`.github/workflows/panel.yml`) uruchamia `tools/build-aktualnosci.mjs`, który buduje `aktualnosci.html`, `aktualnosci/<adres>.html` i trzy najnowsze wpisy na stronie głównej (między znacznikami `<!-- @aktualnosci -->`). Potem Hostinger pobiera zmiany jak każdy inny commit.
 - **Konfiguracja panelu:** `.pages.yml`.
 - **Ręcznie:** `node tools/build-aktualnosci.mjs` (np. po zmianie wyglądu kart).
 - Plików w `aktualnosci/` i sekcji między znacznikami w `index.html` nie edytuje się ręcznie – nadpisze je kolejne budowanie.
 
 ## Teksty stron (panel Pages CMS)
 
-Wszystkie teksty podstron – nadtytuły, tytuły, leady, akapity, karty, podpisy zdjęć, przyciski (napis i link), tytuł i opis strony dla Google i Facebooka – edytuje się w panelu w grupie **Strony**. Każda strona to jeden formularz podzielony na sekcje w kolejności takiej jak na stronie. Kalendarium (strona główna) i FAQ (O festiwalu) są listami: wpisy można dodawać, usuwać i przestawiać.
+Wszystkie teksty podstron – nadtytuły, tytuły, leady, akapity, karty, przyciski (napis i link), tytuł i opis strony dla Google i Facebooka – edytuje się w panelu w grupie **Strony**. Każda strona to jeden formularz podzielony na sekcje w kolejności takiej jak na stronie. Kalendarium (strona główna) i FAQ (O festiwalu) są listami: wpisy można dodawać, usuwać i przestawiać.
 
 - Dane leżą w `content/strony/<strona>.json`. W HTML każdy edytowalny element ma atrybut `data-cms="sekcja.pole"`, a listy `data-cms-lista="sekcja.lista"`.
 - Po zapisie w panelu GitHub Action uruchamia `tools/build-tresci.mjs`, który wstawia teksty do plików `.html` (zwykły tekst jest escapowany; pola „Treść” i odpowiedzi FAQ przyjmują HTML z edytora, bez skryptów).
 - **Tekstów w elementach z `data-cms` nie poprawia się ręcznie w HTML** – nadpisze je kolejne budowanie. Zmieniaj je w panelu albo w pliku JSON.
-- Poza panelem zostają: logo, data i miejsce w plakacie na górze strony głównej (część grafiki), licznik dni, menu i stopka (`partials/`), zdjęcia i filmy oraz zdania o sprzedaży biletów, które ustawia `js/sprzedaz.js`.
+- Poza panelem zostają: logo, data i miejsce w plakacie na górze strony głównej (część grafiki), licznik dni, menu i stopka (`partials/`) oraz zdania o sprzedaży biletów, które ustawia `js/sprzedaz.js`.
 - **Nowe pole albo sekcja:** dodaj element z `data-cms="sekcja.pole"` w HTML, wartość w `content/strony/<strona>.json` i opis pola w `.pages.yml` (inaczej panel go nie pokaże i przy zapisie usunie z pliku).
 - Ręcznie: `node tools/build-tresci.mjs`.
 
@@ -142,16 +144,25 @@ Stan sprzedaży na całej stronie zmienia się w panelu: **Bilety i sprzedaż** 
 
 Ceny wpisuje się w polu „Cena” przy każdym bilecie, a pulę chowa się, odznaczając pole „Widoczny na stronie”. Uwaga: każdy, kto ma dostęp do panelu, może zmienić ceny i linki do sprzedaży.
 
-## Tła z filmów i zdjęć
+## Zdjęcia i filmy (panel Pages CMS)
 
-- Wszystkie pętle są nieme i leżą w `assets/video/`. Każda ma dwie wersje: poziomą na komputer (`nazwa.mp4`, 1280 px) i pionową na telefon (`nazwa-m.mp4`, 540 px).
-- Wersje poziome są wycięte z aftermovie 2025. Pionowe pochodzą z rolek: wolontariusze, IK_dzien 1, IK_grajdolowicze i grajdół 2.
-- Strona główna: `hero-dron` w hero i `pas-taniec` w pasie „Bądź na bieżąco”.
-- Podstrony: `o-festiwalu`, `edycja`, `poznaj`, `dzialaj` i `galeria`. Kadrem zastępczym (`poster`) jest zdjęcie z `assets/img/foto/`.
-- Wersję wybiera skrypt na końcu `js/main.js`, przy szerokości ekranu do 720 px pionową. Przy ograniczeniu ruchu i w trybie oszczędzania danych film się nie wczytuje i zostaje sam kadr.
-- Zmiana tła: podmień pliki albo atrybuty `data-src`, `data-src-m` i `poster` w `<div class="gd-media">` na górze sekcji. Przyciemnienie ustawia `.gd-media::after` w `css/style.css`.
-- Galeria „Tak było” korzysta z miniatur `-m.jpg` z `assets/img/foto/`.
-- Przed publikacją warto potwierdzić u autorów zdjęć i filmów, jak mają być podpisani.
+Żadne zdjęcie ani film nie jest wpisane na sztywno w HTML – wszystkie wybiera się w panelu.
+
+- **Biblioteki:** w panelu są dwie – **Zdjęcia** (`assets/media/zdjecia/`) i **Wideo** (`assets/media/wideo/`). Plik wgrywa się w bibliotece albo prosto z pola przy sekcji. Zdjęcia galerii trzymamy w podfolderach `galeria/<rok>/`.
+- **Gdzie są pola:** w każdej stronie (grupa **Strony**):
+  - „Tytuł i opis strony” → obrazek podglądu linku (Facebook, Messenger),
+  - nagłówek każdej strony i pas „bądź na bieżąco” → wideo w tle (poziome), wideo na telefon (pionowe, opcjonalne) i kadr, który widać, zanim film się załaduje,
+  - sekcje ze zdjęciem w tle (O festiwalu, Edycja 2027, Poznaj nas, „po co to robimy” na głównej) → zdjęcie,
+  - „tak było” na głównej → lista zdjęć (pierwsze jest szerokie),
+  - Poznaj nas → ekipa → zdjęcie grupowe (puste = zaślepka),
+  - Galeria → każda edycja: lista zdjęć i filmy z YouTube (z opcjonalnym własnym kadrem okładki).
+- **Opis zdjęcia** w panelu trafia tylko do atrybutu `alt` (dla czytników ekranu) – na stronie nie ma widocznych podpisów.
+- **Rozmiary:** zdjęcia można wgrywać prosto z aparatu. `tools/obrazy.mjs` (przez ffmpeg) robi z nich lekkie webp w `assets/img/_auto/` – tła do 2000 px, galeria 1600 px + miniatury 640 px, aktualności 1600 + 800 px. Nazwa pliku zawiera skrót zawartości, więc niezmienione zdjęcia nie są przeliczane, a nieużywane wersje są usuwane. Filmy nie są przeliczane: poziome mp4 ok. 1280 px, pionowe ok. 540 px, bez dźwięku, najlepiej do 15 MB.
+- **Po zapisie** GitHub Action instaluje ffmpeg (jeśli go nie ma), buduje strony i dopisuje do repozytorium HTML oraz `assets/img/_auto/`.
+- **Lokalnie:** `FFMPEG=<ścieżka do ffmpeg.exe> node tools/build-tresci.mjs` (i `build-aktualnosci.mjs`, `build-galeria.mjs`). Bez ffmpeg build wstawia oryginały bez zmniejszania.
+- W HTML: `<div data-cms-zdjecie="sekcja.zdjecie">` (w środku wstawiany jest `<img>`), `<video data-cms-wideo="sekcja">` (atrybuty `data-src`, `data-src-m`, `poster`) i `data-cms-lista="sekcja.zdjecia"`.
+- Film na telefonie (do 720 px) wybiera skrypt na końcu `js/main.js`. Przy ograniczeniu ruchu i oszczędzaniu danych zostaje sam kadr. Przyciemnienie ustawia `.gd-media::after` w `css/style.css`.
+- Obecne filmy są wycięte z aftermovie 2025 (poziome) i z rolek: wolontariusze, IK_dzien 1, IK_grajdolowicze i grajdół 2 (pionowe).
 
 ## Eksport do Figmy
 
