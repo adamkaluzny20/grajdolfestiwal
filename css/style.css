@@ -888,3 +888,18 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
 .pg-ekipa-foto figcaption { text-align: center; }
 @media (max-width: 860px) { .pg-ekipa { grid-template-columns: 1fr; } }
 .pg-ekipa-foto img { display: block; }
+/* Stopka: jedna niska linia – Grajdół, KarpatArt, menu, maile, social, © */
+.gd-footer { --gorka-h: clamp(26px, 3vw, 44px); }
+.gd-footer-main { padding: var(--space-4) max(20px, 4vw) var(--space-4); }
+.gd-footer-rzad { flex-wrap: wrap; gap: var(--space-4) clamp(14px, 1.6vw, 32px); font-size: 13px; }
+.gd-footer-loga { display: flex; align-items: center; gap: var(--space-4); flex: none; }
+.gd-footer .hp-footer-logo { height: 40px; }
+.gd-footer .hp-footer-ka { margin: 0; padding: 3px 7px; }
+.gd-footer .hp-footer-ka img { height: 22px; }
+.gd-footer .gd-footer-nav ul, .gd-footer .gd-footer-maile { flex-wrap: nowrap; gap: var(--space-2) clamp(10px, 1.1vw, 18px); white-space: nowrap; }
+.gd-footer-social { gap: var(--space-2) !important; flex: none; }
+.gd-footer-social a { width: 36px; height: 36px; }
+.gd-footer-social svg { width: 18px; height: 18px; }
+.gd-footer .gd-footer-nav a, .gd-footer .gd-footer-maile a { font-size: 13px; }
+@media (max-width: 1380px) { .gd-footer-rzad { justify-content: center; } }
+@media (max-width: 860px) { .gd-footer-rzad { flex-direction: row; align-items: center; } .gd-footer .gd-footer-nav ul, .gd-footer .gd-footer-maile { flex-wrap: wrap; justify-content: center; } }
