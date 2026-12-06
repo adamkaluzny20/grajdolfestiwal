@@ -878,3 +878,13 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
 .pg-hero .gd-edycje-nav ul { margin: 0; justify-content: flex-start; background: rgba(237, 227, 181, .92); box-shadow: 0 12px 28px rgba(30, 16, 26, .35); }
 .pg-hero .gd-edycje-nav a { min-width: 104px; padding: 14px 20px 12px; }
 @media (max-width: 560px) { .pg-hero .gd-edycje-nav a { min-width: 0; padding: 12px 12px 10px; } .pg-hero .gd-edycje-rok { font-size: 18px; } }
+
+/* Poznaj nas: zdjęcie grupowe ekipy obok tekstu, w kształcie bloba */
+.pg-ekipa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--space-8) clamp(32px, 6vw, 96px); align-items: center; }
+.pg-ekipa .pg-ekipa-foto { margin: 0; }
+.pg-ekipa-foto .ph, .pg-ekipa-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0;
+  -webkit-mask: var(--blob-2) center / 100% 100% no-repeat; mask: var(--blob-2) center / 100% 100% no-repeat; }
+.pg-ekipa-foto { filter: drop-shadow(0 14px 16px rgba(67, 40, 58, .2)); }
+.pg-ekipa-foto figcaption { text-align: center; }
+@media (max-width: 860px) { .pg-ekipa { grid-template-columns: 1fr; } }
+.pg-ekipa-foto img { display: block; }

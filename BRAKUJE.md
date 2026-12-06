@@ -19,7 +19,7 @@ Teksty pochodzą z dokumentu „Baza tekstów – sociale Grajdół i Fundacja�
 | Co | Plik | Rozmiar | Gdzie |
 |---|---|---|---|
 | Bacówka / panorama Tatr | `assets/img/bacowka.webp` | ok. 1200×900 | Edycja 2027 → kiedy i gdzie |
-| Zdjęcie grupowe ekipy | `assets/img/ekipa.webp` | poziome, ok. 2000×1125 (16:9) | Poznaj nas → nasi ludzie (zamiast portretów) |
+| Zdjęcie grupowe ekipy | `assets/img/ekipa.webp` | ok. 1600×1200 (4:3), wycinane w blob | Poznaj nas → nasi ludzie (zamiast portretów) |
 | Galeria z poprzednich edycji | `assets/img/galeria-<rok>-<n>.webp` | ok. 800×600 | strona główna, Poprzednie edycje |
 
 ## Treści do potwierdzenia przez zespół
