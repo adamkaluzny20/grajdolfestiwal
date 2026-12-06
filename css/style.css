@@ -836,6 +836,45 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
 .pg-ekipa-foto { margin: var(--space-12) 0 0; }
 .pg-ekipa-foto .ph { aspect-ratio: 16 / 9; min-height: 0; border-radius: var(--obly, 24px); }
 .pg-ekipa-foto figcaption { margin-top: var(--space-3); font-size: 15px; color: var(--ink-muted); }
-.gd-footer-main { grid-template-columns: minmax(200px, 1.2fr) minmax(150px, 1fr) minmax(260px, 1.3fr); }
-@media (max-width: 760px) { .gd-footer-main { grid-template-columns: 1fr 1fr; } .gd-footer-main > div:first-child { grid-column: 1 / -1; } }
-@media (max-width: 460px) { .gd-footer-main { grid-template-columns: 1fr; } }
+
+/* =====================================================================
+   STOPKA W JEDNYM RZĘDZIE + OSTRA GÓRKA (12.2026)
+   Krawędź górki to wektor (SVG jako maska + jasna linia), więc jest ostra
+   w każdej rozdzielczości; faktura trawy to kafel w naturalnej skali
+   (trawa-kafel.webp, 2000×620, odbity w poziomie – bez szwu przy powtarzaniu).
+   ===================================================================== */
+.gd-footer { --gorka-h: clamp(44px, 5.5vw, 88px); display: block; position: relative; padding-top: var(--gorka-h);
+  background:
+    linear-gradient(to bottom, rgba(34, 26, 16, .1) 0, rgba(34, 26, 16, .42) calc(var(--gorka-h) + 40px)),
+    url("../assets/img/2027/trawa-kafel.webp") center top / auto repeat;
+  -webkit-mask: url("../assets/img/2027/gorka-krawedz-maska.svg") center top / 100% var(--gorka-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--gorka-h) - 1px) / 100% 100% no-repeat;
+          mask: url("../assets/img/2027/gorka-krawedz-maska.svg") center top / 100% var(--gorka-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--gorka-h) - 1px) / 100% 100% no-repeat; }
+.gd-footer::before { content: ""; position: absolute; inset: 0 0 auto 0; height: var(--gorka-h); background: url("../assets/img/2027/gorka-krawedz-linia.svg") center top / 100% 100% no-repeat; pointer-events: none; }
+.gd-footer-main { display: block; padding: var(--space-6) max(20px, 6vw) var(--space-6); }
+.gd-footer-rzad { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6) clamp(24px, 4vw, 56px); }
+.gd-footer-logo-link { flex: none; }
+.gd-footer .hp-footer-logo { height: 52px; }
+.gd-footer .gd-footer-nav ul, .gd-footer .gd-footer-maile { flex-direction: row; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.gd-footer-maile a { overflow-wrap: normal; }
+.gd-footer-social { margin-top: 0 !important; }
+.gd-footer-note { margin-top: var(--space-6); padding-top: var(--space-4); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6); font-size: 14px; }
+.gd-footer .hp-footer-date { margin: 0; font-size: 17px; }
+.gd-footer-org { display: inline-flex; align-items: center; gap: var(--space-4); }
+.gd-footer .hp-footer-ka { margin: 0; padding: 4px 8px; }
+.gd-footer .hp-footer-ka img { height: 24px; }
+@media (max-width: 860px) {
+  .gd-footer-rzad { flex-direction: column; align-items: flex-start; }
+  .gd-footer-note { flex-direction: column; align-items: flex-start; }
+}
+/* Górka na dole hero głównej: kształt wektorowy + faktura w naturalnej skali (zamiast rozciągniętego PNG) */
+.gd-gorka { background: none; }
+.gd-gorka-trawa { position: absolute; inset: 0; z-index: 0; background: url("../assets/img/2027/trawa-kafel.webp") center 35% / auto repeat-x;
+  -webkit-mask: url("../assets/img/2027/gorka-hero-maska.svg") center bottom / 100% 100% no-repeat; mask: url("../assets/img/2027/gorka-hero-maska.svg") center bottom / 100% 100% no-repeat; }
+.gd-gorka-trawa::after { content: ""; position: absolute; inset: 0; background: url("../assets/img/2027/gorka-hero-linia.svg") center bottom / 100% 100% no-repeat; }
+.gd-gorka::before, .gd-gorka::after { z-index: 1; }
+
+/* Galeria: wybór edycji w hero, na filmie (pierwszy ekran) */
+.pg-hero .gd-edycje-nav { position: static; margin: var(--space-6) 0 0; padding: 0; }
+.pg-hero .gd-edycje-nav ul { margin: 0; justify-content: flex-start; background: rgba(237, 227, 181, .92); box-shadow: 0 12px 28px rgba(30, 16, 26, .35); }
+.pg-hero .gd-edycje-nav a { min-width: 104px; padding: 14px 20px 12px; }
+@media (max-width: 560px) { .pg-hero .gd-edycje-nav a { min-width: 0; padding: 12px 12px 10px; } .pg-hero .gd-edycje-rok { font-size: 18px; } }

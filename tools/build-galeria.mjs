@@ -78,7 +78,6 @@ ${edycje.map((e) => `      <li><a href="#edycja-${esc(e.rok)}" data-edycja="${es
   </nav>`;
 
 const blok = `<div class="gd-galeria" data-galeria>
-${przelacznik}
 ${sekcje.join('\n')}
 </div>
 <dialog class="gd-lightbox" aria-label="Powiększone zdjęcie">
@@ -95,5 +94,10 @@ const sciezka = join(root, 'galeria.html');
 const html = await readFile(sciezka, 'utf8');
 const re = /<!-- @galeria -->[\s\S]*?<!-- \/@galeria -->/;
 if (!re.test(html)) { console.warn('! galeria.html: brak znacznika @galeria'); process.exit(0); }
-await writeFile(sciezka, html.replace(re, `<!-- @galeria -->\n${blok}\n<!-- /@galeria -->`));
+// Przełącznik edycji stoi w hero (na filmie, w pierwszym ekranie) – osobny znacznik @galeria-nav.
+const reNav = /<!-- @galeria-nav -->[\s\S]*?<!-- \/@galeria-nav -->/;
+let nowy = html.replace(re, `<!-- @galeria -->\n${blok}\n<!-- /@galeria -->`);
+if (reNav.test(nowy)) nowy = nowy.replace(reNav, `<!-- @galeria-nav -->\n${przelacznik}\n  <!-- /@galeria-nav -->`);
+else console.warn('! galeria.html: brak znacznika @galeria-nav');
+await writeFile(sciezka, nowy);
 console.log(`✓ galeria.html – edycje: ${edycje.length}`);

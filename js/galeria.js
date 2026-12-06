@@ -4,7 +4,7 @@
   var galeria = document.querySelector('[data-galeria]');
   if (!galeria) return;
   var edycje = [].slice.call(galeria.querySelectorAll('.gd-edycja'));
-  var nav = galeria.querySelector('.gd-edycje-nav');
+  var nav = document.querySelector('.gd-edycje-nav'); // przełącznik stoi w hero, nad galerią
   if (!edycje.length) return;
   galeria.classList.add('is-js');
 
@@ -12,17 +12,18 @@
   function pokaz(rok, przewin) {
     var cel = document.getElementById('edycja-' + rok) || edycje[0];
     edycje.forEach(function (s) { s.hidden = s !== cel; });
-    galeria.querySelectorAll('.gd-edycje-nav a').forEach(function (a) {
+    document.querySelectorAll('.gd-edycje-nav a').forEach(function (a) {
       if (a.getAttribute('data-edycja') === cel.id.slice(7)) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
     if (przewin) {
-      var y = nav.getBoundingClientRect().top + window.scrollY - 90;
-      if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
+      // przewiń do zdjęć wybranej edycji, pod przyklejone menu (--naglowek ustawia main.js)
+      var naglowek = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--naglowek'), 10) || 84;
+      window.scrollTo({ top: galeria.getBoundingClientRect().top + window.scrollY - naglowek - 16, behavior: 'smooth' });
     }
     return cel;
   }
-  galeria.addEventListener('click', function (e) {
+  document.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-edycja]');
     if (!a) return;
     e.preventDefault();
