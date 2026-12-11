@@ -914,3 +914,20 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
    Klasę .zaslona na <html> ustawia tools/build-tresci.mjs; elementy z data-zaslona są tylko schowane, nie usunięte. */
 html.zaslona [data-zaslona] { display: none !important; }
 html.zaslona .hp-header-in { justify-content: space-between; }
+
+/* =====================================================================
+   STOPKA NA ZIELONEJ GÓRCE OD PAWIEGO (12.2026)
+   gorka-pawi.webp: 1920×920, przezroczyste niebo; od 66% wysokości górka
+   zakrywa całą szerokość. Pod obrazkiem ten sam kolor co jej dół (#5d5e39).
+   ===================================================================== */
+.gd-footer { --gorka-dol: #5d5e39; --gorka-szer: max(100vw, 760px);
+  padding-top: 0; min-height: calc(var(--gorka-szer) * .479 * .8);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background:
+    url("../assets/img/2027/gorka-pawi.webp") center top / max(100%, 760px) auto no-repeat,
+    linear-gradient(to bottom, transparent calc(var(--gorka-szer) * .479 - 24px), var(--gorka-dol) calc(var(--gorka-szer) * .479 - 24px));
+  -webkit-mask: none; mask: none; }
+.gd-footer::before { content: none; }
+.gd-footer-main { padding: var(--space-6) max(24px, 9vw) var(--space-8); }
+.gd-footer .gd-footer-nav a, .gd-footer .gd-footer-maile a { text-shadow: 0 1px 6px rgba(30, 24, 10, .55); }
+@media (max-width: 760px) { .gd-footer { padding-top: 130px; min-height: 0; } }
