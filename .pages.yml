@@ -82,7 +82,7 @@ content:
         label: 'Data startu sprzedaży (np. 13 grudnia) – pokazywana w stanie „Zapowiedź”'
         type: string
       - name: linkSprzedazy
-        label: 'Link do wydarzenia na ekobilet.pl (wymagany w stanie „Trwa”)'
+        label: 'Link do wydarzenia na ekobilet.pl – przyciski „Bilety” i „Kup bilet” prowadzą tu od razu (puste = przycisk na razie nic nie robi)'
         type: string
       - name: bilety
         label: 'Rodzaje biletów'

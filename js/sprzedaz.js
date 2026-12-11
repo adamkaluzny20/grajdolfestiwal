@@ -12,7 +12,7 @@ window.GRAJDOL_SPRZEDAZ = {
   // np. '13 grudnia' – pokazywane w stanie 'zapowiedz'
   dataStartu: "13 grudnia",
 
-  // Link do wydarzenia „Grajdół 2027” na ekobilet.pl (wymagany w stanie 'trwa')
+  // Link do wydarzenia „Grajdół 2027” na ekobilet.pl – przyciski „Bilety” i „Kup bilet” prowadzą tu od razu (puste = przycisk nieaktywny)
   linkSprzedazy: "",
 
   // Rodzaje biletów. cena: np. "250 zł" (puste = „wkrótce”).
@@ -46,9 +46,15 @@ window.GRAJDOL_SPRZEDAZ = {
   document.querySelectorAll('[data-sprzedaz-tekst]').forEach(function (n) { n.textContent = teksty[stan]; });
   document.querySelectorAll('[data-sprzedaz-naglowek]').forEach(function (n) { n.textContent = naglowki[stan]; });
 
-  // Przyciski „Bilety” / „Kup bilet” (menu, strona główna)
+  // Przyciski „Bilety” / „Kup bilet” (menu, strona główna): zawsze prosto do ekobiletu, nigdy na podstronę.
+  // Link wpisany w panelu działa od razu, niezależnie od stanu sprzedaży. Bez linku kliknięcie nic nie robi.
   document.querySelectorAll('[data-sprzedaz-przycisk]').forEach(function (a) {
-    if (trwa) { a.href = S.linkSprzedazy; a.textContent = 'Kup bilet'; a.hidden = false; }
+    if (S.linkSprzedazy) { a.href = S.linkSprzedazy; a.removeAttribute('aria-disabled'); }
+    else {
+      a.setAttribute('aria-disabled', 'true');
+      a.addEventListener('click', function (e) { e.preventDefault(); });
+    }
+    if (trwa) { a.textContent = 'Kup bilet'; a.hidden = false; }
     else if (a.hasAttribute('data-tylko-gdy-trwa')) { a.hidden = true; }
   });
 

@@ -206,7 +206,7 @@ async function bilety() {
   // np. '13 grudnia' – pokazywane w stanie 'zapowiedz'
   dataStartu: ${J(B.dataStartu)},
 
-  // Link do wydarzenia „Grajdół 2027” na ekobilet.pl (wymagany w stanie 'trwa')
+  // Link do wydarzenia „Grajdół 2027” na ekobilet.pl – przyciski „Bilety” i „Kup bilet” prowadzą tu od razu (puste = przycisk nieaktywny)
   linkSprzedazy: ${J(B.linkSprzedazy)},
 
   // Rodzaje biletów. cena: np. "250 zł" (puste = „wkrótce”).
@@ -244,12 +244,18 @@ ${lista}
   // Tryb startowy „tylko bilety”: klasa .zaslona na <html> chowa (CSS) wszystko z atrybutem data-zaslona –
   // menu, „Czym jest Grajdół?”, linki w stopce. Nic nie jest usuwane: odznaczenie pola w panelu odsłania stronę.
   const strony = (await readdir(root)).filter((f) => f.endsWith('.html') && f !== 'styleguide.html');
-  for (const f of strony) {
+  // Przyciski „Bilety” / „Kup bilet” (data-sprzedaz-przycisk) prowadzą prosto do ekobiletu – link z panelu.
+  // Bez linku: href="#" (js/sprzedaz.js blokuje kliknięcie). Partial nagłówka też, bo sync-partials idzie po tym skrypcie.
+  const hrefBiletow = escAttr(B.linkSprzedazy || '#');
+  const przyciski = (s) => s.replace(/<a\b([^>]*?)\shref="[^"]*"([^>]*\sdata-sprzedaz-przycisk\b[^>]*)>/g, `<a$1 href="${hrefBiletow}"$2>`);
+  for (const f of [...strony, 'partials/header.html']) {
     const fp = join(root, f);
     const stary = await readFile(fp, 'utf8');
-    const html = stary.replace(/<html lang="pl"[^>]*>/, B.zaslona ? '<html lang="pl" class="zaslona">' : '<html lang="pl">');
+    let html = przyciski(stary);
+    if (f.endsWith('.html') && !f.startsWith('partials/')) html = html.replace(/<html lang="pl"[^>]*>/, B.zaslona ? '<html lang="pl" class="zaslona">' : '<html lang="pl">');
     if (html !== stary) await writeFile(fp, html);
   }
+  console.log(`✓ przyciski biletów → ${B.linkSprzedazy || '(brak linku – przycisk na razie nieaktywny)'}`);
   console.log(`✓ zasłona: ${B.zaslona ? 'włączona (widać tylko sprzedaż biletów)' : 'wyłączona'}`);
 }
 
