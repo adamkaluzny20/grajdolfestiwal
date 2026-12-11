@@ -922,6 +922,6 @@ html.zaslona .hp-header-in { justify-content: space-between; }
 .gd-footer::before { content: none; }
 .gd-footer-main { padding: var(--space-6) max(24px, 4vw); }
 .gd-footer .hp-footer-logo { height: 44px; width: auto; }
-.gd-footer-kontakt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
-.gd-footer-kontakt-h { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 1.8vw, 26px); line-height: 1.1; color: var(--band-accent, #f2b632); text-transform: lowercase; white-space: nowrap; }
-@media (max-width: 860px) { .gd-footer-kontakt { flex-direction: column; } }
+/* Grupy (loga, menu, maile, social) rozstawione równo na całej szerokości */
+.gd-footer-rzad { justify-content: space-evenly; }
+@media (max-width: 860px) { .gd-footer-rzad { justify-content: center; } }
