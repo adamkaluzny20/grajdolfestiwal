@@ -86,7 +86,7 @@ if (!re.test(index)) {
   console.warn('! index.html: brak znacznika @aktualnosci');
 } else {
   const nowe = wpisy.slice(0, 3), starsze = wpisy.slice(3);
-  const sekcja = wpisy.length ? `<section class="hp-section" id="aktualnosci" aria-labelledby="news-list-h">
+  const sekcja = wpisy.length ? `<section class="hp-section" id="aktualnosci" aria-labelledby="news-list-h" data-zaslona>
   <div class="hp-wrap">
     <header class="gd-section-heading">
       <span class="gd-ornament" aria-hidden="true"></span>
