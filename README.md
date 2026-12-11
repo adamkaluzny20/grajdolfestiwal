@@ -8,7 +8,7 @@ Na podstawie „Pomysł na nową stronę – Adam” i makiety w Claude Design.
 
 | Plik | Zakładka | Sekcje |
 |---|---|---|
-| `index.html` | Strona główna | hero z licznikiem, ważne, czym jest Grajdół, Grajdół 2027 to…, kalendarium, tak było, bądź na bieżąco + kontakt |
+| `index.html` | Strona główna | hero, ważne, czym jest Grajdół, Grajdół 2027 to…, kalendarium, tak było, bądź na bieżąco + kontakt |
 | `edycja-2027.html` | Edycja 2027 | kiedy i gdzie, idea, program, bilety |
 | `o-festiwalu.html` | O festiwalu | skąd się wziął, czemu to robimy, jak to robimy, FAQ |
 | `galeria.html` | Galeria | zdjęcia i aftermovie z każdej edycji |
@@ -25,7 +25,7 @@ partials/footer.html   wspólna stopka
 css/tokens.css         kolory, fonty, odstępy z identyfikacji 2027 – zmiany marki tylko tutaj
 css/components.css     komponenty identyfikacji (przyciski, tagi, ozdobniki, FAQ, stopka…)
 css/style.css          układ stron
-js/main.js             licznik dni do festiwalu + rok w stopce
+js/main.js             rok w stopce, filmy w tle, newsletter
 assets/img/            grafiki identyfikacji (logo, faktury, górki); _auto/ – lekkie wersje zdjęć robione przy budowaniu
 assets/media/          zdjęcia (zdjecia/) i filmy (wideo/) – biblioteki panelu Pages CMS
 tools/obrazy.mjs       zmniejsza zdjęcia z panelu do webp (ffmpeg)
@@ -130,7 +130,7 @@ Wszystkie teksty podstron – nadtytuły, tytuły, leady, akapity, karty, przyci
 - Dane leżą w `content/strony/<strona>.json`. W HTML każdy edytowalny element ma atrybut `data-cms="sekcja.pole"`, a listy `data-cms-lista="sekcja.lista"`.
 - Po zapisie w panelu GitHub Action uruchamia `tools/build-tresci.mjs`, który wstawia teksty do plików `.html` (zwykły tekst jest escapowany; pola „Treść” i odpowiedzi FAQ przyjmują HTML z edytora, bez skryptów).
 - **Tekstów w elementach z `data-cms` nie poprawia się ręcznie w HTML** – nadpisze je kolejne budowanie. Zmieniaj je w panelu albo w pliku JSON.
-- Poza panelem zostają: logo, data i miejsce w plakacie na górze strony głównej (część grafiki), licznik dni, menu i stopka (`partials/`) oraz zdania o sprzedaży biletów, które ustawia `js/sprzedaz.js`.
+- Poza panelem zostają: logo, data i miejsce w plakacie na górze strony głównej (część grafiki), menu i stopka (`partials/`) oraz zdania o sprzedaży biletów, które ustawia `js/sprzedaz.js`.
 - **Nowe pole albo sekcja:** dodaj element z `data-cms="sekcja.pole"` w HTML, wartość w `content/strony/<strona>.json` i opis pola w `.pages.yml` (inaczej panel go nie pokaże i przy zapisie usunie z pliku).
 - Ręcznie: `node tools/build-tresci.mjs`.
 

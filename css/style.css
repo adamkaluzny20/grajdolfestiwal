@@ -24,8 +24,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 .hp-nav a[aria-current="page"] { color: var(--oliwka-ciemna); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--ochra); }
 
 /* ---------- Hero (strona główna) ---------- */
-.hp-countdown { margin: var(--space-2) 0 0; display: flex; align-items: baseline; gap: var(--space-3); color: var(--ink); }
-.hp-countdown-num { font-family: var(--font-display); font-size: 52px; line-height: 1; font-weight: 700; color: var(--oliwka-ciemna); }
 
 /* ---------- Aktualność ---------- */
 .hp-news { margin-top: calc(var(--space-12) * -1); position: relative; z-index: 2; }
@@ -167,7 +165,6 @@ main [id] { scroll-margin-top: 130px; }
 @media (max-width: 720px) {
   .hp-section { padding-block: var(--space-18); }
   .hp-logo img { height: 38px; }
-  .hp-countdown-num { font-size: 40px; }
   .hp-news { margin-top: 0; padding-inline: 0; }
   .hp-news .gd-news { padding: var(--space-6) var(--space-4); }
   .hp-news .gd-heading { font-size: 26px; }
@@ -284,8 +281,6 @@ main [id] { scroll-margin-top: 130px; }
 .hp-hero-meta span:last-child { padding-left: 1.4em; }
 .hp-hero-kicker { margin: 0; max-width: 22ch; font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 3vw, 42px); line-height: 1.05; text-wrap: balance; color: var(--ochra); }
 .hp-hero-lead { margin: 0; max-width: 46ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: var(--krem); }
-.hp-hero .hp-countdown { color: var(--krem); }
-.hp-hero .hp-countdown-num { color: var(--ochra); }
 .hp-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
 .hp-hero .gd-btn-secondary, .pg-foto .gd-btn-secondary { color: var(--krem); border-color: var(--krem); }
 .hp-hero .gd-btn-secondary:hover, .pg-foto .gd-btn-secondary:hover { background: rgba(237, 227, 181, .15); }
