@@ -240,6 +240,17 @@ ${lista}
     await writeFile(fp, jakPlik(stary, html));
   }
   console.log('✓ bilety (js/sprzedaz.js, edycja-2027.html)');
+
+  // Tryb startowy „tylko bilety”: klasa .zaslona na <html> chowa (CSS) wszystko z atrybutem data-zaslona –
+  // menu, „Czym jest Grajdół?”, linki w stopce. Nic nie jest usuwane: odznaczenie pola w panelu odsłania stronę.
+  const strony = (await readdir(root)).filter((f) => f.endsWith('.html') && f !== 'styleguide.html');
+  for (const f of strony) {
+    const fp = join(root, f);
+    const stary = await readFile(fp, 'utf8');
+    const html = stary.replace(/<html lang="pl"[^>]*>/, B.zaslona ? '<html lang="pl" class="zaslona">' : '<html lang="pl">');
+    if (html !== stary) await writeFile(fp, html);
+  }
+  console.log(`✓ zasłona: ${B.zaslona ? 'włączona (widać tylko sprzedaż biletów)' : 'wyłączona'}`);
 }
 
 // --- start ------------------------------------------------------------------------------

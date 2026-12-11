@@ -910,3 +910,7 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
 .gd-edycje-pasek .gd-edycje-nr { display: none; }
 @media (max-width: 560px) { .gd-edycje-pasek { padding-inline: 12px; } .gd-edycje-pasek .gd-edycje-nav ul { gap: 0; } .gd-edycje-pasek .gd-edycje-nav a { padding: 7px 9px 6px; } .gd-edycje-pasek .gd-edycje-rok { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .gd-edycje-pasek, .gd-edycje-pasek.is-widoczny { transition: none; } }
+/* Tryb startowy „tylko bilety” (panel: Bilety i sprzedaż → Zasłoń resztę strony).
+   Klasę .zaslona na <html> ustawia tools/build-tresci.mjs; elementy z data-zaslona są tylko schowane, nie usunięte. */
+html.zaslona [data-zaslona] { display: none !important; }
+html.zaslona .hp-header-in { justify-content: space-between; }

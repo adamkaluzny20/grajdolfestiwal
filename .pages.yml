@@ -63,6 +63,10 @@ content:
     path: 'content/bilety.json'
     format: json
     fields:
+      - name: zaslona
+        label: 'Tryb startowy: zasłoń resztę strony (menu, „Czym jest Grajdół?”, linki w stopce) – zostaje sama sprzedaż biletów. Odznacz, żeby odsłonić.'
+        type: boolean
+        default: false
       - name: stan
         label: 'Stan sprzedaży'
         type: select

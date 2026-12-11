@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" class="zaslona">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +31,7 @@
       <!-- Logo robocze od Pawiego (25.11.2026) – docelowe będzie „porysowane”, kolory do ustalenia -->
       <img src="assets/img/logo-grajdol.svg" alt="Grajdół – strona główna" width="776" height="339">
     </a>
-    <nav class="hp-nav" id="hp-nav" aria-label="Główne menu">
+    <nav class="hp-nav" id="hp-nav" aria-label="Główne menu" data-zaslona>
       <a href="o-festiwalu.html">O festiwalu</a>
       <a href="edycja-2027.html">Edycja 2027</a>
       <a href="galeria.html" aria-current="page">Galeria</a>
@@ -40,7 +40,7 @@
     </nav>
     <a class="gd-btn gd-btn-primary hp-header-cta" href="edycja-2027.html#bilety" data-sprzedaz-przycisk>Bilety</a>
     <!-- Hamburger: widoczny tylko na węższych ekranach i tylko z JS (bez JS menu zostaje przewijanym rzędem) -->
-    <button class="hp-menu-btn" type="button" aria-controls="hp-nav" aria-expanded="false" hidden>
+    <button class="hp-menu-btn" type="button" aria-controls="hp-nav" aria-expanded="false" hidden data-zaslona>
       <span class="hp-menu-ikona" aria-hidden="true"><span></span><span></span><span></span></span>
       <span class="gd-sr">Menu</span>
     </button>
@@ -423,7 +423,7 @@
         <a class="gd-footer-logo-link" href="index.html"><img class="hp-footer-logo" src="assets/img/logo-grajdol-pomaranczowe.svg" alt="Grajdół – strona główna" width="779" height="341" loading="lazy"></a>
         <a class="hp-footer-ka" href="https://karpatart.org"><img src="assets/img/logo-karpatart.png" alt="Fundacja KarpatArt" loading="lazy"></a>
       </div>
-      <nav class="gd-footer-nav" aria-label="Stopka">
+      <nav class="gd-footer-nav" aria-label="Stopka" data-zaslona>
         <ul>
           <li><a href="o-festiwalu.html">O festiwalu</a></li>
           <li><a href="edycja-2027.html">Edycja 2027</a></li>
