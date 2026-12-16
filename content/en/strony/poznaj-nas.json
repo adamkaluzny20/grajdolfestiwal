@@ -1,0 +1,67 @@
+{
+  "strona": {
+    "tytul": "Meet us – Grajdół Festival",
+    "opis": "PLACEHOLDER: Who makes Grajdół: KarpatArt Foundation, the organising team and the crew. What else we do between festivals: Grajdołki, gatherings, workshops, Sztuka Wędrówki.",
+    "tytul_udostepnienia": "Meet the Grajdół crew",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
+  },
+  "hero": {
+    "nadtytul": "Meet us",
+    "tytul": "who makes grajdół",
+    "akapit": "A group of friends who can't imagine life without taking action – and people who went from spectators to co-creators.",
+    "wideo": "/assets/media/wideo/poznaj.mp4",
+    "wideo_telefon": "/assets/media/wideo/poznaj-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/2025-trabka.jpg"
+  },
+  "fundacja": {
+    "nadtytul": "Organiser",
+    "tytul": "karpatart foundation",
+    "tresc": "<p>Grajdół is organised by the KarpatArt Foundation – a community of people who can't imagine life without taking action.</p><p>Besides the festival, the foundation runs workshops, concerts and educational projects in the Beskid Sądecki range and beyond.</p><p><a class=\"gd-link\" href=\"https://karpatart.org\">KarpatArt Foundation website</a></p>",
+    "zdjecie": "/assets/media/zdjecia/2025-noc-bebny.jpg"
+  },
+  "ekipa": {
+    "nadtytul": "The organising team",
+    "tytul": "our people",
+    "lead": "PLACEHOLDER: Each of us looks after our own area – from the music programme to building the stages.",
+    "zdjecie": "",
+    "zdjecie_opis": "The Grajdół crew – group photo"
+  },
+  "zaloga": {
+    "nadtytul": "The crew",
+    "tytul": "it wouldn't exist without you",
+    "tresc": "<p>Volunteers build the stages with us, run the gates and look after guests and artists. Many of them started as participants and now co-create the festival with us.</p><p>Want to join? Recruitment for Grajdół 2027 starts at the beginning of the new year.</p>",
+    "przycisk": {
+      "tekst": "Become a volunteer",
+      "link": "dzialaj-z-nami.html#wolontariat"
+    }
+  },
+  "inne": {
+    "nadtytul": "Other projects",
+    "tytul": "between festivals",
+    "lead": "Grajdół is not just four days in August. We meet all year round – in the mountains and in cities.",
+    "karta": {
+      "tytul": "grajdołki",
+      "opis": "Concerts in the city and in the mountains. The Christmas Grajdołek at Kraków's Klub RE is already a tradition."
+    },
+    "karta_2": {
+      "tytul": "grajdół christmas eve",
+      "opis": "A shared table, carols, workshops and conversations. No rush and no 127 dishes on the table."
+    },
+    "karta_3": {
+      "tytul": "pofolkuj sobie",
+      "opis": "Open meetings with traditional music at Kraków's ŻyWa Pracownia."
+    },
+    "karta_4": {
+      "tytul": "casual gatherings",
+      "opis": "Informal meetings of Grajdół's friends – nature, rest and shared sunsets."
+    },
+    "karta_5": {
+      "tytul": "green school",
+      "opis": "A four-day trip to the mountains for adults: rest, movement, workshops and meetings at the Bacówka nad Wierchomlą."
+    },
+    "karta_6": {
+      "tytul": "sztuka wędrówki",
+      "opis": "Workshops and installations inspired by the heritage of the Poprad Valley and the Beskid Sądecki range."
+    }
+  }
+}

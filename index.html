@@ -24,6 +24,16 @@
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/img/favicon-512.png" sizes="512x512" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+<!-- @hreflang -->
+<link rel="alternate" hreflang="pl" href="https://www.grajdolfestiwal.pl/">
+<link rel="alternate" hreflang="en" href="https://www.grajdolfestiwal.pl/en/">
+<link rel="alternate" hreflang="uk" href="https://www.grajdolfestiwal.pl/uk/">
+<link rel="alternate" hreflang="x-default" href="https://www.grajdolfestiwal.pl/">
+<!-- /@hreflang -->
+<!-- @dostepnosc -->
+<script>try{var d=JSON.parse(localStorage.getItem('grajdol-dostepnosc')||'{}'),c=document.documentElement.classList;if(d.tekst)c.add('dost-tekst-'+d.tekst);if(d.kontrast)c.add('dost-kontrast-'+d.kontrast);['czcionka','odstepy','linki','ruch'].forEach(function(k){if(d[k])c.add('dost-'+k)})}catch(e){}</script>
+<script src="js/dostepnosc.js" defer></script>
+<!-- /@dostepnosc -->
 </head>
 <body>
 <!-- @header -->
@@ -41,6 +51,45 @@
       <a href="poznaj-nas.html">Poznaj nas</a>
       <a href="dzialaj-z-nami.html">Działaj z nami</a>
     </nav>
+    <nav class="gd-jezyki" aria-label="Język strony">
+      <ul>
+        <li><a href="index.html" hreflang="pl" lang="pl" aria-current="true"><span aria-hidden="true">PL</span><span class="gd-sr">Polski</span></a></li>
+        <li><a href="en/index.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="gd-sr">English</span></a></li>
+        <li><a href="uk/index.html" hreflang="uk" lang="uk"><span aria-hidden="true">УКР</span><span class="gd-sr">Українська</span></a></li>
+      </ul>
+    </nav>
+    <div class="gd-dost" data-dost-menu>
+      <button class="gd-dost-btn" type="button" aria-expanded="false" aria-controls="gd-dost-panel"><svg class="gd-dost-ikona" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="6.6" r="1.7" fill="currentColor"/><path d="M6.5 9.2l5.5 1.2 5.5-1.2M12 10.4v4.2M12 14.6l-2.6 4.6M12 14.6l2.6 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gd-sr">Ułatwienia dostępu</span></button>
+      <div class="gd-dost-panel" id="gd-dost-panel" role="region" aria-label="Ułatwienia dostępu" hidden>
+        <div class="gd-dost-gora">
+          <p class="gd-dost-tytul" aria-hidden="true">ułatwienia dostępu</p>
+          <button class="gd-dost-x" type="button" data-dost-zamknij aria-label="Zamknij"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="gd-dost-grupa" role="group" aria-labelledby="gd-dost-tekst">
+          <p class="gd-dost-etykieta" id="gd-dost-tekst">Wielkość tekstu</p>
+          <div class="gd-dost-skala">
+            <button type="button" class="gd-dost-opcja" data-dost-tekst="-1" aria-label="Mniejszy tekst"><span aria-hidden="true">A−</span></button>
+            <output class="gd-dost-wartosc" data-dost-wartosc aria-live="polite">100%</output>
+            <button type="button" class="gd-dost-opcja" data-dost-tekst="1" aria-label="Większy tekst"><span aria-hidden="true">A+</span></button>
+          </div>
+        </div>
+        <div class="gd-dost-grupa" role="radiogroup" aria-labelledby="gd-dost-kontrast">
+          <p class="gd-dost-etykieta" id="gd-dost-kontrast">Kontrast</p>
+          <div class="gd-dost-kontrasty">
+            <button type="button" class="gd-dost-opcja" role="radio" data-dost-kontrast="" aria-checked="true">Zwykły</button>
+            <button type="button" class="gd-dost-opcja gd-dost-k-jasny" role="radio" data-dost-kontrast="jasny" aria-checked="false">Wysoki – jasny</button>
+            <button type="button" class="gd-dost-opcja gd-dost-k-ciemny" role="radio" data-dost-kontrast="ciemny" aria-checked="false">Wysoki – ciemny</button>
+          </div>
+        </div>
+        <ul class="gd-dost-lista">
+          <li><button type="button" class="gd-dost-opcja" data-dost="czcionka" aria-pressed="false">Czytelna czcionka</button></li>
+          <li><button type="button" class="gd-dost-opcja" data-dost="odstepy" aria-pressed="false">Większe odstępy w tekście</button></li>
+          <li><button type="button" class="gd-dost-opcja" data-dost="linki" aria-pressed="false">Podkreśl linki</button></li>
+          <li><button type="button" class="gd-dost-opcja" data-dost="ruch" aria-pressed="false">Zatrzymaj ruch (wideo i animacje)</button></li>
+        </ul>
+        <button type="button" class="gd-dost-reset" data-dost-reset>Przywróć domyślne</button>
+      </div>
+    </div>
     <a class="gd-btn gd-btn-primary hp-header-cta" href="https://ekobilet.pl/karpatart/grajdol-festiwal-2027-65189/649016-bilety-na-festiwal" data-sprzedaz-przycisk>Bilety</a>
     <!-- Hamburger: widoczny tylko na węższych ekranach i tylko z JS (bez JS menu zostaje przewijanym rzędem) -->
     <button class="hp-menu-btn" type="button" aria-controls="hp-nav" aria-expanded="false" hidden data-zaslona>
@@ -103,7 +152,7 @@
     </header>
     <div class="hp-about-body">
       <p data-makieta="tekst" data-cms="about.akapit">Grajdół łączy kulturę niezależną, sztukę inspirowaną tradycją, outdoor i aktywizację społeczną. Zaczęło się w czasie pandemii od sceny z palet, kilku zaprzyjaźnionych zespołów i ogniska. Pięć edycji później (2021–2025) wciąż robimy go oddolnie – razem z ludźmi, którzy na niego przyjeżdżają.</p>
-      <p data-cms="about.akapit_2"><a class="gd-link" href="o-festiwalu.html">Poznaj naszą historię i to, po co to robimy</a></p>
+      <p data-cms="about.akapit_2"><a class="gd-link" href="o-festiwalu.html">Dowiedz się skąd się wzięliśmy i po co to robimy</a></p>
     </div>
     </div>
   </div>
@@ -119,10 +168,10 @@
       </div>
     </header>
     <ul class="pg-cards pg-cards-2x2">
-      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="y27.karta.tytul">nowa data</h3><p data-cms="y27.karta.opis">Spotykamy się 19–22 sierpnia 2027, a nie jak dotąd w czerwcu.</p></li>
-      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="y27.karta_2.tytul">muzyczna różnorodność</h3><p data-cms="y27.karta_2.opis">Program zostaje zbudowany wokół muzyki inspirowanej tradycją, ale otwieramy się szerzej na jej interpretacje i kierunki geograficzne.</p></li>
-      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="y27.karta_3.tytul">interdyscyplinarność</h3><p data-cms="y27.karta_3.opis">Nie tylko muzyka i literatura dobrze smakują z szumem karpackiego lasu w tle.</p></li>
-      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="y27.karta_4.tytul">oddolność i współtworzenie</h3><p data-cms="y27.karta_4.opis">Jesteśmy inicjatywą grupy przyjaciół, a nasza formuła jest otwarta dla wszystkich, którzy chcą ją z nami tworzyć.</p></li>
+      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="y27.karta.tytul">nowa data!</h3><p data-cms="y27.karta.opis">Spotykamy się 19–22 sierpnia 2027, a nie jak dotąd w czerwcu.</p></li>
+      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="y27.karta_2.tytul">Muzyczna różnorodność</h3><p data-cms="y27.karta_2.opis">Program zostaje zbudowany wokół muzyki inspirowanej tradycją, ale tym razem otwieramy się szerzej na jej interpretacje i kierunki geograficzne.</p></li>
+      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="y27.karta_3.tytul">interdyscyplinarność</h3><p data-cms="y27.karta_3.opis">Nie tylko muzyka i literatura dobrze smakują z szumem beskidzkiego lasu w tle. Zajmujesz się sztuką wizualną? Prowadzisz zajecia ruchowe? Napisz do nas!</p></li>
+      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="y27.karta_4.tytul">Oddolność i współtworzenie</h3><p data-cms="y27.karta_4.opis">Jesteśmy inicjatywą grupy przyjaciół, a nasza formuła jest otwarta dla wszystkich, którzy chcą ją z nami tworzyć.</p></li>
     </ul>
     <div class="pg-cta-row"><a class="gd-btn gd-btn-primary" href="edycja-2027.html" data-cms="y27.przycisk">Wszystko o edycji 2027</a></div>
   </div>
@@ -311,8 +360,8 @@
     <div class="hp-contact" id="kontakt">
       <h2 data-cms="na_biezaco.tytul_2">kontakt</h2>
       <dl>
-        <div><dt data-cms="na_biezaco.pozycja.nazwa">Sprawy Grajdołu</dt><dd data-cms="na_biezaco.pozycja.wartosc"><a class="gd-link" href="mailto:kontakt@grajdolfestiwal.pl">kontakt@grajdolfestiwal.pl</a></dd></div>
-        <div><dt data-cms="na_biezaco.pozycja_2.nazwa">Inne działania fundacji</dt><dd data-cms="na_biezaco.pozycja_2.wartosc"><a class="gd-link" href="mailto:fundacja@karpatart.org">fundacja@karpatart.org</a></dd></div>
+        <div><dt data-cms="na_biezaco.pozycja.nazwa">W sprawie Festiwalu:</dt><dd data-cms="na_biezaco.pozycja.wartosc"><a class="gd-link" href="mailto:kontakt@grajdolfestiwal.pl">kontakt@grajdolfestiwal.pl</a></dd></div>
+        <div><dt data-cms="na_biezaco.pozycja_2.nazwa">W sprawie innych działań Fundacji:</dt><dd data-cms="na_biezaco.pozycja_2.wartosc"><a class="gd-link" href="mailto:fundacja@karpatart.org">fundacja@karpatart.org</a></dd></div>
       </dl>
     </div>
   </div>

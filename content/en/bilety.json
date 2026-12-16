@@ -1,0 +1,45 @@
+{
+  "dataStartu": "13 December",
+  "bilety": [
+    {
+      "nazwa": "first batch",
+      "opis": "For the seasoned Grajdół regulars.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": "parafraza"
+    },
+    {
+      "nazwa": "festival pass",
+      "opis": "The whole festival, with a place at the campsite by the Bacówka included.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": ""
+    },
+    {
+      "nazwa": "single-day ticket",
+      "opis": "Entry for one day of the festival.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": "tekst"
+    },
+    {
+      "nazwa": "group ticket",
+      "opis": "One ticket for several people.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": "tekst"
+    },
+    {
+      "nazwa": "reduced ticket",
+      "opis": "For children and young people.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": ""
+    }
+  ]
+}

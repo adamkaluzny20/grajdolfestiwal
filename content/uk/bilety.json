@@ -1,0 +1,45 @@
+{
+  "dataStartu": "13 грудня",
+  "bilety": [
+    {
+      "nazwa": "перший пул",
+      "opis": "Для вірних грайдолівських бувалих.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": "parafraza"
+    },
+    {
+      "nazwa": "карнет",
+      "opis": "Весь фестиваль, у вартість входить ночівля в наметовому таборі біля Бацувки.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": ""
+    },
+    {
+      "nazwa": "одноденний квиток",
+      "opis": "Вхід на один день фестивалю.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": "tekst"
+    },
+    {
+      "nazwa": "груповий квиток",
+      "opis": "Один квиток для кількох осіб.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": "tekst"
+    },
+    {
+      "nazwa": "пільговий квиток",
+      "opis": "Для дітей і молоді.",
+      "cena": "",
+      "link": "",
+      "widoczny": true,
+      "makieta": ""
+    }
+  ]
+}

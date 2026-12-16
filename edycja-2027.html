@@ -19,6 +19,16 @@
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/img/favicon-512.png" sizes="512x512" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+<!-- @hreflang -->
+<link rel="alternate" hreflang="pl" href="https://www.grajdolfestiwal.pl/edycja-2027.html">
+<link rel="alternate" hreflang="en" href="https://www.grajdolfestiwal.pl/en/edycja-2027.html">
+<link rel="alternate" hreflang="uk" href="https://www.grajdolfestiwal.pl/uk/edycja-2027.html">
+<link rel="alternate" hreflang="x-default" href="https://www.grajdolfestiwal.pl/edycja-2027.html">
+<!-- /@hreflang -->
+<!-- @dostepnosc -->
+<script>try{var d=JSON.parse(localStorage.getItem('grajdol-dostepnosc')||'{}'),c=document.documentElement.classList;if(d.tekst)c.add('dost-tekst-'+d.tekst);if(d.kontrast)c.add('dost-kontrast-'+d.kontrast);['czcionka','odstepy','linki','ruch'].forEach(function(k){if(d[k])c.add('dost-'+k)})}catch(e){}</script>
+<script src="js/dostepnosc.js" defer></script>
+<!-- /@dostepnosc -->
 </head>
 <body>
 <!-- @header -->
@@ -36,6 +46,45 @@
       <a href="poznaj-nas.html">Poznaj nas</a>
       <a href="dzialaj-z-nami.html">Działaj z nami</a>
     </nav>
+    <nav class="gd-jezyki" aria-label="Język strony">
+      <ul>
+        <li><a href="edycja-2027.html" hreflang="pl" lang="pl" aria-current="true"><span aria-hidden="true">PL</span><span class="gd-sr">Polski</span></a></li>
+        <li><a href="en/edycja-2027.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="gd-sr">English</span></a></li>
+        <li><a href="uk/edycja-2027.html" hreflang="uk" lang="uk"><span aria-hidden="true">УКР</span><span class="gd-sr">Українська</span></a></li>
+      </ul>
+    </nav>
+    <div class="gd-dost" data-dost-menu>
+      <button class="gd-dost-btn" type="button" aria-expanded="false" aria-controls="gd-dost-panel"><svg class="gd-dost-ikona" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="6.6" r="1.7" fill="currentColor"/><path d="M6.5 9.2l5.5 1.2 5.5-1.2M12 10.4v4.2M12 14.6l-2.6 4.6M12 14.6l2.6 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gd-sr">Ułatwienia dostępu</span></button>
+      <div class="gd-dost-panel" id="gd-dost-panel" role="region" aria-label="Ułatwienia dostępu" hidden>
+        <div class="gd-dost-gora">
+          <p class="gd-dost-tytul" aria-hidden="true">ułatwienia dostępu</p>
+          <button class="gd-dost-x" type="button" data-dost-zamknij aria-label="Zamknij"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="gd-dost-grupa" role="group" aria-labelledby="gd-dost-tekst">
+          <p class="gd-dost-etykieta" id="gd-dost-tekst">Wielkość tekstu</p>
+          <div class="gd-dost-skala">
+            <button type="button" class="gd-dost-opcja" data-dost-tekst="-1" aria-label="Mniejszy tekst"><span aria-hidden="true">A−</span></button>
+            <output class="gd-dost-wartosc" data-dost-wartosc aria-live="polite">100%</output>
+            <button type="button" class="gd-dost-opcja" data-dost-tekst="1" aria-label="Większy tekst"><span aria-hidden="true">A+</span></button>
+          </div>
+        </div>
+        <div class="gd-dost-grupa" role="radiogroup" aria-labelledby="gd-dost-kontrast">
+          <p class="gd-dost-etykieta" id="gd-dost-kontrast">Kontrast</p>
+          <div class="gd-dost-kontrasty">
+            <button type="button" class="gd-dost-opcja" role="radio" data-dost-kontrast="" aria-checked="true">Zwykły</button>
+            <button type="button" class="gd-dost-opcja gd-dost-k-jasny" role="radio" data-dost-kontrast="jasny" aria-checked="false">Wysoki – jasny</button>
+            <button type="button" class="gd-dost-opcja gd-dost-k-ciemny" role="radio" data-dost-kontrast="ciemny" aria-checked="false">Wysoki – ciemny</button>
+          </div>
+        </div>
+        <ul class="gd-dost-lista">
+          <li><button type="button" class="gd-dost-opcja" data-dost="czcionka" aria-pressed="false">Czytelna czcionka</button></li>
+          <li><button type="button" class="gd-dost-opcja" data-dost="odstepy" aria-pressed="false">Większe odstępy w tekście</button></li>
+          <li><button type="button" class="gd-dost-opcja" data-dost="linki" aria-pressed="false">Podkreśl linki</button></li>
+          <li><button type="button" class="gd-dost-opcja" data-dost="ruch" aria-pressed="false">Zatrzymaj ruch (wideo i animacje)</button></li>
+        </ul>
+        <button type="button" class="gd-dost-reset" data-dost-reset>Przywróć domyślne</button>
+      </div>
+    </div>
     <a class="gd-btn gd-btn-primary hp-header-cta" href="https://ekobilet.pl/karpatart/grajdol-festiwal-2027-65189/649016-bilety-na-festiwal" data-sprzedaz-przycisk>Bilety</a>
     <!-- Hamburger: widoczny tylko na węższych ekranach i tylko z JS (bez JS menu zostaje przewijanym rzędem) -->
     <button class="hp-menu-btn" type="button" aria-controls="hp-nav" aria-expanded="false" hidden data-zaslona>
@@ -98,10 +147,10 @@
     <div class="pg-prose" data-cms="idea.tresc"><p>PLACEHOLDER: Tym chcemy dla Was być – przestrzenią dobrych spotkań, z kulturą i naturą w tle. Grajdół to jedyna taka impreza w Polsce, która łączy kulturę niezależną, sztukę inspirowaną tradycją, outdoor i społeczną wrażliwość.</p>
 <p>Czego się spodziewać? Wspólnego oglądania zachodów słońca. Długich rozmów przy ogniskach. Spotkań z inspirującymi gośćmi, z którymi można dyskutować, aż zrobi się ciemno. I muzyki korzeni, przy której ciało samo zaczyna się bujać. Będzie też przestrzeń na poważne rozmowy o sprawach społecznych, a przede wszystkim czas, żeby przystanąć i odpocząć.</p></div>
     <ul class="pg-cards">
-      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="idea.karta.tytul">muzyczna różnorodność</h3><p data-cms="idea.karta.opis">Program budujemy wokół muzyki inspirowanej tradycją, ale otwieramy się szerzej na jej interpretacje i kierunki geograficzne.</p></li>
+      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="idea.karta.tytul">muzyczna różnorodność</h3><p data-cms="idea.karta.opis">Program budujemy wokół muzyki inspirowanej tradycją, ale tym razem otwieramy się szerzej na jej interpretacje i kierunki geograficzne.</p></li>
       <li class="pg-card" data-makieta="parafraza"><h3 data-cms="idea.karta_2.tytul">interdyscyplinarność</h3><p data-cms="idea.karta_2.opis">Muzyka, literatura, warsztaty i spotkania – wszystko z szumem karpackiego lasu w tle.</p></li>
-      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="idea.karta_3.tytul">oddolność</h3><p data-cms="idea.karta_3.opis">Jesteśmy inicjatywą grupy przyjaciół. Festiwal robimy społecznie, po godzinach.</p></li>
-      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="idea.karta_4.tytul">współtworzenie</h3><p data-cms="idea.karta_4.opis">Nasza formuła jest otwarta – zapraszamy do tworzenia programu, stoisk, wystaw i zaplecza.</p></li>
+      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="idea.karta_3.tytul">oddolność</h3><p data-cms="idea.karta_3.opis">Jesteśmy inicjatywą grupy przyjaciół. Festiwal robimy oddolnie, po godzinach.</p></li>
+      <li class="pg-card" data-makieta="parafraza"><h3 data-cms="idea.karta_4.tytul">współtworzenie</h3><p data-cms="idea.karta_4.opis">Nasza formuła jest całkowicie otwarta – zapraszamy do współtworzenia programu, stoisk, wystaw i zaplecza organizacyjnego. Skontaktuj się z nami, by poznać szczegóły!</p></li>
     </ul>
   </div>
 </section>
@@ -118,9 +167,9 @@
     </header>
     <!-- TODO(program): line-up muzyczny, warsztaty, spotkania – karty jak w sekcji poniżej, gdy będą ogłoszenia -->
     <ul class="pg-cards">
-      <li class="pg-card" data-makieta="tekst"><h3 data-cms="program.karta.tytul">muzyka</h3><p data-cms="program.karta.opis">Koncerty na dwóch scenach. Line-up ogłosimy po naborze muzycznym.</p></li>
-      <li class="pg-card" data-makieta="tekst"><h3 data-cms="program.karta_2.tytul">warsztaty</h3><p data-cms="program.karta_2.opis">Ruch, rękodzieło, śpiew i nie tylko. Prowadzących wybierzemy w open callu.</p></li>
-      <li class="pg-card" data-makieta="tekst"><h3 data-cms="program.karta_3.tytul">spotkania</h3><p data-cms="program.karta_3.opis">Rozmowy z gośćmi, prelekcje i dyskusje do zmroku.</p></li>
+      <li class="pg-card" data-makieta="tekst"><h3 data-cms="program.karta.tytul">muzyka</h3><p data-cms="program.karta.opis">Koncerty na dwóch scenach, Głównej i Leśnej. Ta pierwsza to  Line-up ogłosimy po naborze muzycznym.</p></li>
+      <li class="pg-card" data-makieta="tekst"><h3 data-cms="program.karta_2.tytul">warsztaty</h3><p data-cms="program.karta_2.opis">Ruch, rękodzieło, śpiew i nie tylko. Prowadzących wybierzemy w open callu. Zapraszamy do zgłaszania się!</p></li>
+      <li class="pg-card" data-makieta="tekst"><h3 data-cms="program.karta_3.tytul">spotkania</h3><p data-cms="program.karta_3.opis">Rozmowy z gośćmi, prelekcje i inspirujące dyskusje do zmroku.</p></li>
     </ul>
     <div class="pg-cta-row">
       <a class="gd-btn gd-btn-primary" href="dzialaj-z-nami.html#wspoltworcy" data-cms="program.przycisk">Zgłoś się do programu</a>

@@ -1,0 +1,104 @@
+{
+  "strona": {
+    "tytul": "About the festival – Grajdół Festival 2027",
+    "opis": "What Grajdół is, where it came from, why and how we make it. The story from the very beginning and answers to the most common questions.",
+    "tytul_udostepnienia": "About the Grajdół festival",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
+  },
+  "hero": {
+    "nadtytul": "About the festival",
+    "tytul": "what is Grajdół?",
+    "akapit": "A mountain celebration of adventure, art and social engagement, born from friends meeting on a trail in the Beskids.",
+    "wideo": "/assets/media/wideo/o-festiwalu.mp4",
+    "wideo_telefon": "/assets/media/wideo/o-festiwalu-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/2023-spotkanie.jpg"
+  },
+  "historia": {
+    "nadtytul": "Where did it come from?",
+    "tytul": "from chance and a need of the heart",
+    "tresc": "<p>PLACEHOLDER: It was a pandemic summer. A group of friends, scouts and students spent the last days of August by the Poprad river every year, volunteering to help the organisers of the Pannonica Festival. When it turned out that festival wouldn't happen, we decided to meet anyway – in the mountains, by a campfire, with live music.</p><p>We found a welcoming spot, called our friends together, ran a crowdfunding drive, built a stage from pallets and invited a few folk bands we knew. We forgot about a roof, but the sky that night was perfectly clear.</p><p>A few months later we held another gathering – with a bigger stage, more bands and guests with whom discussions lasted until morning. Then a few more. Five editions, each with more participants. Our team has grown with people who once watched us from afar, then bought a ticket, signed up as volunteers, and today co-create Grajdół with us.</p><p>In 2026 we took a break to rethink the festival's format. In 2027 we're back.</p>",
+    "zdjecie": "/assets/media/zdjecia/warsztaty-ruchu.webp"
+  },
+  "czemu": {
+    "nadtytul": "Why do we do it?",
+    "tytul": "we need spaces for good encounters",
+    "tresc": "\n      <p data-makieta=\"parafraza\">In an uncertain, increasingly virtual world we need places that break out of the logic of bubbles, polarisation and algorithms. Places where, in good company, you can experience live art made by people for people, and where communities can form.</p>\n      <p data-makieta=\"parafraza\">Reading your surveys and talking with you in person, we see that we are almost unanimous on this. We all feel the need for good company. We, somewhat grandly, call it rebuilding a sense of community.</p>\n    ",
+    "karta": {
+      "tytul": "culture",
+      "opis": "Live art inspired by tradition – music, literature, crafts."
+    },
+    "karta_2": {
+      "tytul": "nature",
+      "opis": "The festival happens on a mountain, in the forest and on a meadow. The mountains are not a backdrop but part of the experience."
+    },
+    "karta_3": {
+      "tytul": "community",
+      "opis": "People who come back every year – and those who come for the first time."
+    }
+  },
+  "jak": {
+    "nadtytul": "How do we do it?",
+    "tytul": "after hours, all year round",
+    "tresc": "<p>Grajdół is made by a team of volunteers. Preparations last practically all year – from the first calls in autumn to dismantling the stages after the festival.</p><p>We want the festival to be affordable, to pay artists fairly, to keep its intimate atmosphere, to offer an interesting programme, to be safe and to stay in the place we've grown attached to. Ticket sales alone can't make that possible – so we also base our budget on grants, partner collaboration and the support of our community.</p><p>Grajdół Festival is one of the projects of the <a class=\"gd-link\" href=\"poznaj-nas.html#fundacja\">KarpatArt Foundation</a>.</p>",
+    "przycisk": {
+      "tekst": "Join us!",
+      "link": "dzialaj-z-nami.html"
+    }
+  },
+  "faq": {
+    "nadtytul": "FAQ",
+    "tytul": "frequently asked questions",
+    "faq": [
+      {
+        "pytanie": "When and where will Grajdół 2027 take place?",
+        "odpowiedz": "<p>Grajdół Festival 2027 will take place on 19–22 August 2027 at the Bacówka nad Wierchomlą. Map pin: [PINEZKA]</p>"
+      },
+      {
+        "pytanie": "How do I buy a ticket?",
+        "odpowiedz": "<p>By clicking the link [LINK] or the “Buy ticket” button on the home page. We sell tickets through the <a href=\"https://ekobilet.pl\">ekobilet.pl</a> portal. If you have technical problems buying a ticket, contact us at <a href=\"mailto:kontakt@grajdolfestiwal.pl\">kontakt@grajdolfestiwal.pl</a>.</p>"
+      },
+      {
+        "pytanie": "When does ticket sales start?",
+        "odpowiedz": "<p>Ticket sales start on 13 December 2026, with a limited batch of “Wyjadacz” festival passes. Further batches will be released roughly every 2 months, or when the previous batch sells out. All of the above applies only to passes for the whole festival. Single-day ticket sales will only start in April.</p>"
+      },
+      {
+        "pytanie": "What types of tickets will there be?",
+        "odpowiedz": "<p>We offer passes for the whole festival and single-day tickets, both also in a children's version. Tickets and passes are sold in batches, and each batch is more expensive than the previous one, so the sooner you buy, the better! Buying tickets on site will only be possible if not all batches sell out.</p><p><strong>Note!</strong> You can also buy a special pass to become a Patron of Grajdół and receive special perks! Find out more by clicking this link: [LINK]</p>"
+      },
+      {
+        "pytanie": "Where will I sleep?",
+        "odpowiedz": "<p>We offer accommodation at the campsite by the Bacówka. The Bacówka itself will be reserved exclusively for the staff and artists performing at the festival. Grajdół is a festival on the meadows below the hut, so prepare for mountain conditions! The campsite is not perfectly flat, and it can get chilly in the evenings. Bring a waterproof tent, a warm sleeping bag, thermal underwear and a waterproof jacket.</p>"
+      },
+      {
+        "pytanie": "What are the sanitary facilities like? Where can I wash and use the toilet?",
+        "odpowiedz": "<p>At the campsite we plan field showers with hot water and a hand-washing station. For the toilet you can use portable toilets. The toilets and showers in the Bacówka WILL NOT be available to participants for technical reasons.</p>"
+      },
+      {
+        "pytanie": "Can I come with children?",
+        "odpowiedz": "<p>Of course! Grajdół is a festival friendly to the youngest! You'll find a family zone and programme items for children. Reduced tickets also apply in the following age categories:</p><ul><li>0–5 years (a symbolic PLN 1, a ticket for statistical purposes)</li><li>5–11 years</li><li>12–17 years</li></ul>"
+      },
+      {
+        "pytanie": "How do I become a volunteer?",
+        "odpowiedz": "<p>We will publish the volunteer application form at the beginning of 2027.</p>",
+        "odpowiedz_pozniej": "<p>You can become a volunteer by filling in this form: [LINK]</p>"
+      },
+      {
+        "pytanie": "I want to perform or lead a workshop. How do I apply?",
+        "odpowiedz": "<p>We will launch the open call form for artists and workshop leaders soon.</p>",
+        "odpowiedz_pozniej": "<p>The open call is on now! To have a chance to present your work at Grajdół, fill in this form: [LINK]</p>"
+      },
+      {
+        "pytanie": "How do I get to Grajdół?",
+        "odpowiedz": "<p>Grajdół takes place at the Bacówka nad Wierchomlą. The exact location is on the map pin [PINEZKA]. It is NOT possible to drive directly to the festival. Grajdół is a festival on top of a mountain that you have to climb up to yourself! You can leave your car [TUTAJ], then [TĘDY] you will reach us on foot, within [CZAS].</p>"
+      },
+      {
+        "pytanie": "What should I bring?",
+        "odpowiedz": "<p>Grajdół is a festival on top of a mountain, so prepare for field conditions! A month before the festival we will publish detailed gear recommendations. A short list of absolute essentials: waterproof jacket, fleece, thermal underwear, waterproof tent, warm sleeping bag, sleeping mat, two pairs of shoes, headlamp, power bank, thermos, hat, sunglasses, sunscreen.</p>"
+      },
+      {
+        "pytanie": "My question isn't here. How can I contact you?",
+        "odpowiedz": "<p>Send an email to <a href=\"mailto:kontakt@grajdolfestiwal.pl\">kontakt@grajdolfestiwal.pl</a>. We'll gladly answer your questions.</p>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "strona": {
+    "tytul": "Галерея – Grajdół Festiwal",
+    "opis": "Фото та aftermovie з п'яти редакцій Grajdółu — від сцени з піддонів у Magórach у 2021 до двох сцен біля Bacówka nad Wierchomlą у 2025.",
+    "tytul_udostepnienia": "Галерея Grajdółu — фото та aftermovie",
+    "opis_udostepnienia": "П'ять редакцій Grajdółu на фото та у відео.",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
+  },
+  "hero": {
+    "nadtytul": "Галерея",
+    "tytul": "так це виглядало",
+    "akapit": "П'ять редакцій на фото та у відео. Обери рік і гортай.",
+    "wideo": "/assets/media/wideo/pas-taniec.mp4",
+    "wideo_telefon": "/assets/media/wideo/pas-taniec-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/kadry/pas-taniec.jpg"
+  },
+  "edycje": [
+    {
+      "rok": "2025",
+      "numer": "",
+      "haslo": "усе найкраще",
+      "kiedy": "",
+      "miejsce": "",
+      "opis": "",
+      "sklad": "",
+      "filmy": [],
+      "zdjecia": [
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/01.webp",
+          "opis": "Музикант у зеленому вбранні співає й грає на гітарі в зеленому світлі"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/02.webp",
+          "opis": "Усміхнені учасники в шапках за столиком увечері"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/03.webp",
+          "opis": "Музикант за клавішами на сцені, прикрашеній кольоровими стрічками"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/04.webp",
+          "opis": "Хоровод танцюючих людей перед дерев'яною сценою"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/05.webp",
+          "opis": "Родина з собакою на лузі, на тлі гори"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/06.webp",
+          "opis": "Дівчата в довгих синіх спідницях танцюють біля лісу"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/07.webp",
+          "opis": "Учасники сидять на траві між наметами"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/08.webp",
+          "opis": "Троє людей на лавці дивляться на гори в тумані"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/09.webp",
+          "opis": "Двоє людей на лузі, на тлі публіка біля лісу"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/10.webp",
+          "opis": "Намети на схилі з видом на гірські хребти"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/11.webp",
+          "opis": "Група друзів у кольорових шапках позує на лузі"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/12.webp",
+          "opis": "Усміхнена людина в помаранчевій шапці біля майстер-класу з рукоділля"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/13.webp",
+          "opis": "Гурт зі скрипками та віолончеллю вклоняється на сцені"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/14.webp",
+          "opis": "Музикант за завісою з намистин грає на сцені"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/15.webp",
+          "opis": "Вокалістка з мікрофоном, чорно-біле фото"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/16.webp",
+          "opis": "Тканина з написом Swada Niczos на сцені"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/17.webp",
+          "opis": "Публіка під сценою в світлі прожекторів"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/18.webp",
+          "opis": "Концерт на сцені з намальованим тлом, силуети публіки"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/19.webp",
+          "opis": "Золота рама на дерев'яних ящиках з видом на гори"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/20.webp",
+          "opis": "Рухові заняття на лузі біля лісу"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/21.webp",
+          "opis": "Різьблена дерев'яна фігура в лісі"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/22.webp",
+          "opis": "Зустріч у колі на лузі в сонячний день"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/23.webp",
+          "opis": "Розмова на сцені, двоє людей у червоних кріслах"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/24.webp",
+          "opis": "Розмова на сцені, поруч із кріслом собака"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/25.webp",
+          "opis": "Майстер-клас: засушені рослини в рамці на столі"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/26.webp",
+          "opis": "Хлопчик на мотузяних гойдалках"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/27.webp",
+          "opis": "Чоловік із довгою косою показує дівчинці плетений кошик"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/28.webp",
+          "opis": "Мала сцена з кольоровими стрічками, розмова в кріслах"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/29.webp",
+          "opis": "Гамак між буками в лісі"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/30.webp",
+          "opis": "Пара в народних строях на лузі, він несе її на спині"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/31.webp",
+          "opis": "Народний танець у колі між наметами"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/32.webp",
+          "opis": "Народний гурт зі скрипками та танцівниці в синіх спідницях"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/33.webp",
+          "opis": "Стенд із футболками та табличкою Grajdół Festiwal"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/34.webp",
+          "opis": "Концерт на дерев'яній сцені вдень"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/35.webp",
+          "opis": "Дівчина у високій траві на заході сонця"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/36.webp",
+          "opis": "Люди на лузі на заході сонця над горами"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/37.webp",
+          "opis": "Скрипаль грає на сцені"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/38.webp",
+          "opis": "Вокаліст у капелюсі та музиканти на сцені з фіолетовим освітленням"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/39.webp",
+          "opis": "Вокалістка у віночку на сцені в червоно-синьому світлі"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/40.webp",
+          "opis": "Музиканти в синіх комбінезонах із друзями"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/41.webp",
+          "opis": "Гурт із вокалісткою на сцені в синьому світлі"
+        }
+      ]
+    },
+    {
+      "rok": "2024",
+      "numer": "",
+      "haslo": "веселіше разом",
+      "kiedy": "",
+      "miejsce": "",
+      "opis": "",
+      "sklad": "",
+      "filmy": [
+        {
+          "tytul": "Grajdół Festiwal 2024: Raźniej (Веселіше разом) – aftermovie",
+          "link": "https://www.youtube.com/watch?v=ITlfg840Ejc"
+        }
+      ],
+      "zdjecia": []
+    },
+    {
+      "rok": "2023",
+      "numer": "",
+      "haslo": "",
+      "kiedy": "",
+      "miejsce": "",
+      "opis": "",
+      "sklad": "",
+      "filmy": [],
+      "zdjecia": []
+    },
+    {
+      "rok": "2022",
+      "numer": "",
+      "haslo": "",
+      "kiedy": "",
+      "miejsce": "",
+      "opis": "",
+      "sklad": "",
+      "filmy": [
+        {
+          "tytul": "Grajdół Festiwal 2022 – Найдикіший фестиваль Польщі",
+          "link": "https://www.youtube.com/watch?v=w1RJjX1A3oY"
+        }
+      ],
+      "zdjecia": []
+    },
+    {
+      "rok": "2021",
+      "numer": "",
+      "haslo": "",
+      "kiedy": "",
+      "miejsce": "",
+      "opis": "",
+      "sklad": "",
+      "filmy": [],
+      "zdjecia": []
+    }
+  ]
+}

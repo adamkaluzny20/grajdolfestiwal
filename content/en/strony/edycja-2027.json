@@ -1,0 +1,68 @@
+{
+  "strona": {
+    "tytul": "2027 edition – Grajdół Festival",
+    "opis": "Grajdół 2027: 19–22 August, Bacówka nad Wierchomlą. PLACEHOLDER: Dates, venue, idea, programme and tickets of the festival's sixth edition.",
+    "tytul_udostepnienia": "Grajdół 2027 – 19–22 August, Bacówka nad Wierchomlą",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
+  },
+  "hero": {
+    "nadtytul": "Sixth edition",
+    "tytul": "Grajdół 2027",
+    "akapit": "19–22 August 2027 · Bacówka nad Wierchomlą, Beskid Sądecki. We're back after a break – where we always are.",
+    "wideo": "/assets/media/wideo/edycja.mp4",
+    "wideo_telefon": "/assets/media/wideo/edycja-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/2025-noc-scena.jpg"
+  },
+  "kiedy_gdzie": {
+    "nadtytul": "How, where, when?",
+    "tytul": "See you on the mountain!",
+    "tresc": "<p><strong>When:</strong> 19–22 August 2027. </p><p><strong>Where:</strong> Bacówka nad Wierchomlą in the Beskid Sądecki range, the most beautiful mountain hut in the Beskids. The exact address is: Wierchomla Mała 50, 33-350 Wierchomla Mała.</p><p><strong>Accommodation:</strong> You can stay in your own tent next to the Bacówka. The festival pass price includes a place at the campsite. </p><p><strong>Getting there:</strong> Near the Wierchomla Ski &amp; Spa Resort hotel there is a car park where you can leave your car. Grajdół is a festival on top of a mountain - so you have to hike up the trail to the Bacówka on your own two feet. We will publish travel details and a site map soon.</p>",
+    "zdjecie": "/assets/media/zdjecia/hero-laka.webp"
+  },
+  "idea": {
+    "nadtytul": "Our idea and approach",
+    "tytul": "Why does the world need festivals?",
+    "lead": "PLACEHOLDER: Because they are among the last spaces where people from different bubbles can meet, talk and see the world from a slightly different perspective, away from the daily rush.",
+    "tresc": "<p>PLACEHOLDER: That is what we want to be for you – a space for good encounters, with culture and nature in the background. Grajdół is the only event of its kind in Poland that combines independent culture, art inspired by tradition, the outdoors and social sensitivity.</p><p>What to expect? Watching sunsets together. Long conversations around campfires. Meetings with inspiring guests you can talk with until dark. And roots music that makes your body sway by itself. There will also be room for serious conversations about social issues, and above all time to stop and rest.</p>",
+    "karta": {
+      "tytul": "musical diversity",
+      "opis": "We build the programme around music inspired by tradition, but this time we open up more widely to its interpretations and geographical directions."
+    },
+    "karta_2": {
+      "tytul": "interdisciplinarity",
+      "opis": "Music, literature, workshops and meetings – all with the rustle of a Carpathian forest in the background."
+    },
+    "karta_3": {
+      "tytul": "grassroots spirit",
+      "opis": "We are an initiative of a group of friends. We make the festival from the ground up, after hours."
+    },
+    "karta_4": {
+      "tytul": "co-creation",
+      "opis": "Our formula is completely open – we invite you to co-create the programme, stalls, exhibitions and organisational backstage. Get in touch to find out more!"
+    }
+  },
+  "program": {
+    "nadtytul": "Programme",
+    "tytul": "The programme is being put together...",
+    "lead": "Week by week we will share more information and programme ideas – ours and yours.",
+    "karta": {
+      "tytul": "music",
+      "opis": "Concerts on two stages, the Main Stage and the Forest Stage. The first one is the  We will announce the line-up after the music call."
+    },
+    "karta_2": {
+      "tytul": "workshops",
+      "opis": "Movement, crafts, singing and more. We will choose the hosts in an open call. We invite you to apply!"
+    },
+    "karta_3": {
+      "tytul": "meetings",
+      "opis": "Conversations with guests, talks and inspiring discussions until dusk."
+    },
+    "przycisk": {
+      "tekst": "Apply for the programme",
+      "link": "dzialaj-z-nami.html#wspoltworcy"
+    }
+  },
+  "bilety": {
+    "nadtytul": "Tickets"
+  }
+}

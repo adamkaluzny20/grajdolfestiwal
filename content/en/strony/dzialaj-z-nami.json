@@ -1,0 +1,91 @@
+{
+  "strona": {
+    "tytul": "Get involved – Grajdół Festival",
+    "opis": "How you can help create Grajdół: volunteering, calls for artists and workshop leaders, collaboration for companies and institutions, donations and in-kind help.",
+    "tytul_udostepnienia": "Get involved – Grajdół",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
+  },
+  "hero": {
+    "nadtytul": "Get involved",
+    "tytul": "grajdół is an open initiative",
+    "akapit": "Grajdół can't happen without the magic ingredient “X” – that is, you. <span data-makieta=\"tekst\">See how you can help create it with us.</span>",
+    "wideo": "/assets/media/wideo/dzialaj.mp4",
+    "wideo_telefon": "/assets/media/wideo/dzialaj-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/2023-warsztat.jpg"
+  },
+  "praca": {
+    "nadtytul": "What our work looks like",
+    "tytul": "all year round, after hours",
+    "tresc": "\n      <p data-makieta=\"tekst\">We make Grajdół as volunteers, alongside our jobs and studies. Preparations start in summer, a year before the festival: schedule, team meetings, the crew's autumn get-together, budget, calls. In spring orders and projects, in summer building the stages, and after the festival – dismantling and settling accounts.</p>\n      <h3>why we need support</h3>\n      <p data-makieta=\"parafraza\">We want Grajdół to be affordable, to pay artists fairly, to keep its intimate atmosphere, to be safe and to stay in the place we've grown attached to. All our calculations lead to one conclusion: an event like this can't pay for itself through tickets alone. For the first editions we put in money from our own student pockets.</p>\n      <p data-makieta=\"parafraza\">That's why we stand on many “legs”: grants, partner collaboration, sales at the festival – and above all a community that sees value in it.</p>\n    "
+  },
+  "wolontariat": {
+    "nadtytul": "Volunteering",
+    "tytul": "join the crew",
+    "lead": "Many people have already written to us – thank you! We're starting volunteer recruitment for Grajdół 2027 from the new year.",
+    "karta": {
+      "tytul": "regular volunteering",
+      "opis": "You join the crew for longer and take care of a piece of one of the areas: programme, stalls, construction, set design, merch or volunteering.",
+      "etykieta": "sign-ups from the new year"
+    },
+    "karta_2": {
+      "tytul": "event volunteering",
+      "opis": "You help at the festival itself or at one of our events during the year. Volunteers get free entry to the festival.",
+      "etykieta": "sign-ups from the new year"
+    },
+    "przycisk": "Let me know when sign-ups open"
+  },
+  "wspoltworcy": {
+    "nadtytul": "Calls for contributors",
+    "tytul": "play, lead, exhibit",
+    "lead": "Step by step we will invite you to co-create further areas of the festival. We will publish the first calls at the turn of November and December, starting with the music one.",
+    "karta": {
+      "tytul": "music",
+      "opis": "For bands playing music inspired by tradition – from Poland and abroad.",
+      "etykieta": "first call"
+    },
+    "karta_2": {
+      "tytul": "workshops and meetings",
+      "opis": "For people who want to lead a workshop, a talk or a conversation.",
+      "etykieta": "coming soon"
+    },
+    "karta_3": {
+      "tytul": "art and exhibitions",
+      "opis": "For artists who want to show their work at the festival.",
+      "etykieta": "coming soon"
+    },
+    "karta_4": {
+      "tytul": "stalls",
+      "opis": "For craftspeople and food and drink vendors.",
+      "etykieta": "coming soon"
+    }
+  },
+  "wspolpraca": {
+    "nadtytul": "Collaboration",
+    "tytul": "let's do something together",
+    "lead": "We invite you to jointly create a polarisation-free space where people curious about the world and about each other can meet. Do you represent a company, an institution or an NGO? Do you have an idea of what we could do together? Write to us.",
+    "przycisk": {
+      "tekst": "kontakt@grajdolfestiwal.pl",
+      "link": "mailto:kontakt@grajdolfestiwal.pl?subject=Wsp%C3%B3%C5%82praca%20z%20Grajdo%C5%82em"
+    }
+  },
+  "wesprzyj": {
+    "nadtytul": "Support us",
+    "tytul": "how you can help",
+    "karta": {
+      "tytul": "financially",
+      "opis": "If you believe in what we do, we'll be grateful for every contribution to our crowdfunding page.",
+      "przycisk": {
+        "tekst": "Support us on the crowdfunding page",
+        "link": "https://zrzutka.pl/g6cu2c"
+      }
+    },
+    "karta_2": {
+      "tytul": "with your time",
+      "opis": "Join the crew as a volunteer – regular or for a single event."
+    },
+    "karta_3": {
+      "tytul": "in kind",
+      "opis": "Pallets, hay, tools, transport? Write to us about what you can offer."
+    }
+  }
+}

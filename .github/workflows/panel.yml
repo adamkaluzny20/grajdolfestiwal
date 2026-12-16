@@ -13,6 +13,9 @@ on:
       - 'tools/build-aktualnosci.mjs'
       - 'tools/build-galeria.mjs'
       - 'tools/obrazy.mjs'
+      - 'tools/jezyki.mjs'
+      - 'tools/dostepnosc.mjs'
+      - 'tools/sync-partials.mjs'
   workflow_dispatch:
 
 permissions:

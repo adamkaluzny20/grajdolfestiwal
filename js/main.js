@@ -1,5 +1,14 @@
 // Grajdół 2027 – drobne skrypty strony. Bez bibliotek; strona działa też bez JS.
 
+// Napisy w języku strony (pl / en / uk – atrybut lang na <html>).
+var GD_JEZYK = (document.documentElement.lang || 'pl').slice(0, 2);
+var GD_TT = {
+  pl: { email: 'Wpisz poprawny adres e-mail.', atrapa: 'Newsletter rusza już niedługo – zapisy jeszcze nie działają, Twój adres nigdzie nie trafił. Do tego czasu zajrzyj na nasz Instagram.', zapis: 'Zapisuję…', dzieki: 'Dzięki! Sprawdź skrzynkę i potwierdź zapis.', blad: 'Nie udało się zapisać. Spróbuj za chwilę albo napisz do nas.' },
+  en: { email: 'Please enter a valid e-mail address.', atrapa: 'Our newsletter is launching soon – sign-ups are not open yet and your address was not sent anywhere. Until then, follow us on Instagram.', zapis: 'Signing you up…', dzieki: 'Thanks! Check your inbox and confirm your subscription.', blad: 'Something went wrong. Try again in a moment or write to us.' },
+  uk: { email: 'Введи правильну адресу e-mail.', atrapa: 'Розсилка стартує незабаром – підписка ще не працює, твою адресу нікуди не надіслано. А поки зазирни в наш Instagram.', zapis: 'Підписую…', dzieki: 'Дякуємо! Перевір пошту й підтвердь підписку.', blad: 'Не вдалося підписатися. Спробуй трохи згодом або напиши нам.' },
+};
+var GD_T = GD_TT[GD_JEZYK] || GD_TT.pl;
+
 // Tła wideo: na telefonie pionowa wersja (data-src-m), na komputerze pozioma (data-src).
 // Przy ograniczonym ruchu i oszczędzaniu danych zostaje sam kadr (poster).
 (function () {
@@ -7,7 +16,8 @@
   if (!vids.length) return;
   var spokoj = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var oszczedny = navigator.connection && navigator.connection.saveData;
-  if (spokoj || oszczedny) return;
+  // „Zatrzymaj ruch” w menu dostępności (klasa dost-ruch na <html>) – też tylko kadr
+  if (spokoj || oszczedny || document.documentElement.classList.contains("dost-ruch")) return;
   var telefon = window.matchMedia("(max-width: 720px)").matches;
   vids.forEach(function (v) {
     var src = (telefon && v.getAttribute("data-src-m")) || v.getAttribute("data-src");
@@ -59,24 +69,24 @@
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!pole.checkValidity()) { info.textContent = 'Wpisz poprawny adres e-mail.'; pole.focus(); return; }
+    if (!pole.checkValidity()) { info.textContent = GD_T.email; pole.focus(); return; }
     if (atrapa) {
       form.reset();
-      info.textContent = 'Newsletter rusza już niedługo – zapisy jeszcze nie działają, Twój adres nigdzie nie trafił. Do tego czasu zajrzyj na nasz Instagram.';
+      info.textContent = GD_T.atrapa;
       return;
     }
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
-    info.textContent = 'Zapisuję…';
+    info.textContent = GD_T.zapis;
     try {
       const r = await fetch(akcja, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || d.success === false) throw new Error();
       zapamietaj({ zapisany: true });
       form.reset();
-      info.textContent = 'Dzięki! Sprawdź skrzynkę i potwierdź zapis.';
+      info.textContent = GD_T.dzieki;
     } catch (err) {
-      info.textContent = 'Nie udało się zapisać. Spróbuj za chwilę albo napisz do nas.';
+      info.textContent = GD_T.blad;
     } finally {
       btn.disabled = false;
     }

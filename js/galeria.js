@@ -14,7 +14,7 @@
     pasek = document.createElement("div");
     pasek.className = "gd-edycje-pasek";
     var kopia = nav.cloneNode(true);
-    kopia.setAttribute("aria-label", "Wybierz edycję – pasek u góry");
+    kopia.setAttribute("aria-label", ({ en: "Choose an edition – top bar", uk: "Обери випуск – панель угорі" })[(document.documentElement.lang || "pl").slice(0, 2)] || "Wybierz edycję – pasek u góry");
     pasek.appendChild(kopia);
     document.body.appendChild(pasek);
     var obserwator = null;

@@ -1,0 +1,249 @@
+{
+  "strona": {
+    "tytul": "Gallery – Grajdół Festival",
+    "opis": "Photos and aftermovies from five editions of Grajdół – from the pallet stage in Magóry in 2021 to two stages at the Bacówka nad Wierchomlą in 2025.",
+    "tytul_udostepnienia": "Grajdół gallery – photos and aftermovies",
+    "opis_udostepnienia": "Five editions of Grajdół in photos and videos.",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
+  },
+  "hero": {
+    "nadtytul": "Gallery",
+    "tytul": "how it looked",
+    "akapit": "Five editions in photos and videos. Pick a year and scroll.",
+    "wideo": "/assets/media/wideo/pas-taniec.mp4",
+    "wideo_telefon": "/assets/media/wideo/pas-taniec-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/kadry/pas-taniec.jpg"
+  },
+  "edycje": [
+    {
+      "rok": "2025",
+      "numer": "",
+      "haslo": "the best of everything",
+      "kiedy": "",
+      "miejsce": "",
+      "opis": "",
+      "sklad": "",
+      "filmy": [],
+      "zdjecia": [
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/01.webp",
+          "opis": "A musician in a green outfit sings and plays guitar in green light"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/02.webp",
+          "opis": "Smiling participants in hats at a table in the evening"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/03.webp",
+          "opis": "A musician at the keyboard on a stage hung with colourful ribbons"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/04.webp",
+          "opis": "A procession of dancing people in front of a wooden stage"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/05.webp",
+          "opis": "A family with a dog on a meadow, mountains in the background"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/06.webp",
+          "opis": "Girls in long blue skirts dance by the forest"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/07.webp",
+          "opis": "Participants sitting on the grass between tents"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/08.webp",
+          "opis": "Three people on a bench look at misty mountains"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/09.webp",
+          "opis": "Two people on a meadow, an audience by the forest in the background"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/10.webp",
+          "opis": "Tents on a slope with a view of mountain ranges"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/11.webp",
+          "opis": "A group of friends in colourful hats poses on a meadow"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/12.webp",
+          "opis": "A smiling person in an orange hat at a crafts workshop"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/13.webp",
+          "opis": "A band with violins and a cello takes a bow on stage"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/14.webp",
+          "opis": "A musician in a bead veil plays on stage"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/15.webp",
+          "opis": "A female singer with a microphone, black-and-white photo"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/16.webp",
+          "opis": "A fabric banner reading Swada Niczos on stage"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/17.webp",
+          "opis": "The audience in front of the stage in the spotlights"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/18.webp",
+          "opis": "A concert on a stage with a painted backdrop, silhouettes of the audience"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/19.webp",
+          "opis": "A golden frame on wooden crates with a view of the mountains"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/20.webp",
+          "opis": "A movement class on a meadow by the forest"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/21.webp",
+          "opis": "A carved wooden figure in the forest"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/22.webp",
+          "opis": "A circle meeting on a meadow on a sunny day"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/23.webp",
+          "opis": "A conversation on stage, two people in red armchairs"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/24.webp",
+          "opis": "A conversation on stage, a dog next to the armchair"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/25.webp",
+          "opis": "Workshop: dried plants in a frame on a table"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/26.webp",
+          "opis": "A boy on a rope swing"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/27.webp",
+          "opis": "A man with a long braid shows a little girl a woven basket"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/28.webp",
+          "opis": "A small stage with colourful ribbons, a conversation in armchairs"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/29.webp",
+          "opis": "A hammock between beech trees in the forest"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/30.webp",
+          "opis": "A couple in folk costumes on a meadow, he carries her on his back"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/31.webp",
+          "opis": "A folk dance in a circle between tents"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/32.webp",
+          "opis": "A folk band with violins and dancers in blue skirts"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/33.webp",
+          "opis": "A stall with T-shirts and a Grajdół Festival sign"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/34.webp",
+          "opis": "A concert on a wooden stage in daylight"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/35.webp",
+          "opis": "A girl in tall grass at sunset"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/36.webp",
+          "opis": "People on a meadow at sunset above the mountains"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/37.webp",
+          "opis": "A violinist plays on stage"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/38.webp",
+          "opis": "A singer in a hat and musicians on a purple-lit stage"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/39.webp",
+          "opis": "A female singer in a flower wreath on a stage in red and blue light"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/40.webp",
+          "opis": "Musicians in blue overalls with friends"
+        },
+        {
+          "zdjecie": "/assets/media/zdjecia/galeria/2025/41.webp",
+          "opis": "A band with a female singer on a stage in blue light"
+        }
+      ]
+    },
+    {
+      "rok": "2024",
+      "numer": "",
+      "haslo": "stronger together",
+      "kiedy": "",
+      "miejsce": "",
+      "opis": "",
+      "sklad": "",
+      "filmy": [
+        {
+          "tytul": "Grajdół Festival 2024: Raźniej – aftermovie",
+          "link": "https://www.youtube.com/watch?v=ITlfg840Ejc"
+        }
+      ],
+      "zdjecia": []
+    },
+    {
+      "rok": "2023",
+      "numer": "",
+      "haslo": "",
+      "kiedy": "",
+      "miejsce": "",
+      "opis": "",
+      "sklad": "",
+      "filmy": [],
+      "zdjecia": []
+    },
+    {
+      "rok": "2022",
+      "numer": "",
+      "haslo": "",
+      "kiedy": "",
+      "miejsce": "",
+      "opis": "",
+      "sklad": "",
+      "filmy": [
+        {
+          "tytul": "Grajdół Festival 2022 – The Wildest Festival in Poland",
+          "link": "https://www.youtube.com/watch?v=w1RJjX1A3oY"
+        }
+      ],
+      "zdjecia": []
+    },
+    {
+      "rok": "2021",
+      "numer": "",
+      "haslo": "",
+      "kiedy": "",
+      "miejsce": "",
+      "opis": "",
+      "sklad": "",
+      "filmy": [],
+      "zdjecia": []
+    }
+  ]
+}

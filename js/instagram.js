@@ -22,7 +22,8 @@
     a.href = p.permalink;
     a.target = '_blank';
     a.rel = 'noopener';
-    a.setAttribute('aria-label', (opis ? skroc(opis, 120) : 'Post na Instagramie') + ' (otwiera Instagram)');
+    var L = ({ en: ['Instagram post', ' (opens Instagram)'], uk: ['Допис в Instagram', ' (відкриває Instagram)'] })[(document.documentElement.lang || 'pl').slice(0, 2)] || ['Post na Instagramie', ' (otwiera Instagram)'];
+    a.setAttribute('aria-label', (opis ? skroc(opis, 120) : L[0]) + L[1]);
     const img = document.createElement('img');
     img.src = zdj;
     img.alt = '';

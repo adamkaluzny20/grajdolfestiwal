@@ -1,0 +1,167 @@
+{
+  "strona": {
+    "tytul": "Grajdół Festiwal 2027 – 19–22 серпня, Bacówka nad Wierchomlą",
+    "opis": "Grajdół Festiwal 2027 | 19–22 серпня, Bacówka nad Wierchomlą. Гірське свято пригод, мистецтва та суспільної залученості в Бескиді Сондецькому з видом на Татри. Музика, натхненна традицією, майстер-класи та зустрічі. Організатор: Фонд KarpatArt.",
+    "tytul_udostepnienia": "Grajdół Festiwal 2027 | 19–22 серпня, Bacówka nad Wierchomlą",
+    "opis_udostepnienia": "19–22 серпня 2027 · Bacówka nad Wierchomlą · Гірське свято пригод, мистецтва та суспільної залученості.",
+    "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
+  },
+  "hero": {
+    "haslo": "Гірське свято пригод, мистецтва та суспільної залученості",
+    "przycisk": {
+      "tekst": "Що таке Grajdół?",
+      "link": "o-festiwalu.html"
+    },
+    "wideo": "/assets/media/wideo/aftermovie-2024.mp4",
+    "wideo_telefon": "/assets/media/wideo/aftermovie-2024-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/kadry/aftermovie-2024.jpg"
+  },
+  "about": {
+    "nadtytul": "Про фестиваль",
+    "tytul": "Що таке grajdół?",
+    "lead": "Простір добрих зустрічей, із культурою та природою на тлі. Три дні музики, майстер-класів і надихаючих зустрічей у Бескиді Сондецькому, з видом на Татри.",
+    "akapit": "Grajdół поєднує незалежну культуру, мистецтво, натхненне традицією, outdoor і соціальну активізацію. Усе почалося під час пандемії зі сцени з піддонів, кількох дружніх гуртів і вогнища. П'ять редакцій потому (2021–2025) ми й досі робимо його знизу вгору — разом із людьми, які на нього приїжджають.",
+    "akapit_2": "<p><a class=\"gd-link\" href=\"o-festiwalu.html\">Дізнайся, звідки ми взялися і навіщо це робимо</a></p>",
+    "zdjecie": "/assets/media/zdjecia/2023-warsztat.jpg"
+  },
+  "y27": {
+    "nadtytul": "Редакція 2027",
+    "tytul": "Grajdół у 2027 році — це:",
+    "karta": {
+      "tytul": "нова дата!",
+      "opis": "Зустрічаємося 19–22 серпня 2027, а не в червні, як досі."
+    },
+    "karta_2": {
+      "tytul": "Музична різноманітність",
+      "opis": "Програму будуємо навколо музики, натхненної традицією, але цього разу ширше відкриваємося до її інтерпретацій і географічних напрямів."
+    },
+    "karta_3": {
+      "tytul": "міждисциплінарність",
+      "opis": "Не лише музика й література смакують під шум бескидського лісу. Займаєшся візуальним мистецтвом? Проводиш рухові заняття? Напиши нам!"
+    },
+    "karta_4": {
+      "tytul": "Робота знизу вгору та співтворення",
+      "opis": "Ми — ініціатива групи друзів, а наша формула відкрита для всіх, хто хоче творити її разом із нами."
+    },
+    "przycisk": {
+      "tekst": "Усе про редакцію 2027",
+      "link": "edycja-2027.html"
+    }
+  },
+  "cal": {
+    "nadtytul": "Календар",
+    "tytul": "Що попереду?",
+    "lead": "Grajdół — це не лише фестиваль, а цілий рік діяльності. Ми організовуємо Grajdołki (одноденну, стислу міні-форму фестивалю), а також майстер-класи та інтеграційні виїзди.",
+    "sezon": "Сезон 2026/27",
+    "kalendarium": [
+      {
+        "data": "13 грудня, 20:00",
+        "status": "nadchodzace",
+        "tytul": "старт продажу квитків",
+        "opis": "Квиток WYJADACZ 367 зл до 18 грудня і квиток ŚLEPOWRON 420 зл до 31 січня.",
+        "link": "bilety"
+      },
+      {
+        "data": "19 грудня, Краків",
+        "status": "nadchodzace",
+        "tytul": "грайдолівська вігілія і різдвяний grajdołek",
+        "opis": "Від 12:00 у ŻyWej Pracowni (вхід вільний), увечері концерти в Клубі RE.",
+        "link": "https://linktr.ee/grajdol.karpatart"
+      },
+      {
+        "data": "20 грудня, 13:00–16:00, Краків",
+        "status": "nadchodzace",
+        "tytul": "різдвяна зустріч друзів grajdółu",
+        "opis": "Поговоримо про те, що команда робила під час фестивальної дрімоти, і про наші плани на наступний рік.",
+        "link": "https://linktr.ee/grajdol.karpatart"
+      },
+      {
+        "data": "кінець грудня",
+        "status": "nadchodzace",
+        "tytul": "старт наборів / open call",
+        "opis": "Більше інформації незабаром."
+      }
+    ]
+  },
+  "past": {
+    "nadtytul": "Попередні редакції",
+    "tytul": "так це було",
+    "lead": "Останній Grajdół відбувся в червні 2025 біля Bacówka nad Wierchomlą.",
+    "pozycja": {
+      "nazwa": "редакцій позаду",
+      "wartosc": "5"
+    },
+    "pozycja_2": {
+      "nazwa": "людей на горі у 2025",
+      "wartosc": "600+"
+    },
+    "pozycja_3": {
+      "nazwa": "гуртів на двох сценах у 2025",
+      "wartosc": "16"
+    },
+    "przycisk": {
+      "tekst": "Галерея: фото та aftermovie",
+      "link": "galeria.html"
+    },
+    "zdjecia": [
+      {
+        "zdjecie": "/assets/media/zdjecia/hero-laka.webp",
+        "opis": "Релаксація на лузі під час майстер-класу"
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/warsztaty-ruchu.webp",
+        "opis": "Майстер-клас з руху під навісом"
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/2023-taniec.jpg",
+        "opis": "Танець у лісі на Grajdół 2023"
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/2025-noc-bebny.jpg",
+        "opis": "Барабанщик в ультрафіолетовому світлі, Grajdół 2025"
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/2023-spotkanie.jpg",
+        "opis": "Зустріч під наметом біля хатинки, Grajdół 2023"
+      }
+    ]
+  },
+  "insta": {
+    "nadtytul": "Instagram",
+    "tytul": "із життя grajdółu",
+    "lead": "Фото, анонси та лаштунки — просто з нашого профілю.",
+    "feed_id": "",
+    "przycisk": {
+      "tekst": "Стеж за @grajdol_festiwal",
+      "link": "https://www.instagram.com/grajdol_festiwal/"
+    }
+  },
+  "na_biezaco": {
+    "tytul": "будь у курсі",
+    "akapit": "Квитки, line-up, набори та події — усе оголошуємо спершу на наших каналах.",
+    "przycisk_2": {
+      "tekst": "Instagram",
+      "link": "https://www.instagram.com/grajdol_festiwal/"
+    },
+    "przycisk_3": {
+      "tekst": "Facebook",
+      "link": "https://www.facebook.com/grajdolfestiwal"
+    },
+    "przycisk_4": {
+      "tekst": "Linktree",
+      "link": "https://linktr.ee/grajdol.karpatart"
+    },
+    "tytul_2": "контакт",
+    "pozycja": {
+      "nazwa": "З питань фестивалю:",
+      "wartosc": "<a class=\"gd-link\" href=\"mailto:kontakt@grajdolfestiwal.pl\">kontakt@grajdolfestiwal.pl</a>"
+    },
+    "pozycja_2": {
+      "nazwa": "З питань інших заходів Фонду:",
+      "wartosc": "<a class=\"gd-link\" href=\"mailto:fundacja@karpatart.org\">fundacja@karpatart.org</a>"
+    },
+    "wideo": "/assets/media/wideo/pas-taniec.mp4",
+    "wideo_telefon": "/assets/media/wideo/pas-taniec-m.mp4",
+    "wideo_kadr": "/assets/media/zdjecia/kadry/pas-taniec.jpg"
+  }
+}

@@ -42,7 +42,7 @@ BRAKUJE.md             lista brakujących grafik i treści
 
 ## Zmiana menu albo stopki
 
-Edytuj `partials/header.html` lub `partials/footer.html`, a potem:
+Edytuj `partials/header.html` lub `partials/footer.html` (wersje EN i UK: `partials/en/…`, `partials/uk/…`), a potem:
 
 ```
 node tools/sync-partials.mjs
@@ -51,6 +51,19 @@ node tools/sync-partials.mjs
 Skrypt wstawia je do każdej podstrony między znaczniki `<!-- @header -->` / `<!-- @footer -->` i podświetla bieżącą zakładkę. Strony zostają zwykłymi plikami HTML – na hostingu nic się nie buduje.
 
 Nowa podstrona: skopiuj dowolną istniejącą, zmień treść w `<main>`, dodaj link w `partials/header.html` i uruchom skrypt.
+
+## Wersje językowe (PL / EN / UK)
+
+- Strony: `*.html` (PL, w głównym folderze), `en/*.html`, `uk/*.html`. Zdjęcia, CSS i JS są wspólne (strony EN/UK sięgają do nich przez `../`).
+- Treści: `content/…` (PL), `content/en/…`, `content/uk/…` – w panelu każda wersja ma osobne wpisy: „Strony (EN)”, „Aktualności (УКР)” itd. Zmiana w jednym języku nie zmienia pozostałych.
+- Bilety: stan sprzedaży, link do ekobiletu i zasłona są wspólne (`content/bilety.json`); nazwy, opisy i data startu – osobno w `content/en|uk/bilety.json`.
+- Napisy wstawiane przez skrypty (daty, „Czytaj”, etykiety galerii): `tools/jezyki.mjs` (`NAPISY`) i początek plików `js/*.js`.
+- Przełącznik języka, menu dostępności i znaczniki `hreflang` wstawia `tools/sync-partials.mjs` – nie edytuj ich ręcznie w stronach.
+- Nowa podstrona: dodaj ją w każdym języku (`x.html`, `en/x.html`, `uk/x.html`) i `content/<język>/strony/x.json`.
+
+## Dostępność (WCAG)
+
+Przycisk z ludzikiem w nagłówku otwiera menu ułatwień: wielkość tekstu (do 150%), wysoki kontrast (jasny / ciemny), czytelna czcionka, większe odstępy, podkreślone linki, zatrzymanie ruchu. Ustawienia zapamiętuje przeglądarka. Kod: `tools/dostepnosc.mjs` (HTML), `js/dostepnosc.js`, `css/style.css` (sekcja „Menu dostępności”). Każde zdjęcie z panelu ma pole na opis alternatywny – wypełniaj je w każdym języku.
 
 ## Podgląd lokalny
 

@@ -9,6 +9,10 @@ import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { obraz, sprzataj, sciezka } from './obrazy.mjs';
+import { JEZYKI, AKTYWNE, NAPISY, katalogStron, czyStrona, sciezkiDlaJezyka } from './jezyki.mjs';
+
+// bieżący język (pętla na dole): napisy wstawiane przez szablony list
+let T = NAPISY.pl;
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -64,8 +68,8 @@ const LISTY = {
     // link „bilety” = przycisk „Kup bilet” do ekobiletu (adres wstawia bilety() niżej)
     const klasa = `gd-btn ${st === 'zakonczone' ? 'gd-btn-secondary' : 'gd-btn-primary'} gd-btn-maly`;
     const cta = !e.link ? ''
-      : e.link.trim() === 'bilety' ? `<a class="${klasa}" href="#" data-sprzedaz-przycisk>Kup bilet</a>`
-      : `<a class="${klasa}" href="${escAttr(e.link)}">Zobacz <span aria-hidden="true">→</span></a>`;
+      : e.link.trim() === 'bilety' ? `<a class="${klasa}" href="#" data-sprzedaz-przycisk>${T.kupBilet}</a>`
+      : `<a class="${klasa}" href="${escAttr(e.link)}">${T.zobacz} <span aria-hidden="true">→</span></a>`;
     return `${i}<li class="gd-wyd is-${st}">
 ${i}  <div class="gd-wyd-top">
 ${i}    <p class="gd-wyd-data">${esc(e.data)}</p>
@@ -91,7 +95,7 @@ function blok(v) {
 let odlozone = [];
 function wypelnij(html, dane, strona) {
   // od końca, żeby pozycje się nie przesuwały
-  const miejsca = [...html.matchAll(/<[a-zA-Z0-9]+\s[^>]*?\sdata-cms(-lista)?="([^"]+)"[^>]*>/g)].reverse();
+  const miejsca = [...html.matchAll(/<[a-zA-Z0-9]+(?:\s[^>]*?)?\sdata-cms(-lista)?="([^"]+)"[^>]*>/g)].reverse();
   for (const m of miejsca) {
     const [otwarcie, lista, klucz] = m;
     const v = get(dane, klucz);
@@ -133,7 +137,7 @@ function wypelnij(html, dane, strona) {
 // <div data-cms-lista="sekcja.zdjecia"> → lista zdjęć (szablon „zdjecia” niżej).
 const wym = (v) => (v && v.w ? ` width="${v.w}" height="${v.h}"` : '');
 async function media(html, dane, strona) {
-  const zdj = [...html.matchAll(/<[a-zA-Z0-9]+\s[^>]*?\sdata-cms-zdjecie="([^"]+)"[^>]*>/g)].reverse();
+  const zdj = [...html.matchAll(/<[a-zA-Z0-9]+(?:\s[^>]*?)?\sdata-cms-zdjecie="([^"]+)"[^>]*>/g)].reverse();
   for (const m of zdj) {
     const [otwarcie, klucz] = m;
     const v = get(dane, klucz);
@@ -192,30 +196,38 @@ async function listaZdjec(items, i) {
 }
 
 // --- bilety --------------------------------------------------------------------------
+// content/bilety.json – ustawienia sprzedaży (stan, link, zasłona) wspólne dla wszystkich języków
+// oraz polskie teksty biletów; content/<język>/bilety.json – teksty biletów i data startu w danym języku.
 async function bilety() {
   let B;
   try { B = JSON.parse(await readFile(join(root, 'content/bilety.json'), 'utf8'), bezCR); } catch { return; }
   const J = (s) => JSON.stringify(s ?? '');
-  const lista = (B.bilety || []).map((b) => `    { nazwa: ${J(b.nazwa)}, opis: ${J(b.opis)}, cena: ${J(b.cena)}, link: ${J(b.link)}, widoczny: ${b.widoczny !== false}${b.makieta ? `, makieta: ${J(b.makieta)}` : ''} },`).join('\n');
+  const wJezyku = {};
+  for (const j of JEZYKI) {
+    let D = B;
+    if (j.kod !== 'pl') { try { D = JSON.parse(await readFile(join(root, j.tresci, 'bilety.json'), 'utf8'), bezCR); } catch { D = B; } }
+    wJezyku[j.kod] = { dataStartu: D.dataStartu ?? B.dataStartu, bilety: D.bilety || B.bilety || [] };
+  }
+  const lista = (L) => L.map((b) => `      { nazwa: ${J(b.nazwa)}, opis: ${J(b.opis)}, cena: ${J(b.cena)}, link: ${J(b.link)}, widoczny: ${b.widoczny !== false}${b.makieta ? `, makieta: ${J(b.makieta)}` : ''} },`).join('\n');
   const konfig = `window.GRAJDOL_SPRZEDAZ = {
-  // Ten blok nadpisuje tools/build-tresci.mjs danymi z content/bilety.json (panel: „Bilety i sprzedaż”).
+  // Ten blok nadpisuje tools/build-tresci.mjs danymi z content/bilety.json i content/<język>/bilety.json (panel: „Bilety i sprzedaż”).
   // 'wkrotce'   – sprzedaż jeszcze nie ruszyła, bez daty
-  // 'zapowiedz' – znamy datę startu (wpisz ją niżej w dataStartu)
+  // 'zapowiedz' – znamy datę startu (dataStartu – osobno w każdym języku)
   // 'trwa'      – sprzedaż ruszyła: przyciski prowadzą do ekobiletu
   stan: ${J(B.stan || 'wkrotce')},
 
   // np. '13 grudnia' – pokazywane w stanie 'zapowiedz'
-  dataStartu: ${J(B.dataStartu)},
+  dataStartu: { ${JEZYKI.map((j) => `${j.kod}: ${J(wJezyku[j.kod].dataStartu)}`).join(', ')} },
 
   // Link do wydarzenia „Grajdół 2027” na ekobilet.pl – przyciski „Bilety” i „Kup bilet” prowadzą tu od razu (puste = przycisk nieaktywny)
   linkSprzedazy: ${J(B.linkSprzedazy)},
 
-  // Rodzaje biletów. cena: np. "250 zł" (puste = „wkrótce”).
+  // Rodzaje biletów w każdym języku. cena: np. "250 zł" (puste = „wkrótce”).
   // link: osobny link do danej puli (puste = linkSprzedazy). widoczny: false chowa bilet.
   // makieta: "tekst" lub "parafraza" – opis tymczasowy, do podmiany (niewidoczny znacznik data-makieta).
-  bilety: [
-${lista}
-  ],
+  bilety: {
+${JEZYKI.map((j) => `    ${j.kod}: [\n${lista(wJezyku[j.kod].bilety)}\n    ],`).join('\n')}
+  },
 };
 `;
   const p = join(root, 'js/sprzedaz.js');
@@ -224,58 +236,69 @@ ${lista}
   if (a < 0 || b < 0) uwaga('js/sprzedaz.js: brak bloku przełącznika');
   else await writeFile(p, jakPlik(js, js.slice(0, a) + konfig + js.slice(b)));
 
-  // lista biletów widoczna bez JavaScriptu – tak samo jak buduje ją sprzedaz.js
   const trwa = B.stan === 'trwa' && !!B.linkSprzedazy;
-  const cena = (b) => (trwa ? b.cena || 'sprawdź cenę' : B.stan === 'zapowiedz' ? `od ${B.dataStartu}` : 'wkrótce');
-  for (const f of ['edycja-2027.html']) {
-    const fp = join(root, f);
-    const stary = await readFile(fp, 'utf8');
-    let html = stary;
-    const m = html.match(/<ul[^>]*data-sprzedaz-lista[^>]*>/);
-    if (!m) continue;
-    const { closeStart } = zakres(html, m.index);
-    const i = wciecie(html, m.index) + '  ';
-    const li = (B.bilety || []).filter((b) => b.widoczny !== false).map((b) =>
-      `${i}<li class="pg-ticket"><h3>${esc(b.nazwa)}</h3><p${b.makieta ? ` data-makieta="${escAttr(b.makieta)}"` : ''}>${esc(b.opis)}</p><span class="pg-ticket-price">${esc(cena(b))}</span>${trwa ? `<a class="gd-btn gd-btn-band" href="${escAttr(b.link || B.linkSprzedazy)}">Kup</a>` : ''}</li>`).join('\n');
-    html = html.slice(0, m.index + m[0].length) + `\n${li}\n${wciecie(html, m.index)}` + html.slice(closeStart);
-    await writeFile(fp, jakPlik(stary, html));
-  }
-  console.log('✓ bilety (js/sprzedaz.js, edycja-2027.html)');
-
-  // Tryb startowy „tylko bilety”: klasa .zaslona na <html> chowa (CSS) wszystko z atrybutem data-zaslona –
-  // menu, „Czym jest Grajdół?”, linki w stopce. Nic nie jest usuwane: odznaczenie pola w panelu odsłania stronę.
-  const strony = (await readdir(root)).filter((f) => f.endsWith('.html') && f !== 'styleguide.html');
-  // Przyciski „Bilety” / „Kup bilet” (data-sprzedaz-przycisk) prowadzą prosto do ekobiletu – link z panelu.
-  // Bez linku: href="#" (js/sprzedaz.js blokuje kliknięcie). Partial nagłówka też, bo sync-partials idzie po tym skrypcie.
   const hrefBiletow = escAttr(B.linkSprzedazy || '#');
+  // Przyciski „Bilety” / „Kup bilet” (data-sprzedaz-przycisk) prowadzą prosto do ekobiletu – link z panelu.
+  // Bez linku: href="#" (js/sprzedaz.js blokuje kliknięcie). Partiale nagłówka też, bo sync-partials idzie po tym skrypcie.
   const przyciski = (s) => s.replace(/<a\b([^>]*?)\shref="[^"]*"([^>]*\sdata-sprzedaz-przycisk\b[^>]*)>/g, `<a$1 href="${hrefBiletow}"$2>`);
-  for (const f of [...strony, 'partials/header.html']) {
-    const fp = join(root, f);
-    const stary = await readFile(fp, 'utf8');
-    let html = przyciski(stary);
-    if (f.endsWith('.html') && !f.startsWith('partials/')) html = html.replace(/<html lang="pl"[^>]*>/, B.zaslona ? '<html lang="pl" class="zaslona">' : '<html lang="pl">');
-    if (html !== stary) await writeFile(fp, html);
+  for (const j of AKTYWNE) {
+    const N = NAPISY[j.kod];
+    const W = wJezyku[j.kod];
+    // lista biletów widoczna bez JavaScriptu – tak samo jak buduje ją sprzedaz.js
+    const cena = (b) => (trwa ? b.cena || N.sprawdzCene : B.stan === 'zapowiedz' ? N.od(W.dataStartu) : N.wkrotce);
+    const fp = join(katalogStron(root, j), 'edycja-2027.html');
+    const stary = await readFile(fp, 'utf8').catch(() => null);
+    if (stary != null) {
+      let html = stary;
+      const m = html.match(/<ul[^>]*data-sprzedaz-lista[^>]*>/);
+      if (m) {
+        const { closeStart } = zakres(html, m.index);
+        const i = wciecie(html, m.index) + '  ';
+        const li = W.bilety.filter((b) => b.widoczny !== false).map((b) =>
+          `${i}<li class="pg-ticket"><h3>${esc(b.nazwa)}</h3><p${b.makieta ? ` data-makieta="${escAttr(b.makieta)}"` : ''}>${esc(b.opis)}</p><span class="pg-ticket-price">${esc(cena(b))}</span>${trwa ? `<a class="gd-btn gd-btn-band" href="${escAttr(b.link || B.linkSprzedazy)}">${N.kup}</a>` : ''}</li>`).join('\n');
+        html = html.slice(0, m.index + m[0].length) + `\n${li}\n${wciecie(html, m.index)}` + html.slice(closeStart);
+        await writeFile(fp, jakPlik(stary, html));
+      }
+    }
+    // Tryb startowy „tylko bilety”: klasa .zaslona na <html> chowa (CSS) wszystko z atrybutem data-zaslona.
+    // Nic nie jest usuwane: odznaczenie pola w panelu odsłania stronę.
+    const kat = katalogStron(root, j);
+    const strony = (await readdir(kat)).filter(czyStrona).map((f) => join(kat, f));
+    for (const fp2 of [...strony, join(root, j.partiale, 'header.html')]) {
+      const st = await readFile(fp2, 'utf8').catch(() => null);
+      if (st == null) continue;
+      let html = przyciski(st);
+      if (!fp2.includes('partials')) html = html.replace(/<html lang="([a-z-]+)"[^>]*>/, (m0, l) => (B.zaslona ? `<html lang="${l}" class="zaslona">` : `<html lang="${l}">`));
+      if (html !== st) await writeFile(fp2, html);
+    }
   }
+  console.log('✓ bilety (js/sprzedaz.js, edycja-2027.html we wszystkich językach)');
   console.log(`✓ przyciski biletów → ${B.linkSprzedazy || '(brak linku – przycisk na razie nieaktywny)'}`);
   console.log(`✓ zasłona: ${B.zaslona ? 'włączona (widać tylko sprzedaż biletów)' : 'wyłączona'}`);
 }
 
 // --- start ------------------------------------------------------------------------------
-const pliki = (await readdir(join(root, 'content/strony')).catch(() => [])).filter((f) => f.endsWith('.json'));
-for (const f of pliki) {
-  const strona = f.replace(/\.json$/, '');
-  let dane;
-  try { dane = JSON.parse(await readFile(join(root, 'content/strony', f), 'utf8'), bezCR); } catch (e) { uwaga(`${f}: zły plik (${e.message})`); continue; }
-  const p = join(root, `${strona}.html`);
-  const html = await readFile(p, 'utf8').catch(() => null);
-  if (html == null) { uwaga(`${f}: nie ma strony ${strona}.html`); continue; }
-  odlozone = [];
-  let gotowy = await media(wypelnij(html, dane, strona), dane, strona);
-  for (const { klucz, v, i } of odlozone) gotowy = gotowy.replace(`${i}  <!--zdjecia:${klucz}-->`, await listaZdjec(v, i + '  '));
-  const nowy = jakPlik(html, gotowy);
-  if (nowy !== html) await writeFile(p, nowy);
-  console.log(`✓ ${strona}.html${nowy === html ? ' (bez zmian)' : ''}`);
+for (const j of AKTYWNE) {
+  T = NAPISY[j.kod];
+  const katTresci = join(root, j.tresci, 'strony');
+  const pliki = (await readdir(katTresci).catch(() => [])).filter((f) => f.endsWith('.json'));
+  for (const f of pliki) {
+    const strona = f.replace(/\.json$/, '');
+    const nazwa = `${j.katalog ? j.katalog + '/' : ''}${strona}.html`;
+    let dane;
+    try { dane = JSON.parse(await readFile(join(katTresci, f), 'utf8'), bezCR); } catch (e) { uwaga(`${j.tresci}/strony/${f}: zły plik (${e.message})`); continue; }
+    const p = join(katalogStron(root, j), `${strona}.html`);
+    const html = await readFile(p, 'utf8').catch(() => null);
+    if (html == null) { uwaga(`${j.tresci}/strony/${f}: nie ma strony ${nazwa}`); continue; }
+    odlozone = [];
+    let gotowy = await media(wypelnij(html, dane, strona), dane, strona);
+    for (const { klucz, v, i } of odlozone) gotowy = gotowy.replace(`${i}  <!--zdjecia:${klucz}-->`, await listaZdjec(v, i + '  '));
+    const nowy = jakPlik(html, sciezkiDlaJezyka(gotowy, j));
+    if (nowy !== html) await writeFile(p, nowy);
+    console.log(`✓ ${nazwa}${nowy === html ? ' (bez zmian)' : ''}`);
+  }
 }
-await sprzataj('strony');
+// sprzątanie nieużywanych wersji zdjęć tylko po pełnym przebiegu (wszystkie języki)
+if (AKTYWNE.length === JEZYKI.length) await sprzataj('strony');
 await bilety();
 if (ostrzezenia) console.warn(`${ostrzezenia} ostrzeżeń`);
