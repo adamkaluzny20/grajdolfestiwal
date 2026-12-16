@@ -160,3 +160,31 @@
   if ('ResizeObserver' in window) new ResizeObserver(ustaw).observe(h);
   else window.addEventListener('resize', ustaw);
 })();
+
+// --- Menu u góry chowa się przy przewijaniu w dół, wraca przy przewijaniu w górę
+//     albo gdy kursor podjedzie do samej góry ekranu (klasa .naglowek-schowany na <html>) ---
+(function () {
+  var h = document.querySelector('.hp-header');
+  if (!h) return;
+  var root = document.documentElement;
+  var ostatni = window.scrollY;
+  var nav = document.getElementById('hp-nav');
+  function schowaj(tak) {
+    // nie chowamy, gdy otwarte menu na telefonie albo fokus z klawiatury jest w nagłówku
+    if (tak && ((nav && nav.classList.contains('is-otwarte')) || h.querySelector(':focus-visible'))) tak = false;
+    root.classList.toggle('naglowek-schowany', tak);
+  }
+  function naScroll() {
+    var y = window.scrollY, roznica = y - ostatni;
+    if (y <= h.offsetHeight) schowaj(false);
+    else if (roznica > 6) schowaj(true);
+    else if (roznica < -6) schowaj(false);
+    if (Math.abs(roznica) > 6 || y <= h.offsetHeight) ostatni = y;
+  }
+  window.addEventListener('scroll', naScroll, { passive: true });
+  // kursor przy górnej krawędzi ekranu – menu wraca
+  document.addEventListener('mousemove', function (e) {
+    if (e.clientY < 70 && root.classList.contains('naglowek-schowany')) schowaj(false);
+  }, { passive: true });
+  h.addEventListener('focusin', function () { if (h.querySelector(':focus-visible')) schowaj(false); });
+})();

@@ -879,3 +879,11 @@ html.zaslona .hp-header-in { justify-content: space-between; }
 
 /* Galeria: pod rokiem tylko hasło edycji (panel: Galeria → Edycje → Hasło edycji) */
 .gd-edycja-haslo { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 34px); line-height: 1.1; font-weight: 600; color: var(--accent); }
+
+/* Menu u góry chowa się przy przewijaniu w dół (klasę .naglowek-schowany ustawia main.js) */
+.hp-header { transition: transform .3s ease; }
+html.naglowek-schowany .hp-header { transform: translateY(-100%); }
+.gd-edycje-pasek, .gd-edycje-pasek.is-widoczny { transition: transform .25s ease, top .3s ease, visibility 0s linear .25s; }
+.gd-edycje-pasek.is-widoczny { transition: transform .25s ease, top .3s ease; }
+html.naglowek-schowany .gd-edycje-pasek { top: 0; }
+@media (prefers-reduced-motion: reduce) { .hp-header, .gd-edycje-pasek, .gd-edycje-pasek.is-widoczny { transition: none; } }
