@@ -286,10 +286,10 @@ content:
                     summary: '{data} – {tytul}'
                 fields:
                   - name: data
-                    label: 'Data (np. 19.12.2026 albo 28.07 – 02.08.2026)'
+                    label: 'Data (np. 13 grudnia, godz. 20:00 albo 20 grudnia, Kraków)'
                     type: string
                   - name: status
-                    label: 'Status'
+                    label: 'Status (nie widać go na stronie, porządkuje tylko wygląd karty)'
                     type: select
                     options:
                       values:
@@ -309,7 +309,7 @@ content:
                     label: 'Miejsce (np. Bacówka nad Wierchomlą)'
                     type: string
                   - name: link
-                    label: 'Link przycisku „Zobacz” (puste = bez przycisku)'
+                    label: 'Link przycisku „Zobacz” (puste = bez przycisku; wpisz: bilety = przycisk „Kup bilet” do ekobiletu)'
                     type: string
           - name: past
             label: 'Poprzednie edycje'

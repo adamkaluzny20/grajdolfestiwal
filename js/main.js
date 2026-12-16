@@ -1,11 +1,5 @@
 // Grajdół 2027 – drobne skrypty strony. Bez bibliotek; strona działa też bez JS.
 
-(function () {
-  // Bieżący rok w stopce.
-  var year = document.querySelector('[data-year]');
-  if (year) year.textContent = new Date().getFullYear();
-})();
-
 // Tła wideo: na telefonie pionowa wersja (data-src-m), na komputerze pozioma (data-src).
 // Przy ograniczonym ruchu i oszczędzaniu danych zostaje sam kadr (poster).
 (function () {
@@ -25,8 +19,8 @@
 
 // --- Newsletter: okienko w prawym dolnym rogu ---------------------------------
 // Pokazuje się po 15 s albo po przewinięciu połowy strony; po zamknięciu wraca za 30 dni,
-// po zapisie już nie wraca. Bez adresu MailerLite (data-akcja) okienko działa jako ATRAPA:
-// wygląda tak samo, ale niczego nie wysyła ani nie zapamiętuje adresu – mówi tylko, że zapisy ruszą wkrótce.
+// po zapisie już nie wraca. Bez adresu MailerLite (data-akcja) okienko samo się nie pokazuje;
+// otwarte przyciskiem (data-newsletter-otworz) niczego nie wysyła – mówi tylko, że zapisy ruszą wkrótce.
 (function () {
   const okno = document.querySelector('.gd-newsletter');
   if (!okno) return;
@@ -89,7 +83,7 @@
   });
 
   const s = stan();
-  if (s.zapisany || (s.zamkniete && Date.now() - s.zamkniete < DNI_30)) return;
+  if (atrapa || s.zapisany || (s.zamkniete && Date.now() - s.zamkniete < DNI_30)) return;
   const start = () => { window.removeEventListener('scroll', naScroll); pokaz(false); };
   const naScroll = () => { if (window.scrollY > (document.documentElement.scrollHeight - innerHeight) / 2) start(); };
   window.addEventListener('scroll', naScroll, { passive: true });

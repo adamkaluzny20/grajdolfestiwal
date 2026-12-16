@@ -1,9 +1,9 @@
 {
   "strona": {
     "tytul": "Grajdół Festiwal 2027 – 19–22 sierpnia, Bacówka nad Wierchomlą",
-    "opis": "Grajdół Festiwal 2027 | 19–22 sierpnia, Bacówka nad Wierchomlą. Górskie święto przygody, sztuki i społecznego zaangażowania w Beskidzie Sądeckim z widokiem na Tatry. Muzyka inspirowana tradycją, warsztaty i spotkania. Organizator: Fundacja KarppatArt",
+    "opis": "Grajdół Festiwal 2027 | 19–22 sierpnia, Bacówka nad Wierchomlą. Górskie święto przygody, sztuki i społecznego zaangażowania w Beskidzie Sądeckim z widokiem na Tatry. Muzyka inspirowana tradycją, warsztaty i spotkania. Organizator: Fundacja KarpatArt.",
     "tytul_udostepnienia": "Grajdół Festiwal 2027 | 19–22 sierpnia, Bacówka nad Wierchomlą",
-    "opis_udostepnienia": "19–22 sierpnia 2027 · Bacówka nad Wierchomlą. · Górskie święto przygody, sztuki i społecznego zaangażowania.",
+    "opis_udostepnienia": "19–22 sierpnia 2027 · Bacówka nad Wierchomlą · Górskie święto przygody, sztuki i społecznego zaangażowania.",
     "obraz_udostepnienia": "/assets/media/zdjecia/hero-laka.webp"
   },
   "hero": {
@@ -20,9 +20,9 @@
     "nadtytul": "O festiwalu",
     "tytul": "Czym jest grajdół?",
     "lead": "Przestrzenią dobrych spotkań, z kulturą i naturą w tle. Trzy dni muzyki, warsztatów i inspirujących spotkań w Beskidzie Sądeckim, z widokiem na Tatry.",
-    "akapit": "PLACEHOLDER: Grajdół łączy kulturę niezależną, sztukę inspirowaną tradycją, outdoor i aktywizację społeczną. Zaczęło się w czasie pandemii od sceny z palet, kilku zaprzyjaźnionych zespołów i ogniska. Pięć edycji później (2021–2025) wciąż robimy go oddolnie – po godzinach, razem z ludźmi, którzy na niego przyjeżdżają.",
+    "akapit": "Grajdół łączy kulturę niezależną, sztukę inspirowaną tradycją, outdoor i aktywizację społeczną. Zaczęło się w czasie pandemii od sceny z palet, kilku zaprzyjaźnionych zespołów i ogniska. Pięć edycji później (2021–2025) wciąż robimy go oddolnie – razem z ludźmi, którzy na niego przyjeżdżają.",
     "akapit_2": "<p><a class=\"gd-link\" href=\"o-festiwalu.html\">Dowiedz się skąd się wzięliśmy i po co to robimy</a></p>",
-    "zdjecie": "/assets/media/zdjecia/2023-spotkanie.jpg"
+    "zdjecie": "/assets/media/zdjecia/2023-warsztat.jpg"
   },
   "y27": {
     "nadtytul": "Edycja 2027",
@@ -51,30 +51,35 @@
   "cal": {
     "nadtytul": "Kalendarium",
     "tytul": "Co przed nami?",
-    "lead": "Grajdół to nie tylko festiwal, lecz cały rok aktywności. Organizujemy Grajdołki, (jednodniową skondensowaną miniformę festiwalu) a także warsztaty i wyjazdy integracyjne. ",
+    "lead": "Grajdół to nie tylko festiwal, lecz cały rok aktywności. Organizujemy Grajdołki (jednodniową, skondensowaną miniformę festiwalu), a także warsztaty i wyjazdy integracyjne.",
     "sezon": "Sezon 2026/27",
     "kalendarium": [
       {
-        "data": "połowa grudnia 2026",
-        "status": "trwa",
-        "tytul": "start sprzedaży i naborów",
-        "opis": "Bilety na Grajdół 2027 i pierwsze open calle – zaczynamy od muzycznego.",
-        "link": "edycja-2027.html#bilety"
+        "data": "13 grudnia, godz. 20:00",
+        "status": "nadchodzace",
+        "tytul": "start sprzedaży biletów",
+        "opis": "Bilet WYJADACZ 367 zł do 18 grudnia i bilet ŚLEPOWRON 420 zł do 31 stycznia.",
+        "link": "bilety"
       },
       {
-        "data": "19.12.2026",
+        "data": "19 grudnia, Kraków",
         "status": "nadchodzace",
         "tytul": "grajdołowa wigilia i grajdołek świąteczny",
         "opis": "Od 12:00 w ŻyWej Pracowni (wstęp wolny), wieczorem koncerty w Klubie RE.",
-        "miejsce": "Kraków"
+        "link": "https://linktr.ee/grajdol.karpatart"
       },
       {
-        "data": "19–22.08.2027",
+        "data": "20 grudnia, 13:00–16:00, Kraków",
         "status": "nadchodzace",
-        "tytul": "grajdół 2027",
-        "opis": "Szósta edycja festiwalu.",
-        "miejsce": "Bacówka nad Wierchomlą",
-        "link": "edycja-2027.html"
+        "tytul": "spotkanie świąteczne przyjaciół grajdołu",
+        "opis": "Porozmawiamy o tym, co ekipa robiła podczas festiwalowej drzemki oraz jakie mamy plany na nadchodzący rok.",
+        "link": "https://linktr.ee/grajdol.karpatart"
+      },
+      {
+        "data": "końcówka grudnia",
+        "status": "nadchodzace",
+        "tytul": "start naborów / open call",
+        "opis": "Więcej info wkrótce."
       }
     ]
   },
@@ -125,6 +130,7 @@
     "nadtytul": "Instagram",
     "tytul": "z życia grajdołu",
     "lead": "Zdjęcia, zapowiedzi i kulisy – prosto z naszego profilu.",
+    "feed_id": "",
     "przycisk": {
       "tekst": "Obserwuj @grajdol_festiwal",
       "link": "https://www.instagram.com/grajdol_festiwal/"
@@ -132,7 +138,7 @@
   },
   "na_biezaco": {
     "tytul": "bądź na bieżąco",
-    "akapit": "Bilety, line-up, nabory i wydarzenia - wszystko ogłaszamy najpierw na naszych kanałach.",
+    "akapit": "Bilety, line-up, nabory i wydarzenia – wszystko ogłaszamy najpierw na naszych kanałach.",
     "przycisk_2": {
       "tekst": "Instagram",
       "link": "https://www.instagram.com/grajdol_festiwal/"
@@ -142,8 +148,8 @@
       "link": "https://www.facebook.com/grajdolfestiwal"
     },
     "przycisk_4": {
-      "tekst": "YouTube",
-      "link": "https://www.youtube.com/@grajdofestiwal1336"
+      "tekst": "Linktree",
+      "link": "https://linktr.ee/grajdol.karpatart"
     },
     "tytul_2": "kontakt",
     "pozycja": {

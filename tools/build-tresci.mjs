@@ -58,16 +58,17 @@ const PINEZKA = '<svg class="gd-wyd-pin" width="12" height="12" viewBox="0 0 24 
 const LISTY = {
   faq: (items, i) => items.map((f) =>
     `${i}<details class="gd-faq"><summary>${esc(f.pytanie)}</summary>${blok(f.odpowiedz)}</details>`).join('\n'),
-  // karta jak w kalendarzu sztukawedrowki.pl: data + status, tytuł, opis, stopka z miejscem i „Zobacz →”
+  // karta: data, tytuł, opis, stopka z miejscem i „Zobacz →” (status tylko jako klasa is-…)
   kalendarium: (items, i) => items.map((e) => {
     const st = STATUSY[e.status] ? e.status : 'nadchodzace';
-    const cta = e.link
-      ? `<a class="gd-btn ${st === 'zakonczone' ? 'gd-btn-secondary' : 'gd-btn-primary'} gd-btn-maly" href="${escAttr(e.link)}">Zobacz <span aria-hidden="true">→</span></a>`
-      : '';
+    // link „bilety” = przycisk „Kup bilet” do ekobiletu (adres wstawia bilety() niżej)
+    const klasa = `gd-btn ${st === 'zakonczone' ? 'gd-btn-secondary' : 'gd-btn-primary'} gd-btn-maly`;
+    const cta = !e.link ? ''
+      : e.link.trim() === 'bilety' ? `<a class="${klasa}" href="#" data-sprzedaz-przycisk>Kup bilet</a>`
+      : `<a class="${klasa}" href="${escAttr(e.link)}">Zobacz <span aria-hidden="true">→</span></a>`;
     return `${i}<li class="gd-wyd is-${st}">
 ${i}  <div class="gd-wyd-top">
 ${i}    <p class="gd-wyd-data">${esc(e.data)}</p>
-${i}    <p class="gd-wyd-status"><span>${STATUSY[st]}</span></p>
 ${i}  </div>
 ${i}  <h3 class="gd-wyd-tytul">${esc(e.tytul)}</h3>
 ${e.opis ? `${i}  <p class="gd-wyd-opis">${esc(e.opis)}</p>\n` : ''}${i}  <div class="gd-wyd-stopka">

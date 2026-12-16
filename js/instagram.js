@@ -1,6 +1,6 @@
 // Feed Instagrama Grajdołu przez Behold (https://behold.so).
 // ID feedu ustawia się w panelu (Strona główna → Instagram → ID feedu).
-// Bez ID albo przy błędzie sekcja pokazuje tylko przycisk do profilu.
+// Bez ID albo przy błędzie sekcji nie widać (w HTML ma atrybut hidden).
 (function () {
   const siatka = document.querySelector('.gd-insta-siatka');
   const idEl = document.querySelector('.gd-insta-id');
@@ -54,7 +54,7 @@
       const kafle = posty.map(kafel).filter(Boolean).slice(0, ILE);
       if (!kafle.length) return;
       kafle.forEach((k) => siatka.appendChild(k));
-      siatka.hidden = false;
+      siatka.closest('section').hidden = false;
     })
     .catch(() => {});
 })();

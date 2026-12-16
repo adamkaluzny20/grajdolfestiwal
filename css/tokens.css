@@ -1,6 +1,6 @@
 /* Grajdół 2027 – tokeny identyfikacji.
    Źródło: Canva „Grajdół 2027 – Elementy graficzne, identyfikacja” (Pawi) i plansza „zasłona_info_2027”.
-   Paleta z tablicy: #43283a #e6a312 #ede3b5 #8e8a5f #5e5c2d #d8d03e. Zmiana koloru marki – tylko tutaj. */
+   Paleta z tablicy: #43283a #e6a312 #ede3b5 #8e8a5f #5e5c2d #d8d03e; żółty tła z posta z ogłoszeniem: #e0be65. Zmiana koloru marki – tylko tutaj. */
 :root {
   /* paleta */
   --sliwka: #43283a;
@@ -9,14 +9,16 @@
   --oliwka: #8e8a5f;
   --oliwka-ciemna: #5e5c2d;
   --zolc: #d8d03e;
+  --zolty: #e0be65;          /* tło strony – żółty z posta z ogłoszeniem */
+  --oliwka-gleboka: #45431f; /* drobny tekst na żółtym tle (kontrast 5,6:1) */
 
   /* role */
-  --surface: var(--krem);
+  --surface: var(--zolty);
   --surface-band: var(--oliwka-ciemna);   /* ciemne pasy: stopka, bilety */
   --surface-deep: var(--sliwka);
   --ink: var(--sliwka);
-  --ink-muted: var(--oliwka-ciemna);
-  --accent: var(--oliwka-ciemna);         /* nagłówki */
+  --ink-muted: var(--oliwka-gleboka);
+  --accent: var(--sliwka);                /* nagłówki – fiolet na żółtym, jak na plakacie */
   --cta: var(--ochra);                    /* główne przyciski */
   --on-cta: var(--sliwka);
   --on-accent: var(--krem);
@@ -24,7 +26,7 @@
   --band-accent: var(--ochra);
   --line: var(--oliwka);
   --line-strong: var(--oliwka-ciemna);
-  --ornament: var(--oliwka);
+  --ornament: var(--oliwka-ciemna);
   --focus: var(--sliwka);
 
   --shadow-paper: 0 1px 0 rgba(67, 40, 58, 0.12), 0 18px 30px -22px rgba(67, 40, 58, 0.5);
@@ -44,6 +46,7 @@
   --tlo-papier-plamy: url("../assets/img/2027/tlo-papier-obrobiony.jpg");
   --tlo-akwarela: url("../assets/img/2027/tlo-akwarela.jpg");
   --sloje: url("../assets/img/2027/sloje-pien.png");
+  --trawa: url("../assets/img/2027/trawa-kafel.webp");   /* zieleń z górek */
   --sloje-labirynt: url("../assets/img/2027/sloje-labirynt.png");
   /* ozdobnik ludowy jako maska – kolor nadaje background-color; 9 wzorów: ozdobnik-1 … ozdobnik-9 */
   --orn: url("../assets/img/2027/ozdobnik-1.png");

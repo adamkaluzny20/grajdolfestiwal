@@ -13,7 +13,7 @@ window.GRAJDOL_SPRZEDAZ = {
   dataStartu: "13 grudnia",
 
   // Link do wydarzenia „Grajdół 2027” na ekobilet.pl – przyciski „Bilety” i „Kup bilet” prowadzą tu od razu (puste = przycisk nieaktywny)
-  linkSprzedazy: "",
+  linkSprzedazy: "https://ekobilet.pl/karpatart/grajdol-festiwal-2027-65189/649016-bilety-na-festiwal",
 
   // Rodzaje biletów. cena: np. "250 zł" (puste = „wkrótce”).
   // link: osobny link do danej puli (puste = linkSprzedazy). widoczny: false chowa bilet.

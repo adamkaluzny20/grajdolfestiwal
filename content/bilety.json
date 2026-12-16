@@ -1,8 +1,8 @@
 {
-  "zaslona": true,
+  "zaslona": false,
   "stan": "wkrotce",
   "dataStartu": "13 grudnia",
-  "linkSprzedazy": "",
+  "linkSprzedazy": "https://ekobilet.pl/karpatart/grajdol-festiwal-2027-65189/649016-bilety-na-festiwal",
   "bilety": [
     {
       "nazwa": "pierwsza pula",
