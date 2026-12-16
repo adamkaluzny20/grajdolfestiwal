@@ -868,13 +868,6 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
   .hp-news .gd-news::before { border-radius: var(--obly-duzy); }
 }
 
-/* =====================================================================
-   SAMA STRONA GŁÓWNA (landing) – na razie bez menu: podstrony są jeszcze
-   w budowie. Żeby je odsłonić: usuń ten blok i ustaw LANDING = false
-   w tools/build-tresci.mjs (mapa strony).
-   ===================================================================== */
-.hp-nav, .hp-menu-btn, .gd-footer-nav, .hp-hero-actions [data-cms="hero.przycisk"] { display: none !important; }
-.hp-header-in { justify-content: space-between; }
 
 /* „Grajdół w 2027 roku to” – cztery bloby w układzie 2×2 (na telefonie jeden pod drugim) */
 @media (min-width: 768px) { .pg-cards-2x2 { grid-template-columns: repeat(2, 1fr); gap: 40px 64px; } }
