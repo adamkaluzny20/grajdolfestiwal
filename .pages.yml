@@ -656,6 +656,11 @@ content:
                     type: rich-text
                     options:
                       format: html
+                  - name: odpowiedz_pozniej
+                    label: 'Odpowiedź na później (nie widać jej na stronie – przeklej do „Odpowiedź”, gdy przyjdzie pora)'
+                    type: rich-text
+                    options:
+                      format: html
       - name: strona_edycja_2027
         label: 'Edycja 2027'
         type: file

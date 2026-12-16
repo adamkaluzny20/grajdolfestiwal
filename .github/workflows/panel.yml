@@ -4,7 +4,7 @@ name: Treści z panelu
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'wersja-po-13.12']
     paths:
       - 'content/**'
       - 'assets/media/**'
@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: panel
+  group: panel-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
