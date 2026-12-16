@@ -913,7 +913,10 @@ content:
                 label: 'Rok (np. 2025)'
                 type: string
               - name: numer
-                label: 'Numer edycji (np. 5. edycja)'
+                label: 'Numer edycji (np. 5. edycja) – puste = bez napisu'
+                type: string
+              - name: haslo
+                label: 'Hasło edycji (np. raźniej)'
                 type: string
               - name: kiedy
                 label: 'Kiedy (np. 12–15 czerwca 2025)'

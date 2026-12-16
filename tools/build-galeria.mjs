@@ -29,9 +29,8 @@ function film(f, plakat) {
         <a class="gd-film-start" href="https://www.youtube.com/watch?v=${id}" data-yt="${id}" data-tytul="${esc(tytul)}">
           ${plakat ? `<img src="${esc(plakat)}" alt="" loading="lazy">` : ''}
           <span class="gd-film-play" aria-hidden="true"></span>
-          <span class="gd-sr">Odtwórz film: </span><span class="gd-film-tytul">${esc(tytul)}</span>
+          <span class="gd-sr">Odtwórz film: ${esc(tytul)}</span>
         </a>
-        <figcaption>Film z YouTube – odtworzy się po kliknięciu.</figcaption>
       </figure>`;
 }
 
@@ -59,22 +58,22 @@ for (const [i, e] of edycje.entries()) {
     ? `    <ul class="gd-zdjecia" aria-label="Zdjęcia z ${rok} roku (${zdj.length})">
 ${zdj.map((z, n) => `      <li><a href="${esc(z.duze.src)}" data-lightbox="${rok}"${z.duze.w ? ` data-w="${z.duze.w}" data-h="${z.duze.h}"` : ''}><img src="${esc(z.mini.src)}" alt="${esc(z.alt)}"${wym(z.mini)} loading="${n < 6 ? 'eager' : 'lazy'}" decoding="async"></a></li>`).join('\n')}
     </ul>`
-    : `    <p class="gd-zdjecia-brak">Zdjęcia z tej edycji wkrótce.</p>`;
+    : '';
   sekcje.push(`  <section class="gd-edycja" id="edycja-${rok}" aria-labelledby="edycja-${rok}-h">
     <header class="gd-edycja-head">
       <div class="gd-section-heading">
         <span class="gd-ornament" aria-hidden="true"></span>
         <div>
-          <p class="gd-eyebrow">${esc(e.numer)}</p>
+          ${e.numer ? `<p class="gd-eyebrow">${esc(e.numer)}</p>` : ''}
           <h2 class="gd-heading" id="edycja-${rok}-h">grajdół ${rok}</h2>
           ${meta ? `<p class="gd-edycja-meta">${meta}</p>` : ''}
+          ${e.haslo ? `<p class="gd-edycja-haslo">${esc(e.haslo)}</p>` : ''}
           ${e.opis ? `<p class="gd-lead">${esc(e.opis)}</p>` : ''}
           ${e.sklad ? `<p class="gd-edycja-sklad">${esc(e.sklad)}</p>` : ''}
         </div>
       </div>
-      ${zdj.length ? `<p class="gd-edycja-licznik"><strong>${zdj.length}</strong> zdjęć${filmy.length ? ` · <strong>${filmy.length}</strong> ${filmy.length === 1 ? 'film' : 'filmy'}` : ''}</p>` : ''}
     </header>
-${filmy.length ? `    <div class="gd-filmy">\n${filmy.join('\n')}\n    </div>` : `    <p class="gd-filmy-brak">Aftermovie z tej edycji nie ma na naszym kanale – <a class="gd-link" href="${KANAL}">zobacz inne filmy na YouTube</a>.</p>`}
+${filmy.length ? `    <div class="gd-filmy">\n${filmy.join('\n')}\n    </div>` : ''}
 ${siatka}
     <nav class="gd-edycja-dalej" aria-label="Inne edycje">
       ${poprz ? `<a class="gd-btn gd-btn-secondary" href="#edycja-${esc(poprz.rok)}" data-edycja="${esc(poprz.rok)}"><span aria-hidden="true">←</span> ${esc(poprz.rok)}</a>` : '<span></span>'}
@@ -87,7 +86,7 @@ await sprzataj('galeria');
 
 const przelacznik = `  <nav class="gd-edycje-nav" aria-label="Wybierz edycję">
     <ul>
-${edycje.map((e) => `      <li><a href="#edycja-${esc(e.rok)}" data-edycja="${esc(e.rok)}"><span class="gd-edycje-rok">${esc(e.rok)}</span><span class="gd-edycje-nr">${esc(e.numer)}</span></a></li>`).join('\n')}
+${edycje.map((e) => `      <li><a href="#edycja-${esc(e.rok)}" data-edycja="${esc(e.rok)}"><span class="gd-edycje-rok">${esc(e.rok)}</span>${e.numer ? `<span class="gd-edycje-nr">${esc(e.numer)}</span>` : ''}</a></li>`).join('\n')}
     </ul>
   </nav>`;
 

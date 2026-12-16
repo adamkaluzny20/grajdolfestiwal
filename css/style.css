@@ -876,3 +876,6 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
    Klasę .zaslona na <html> ustawia tools/build-tresci.mjs; elementy z data-zaslona są tylko schowane, nie usunięte. */
 html.zaslona [data-zaslona] { display: none !important; }
 html.zaslona .hp-header-in { justify-content: space-between; }
+
+/* Galeria: pod rokiem tylko hasło edycji (panel: Galeria → Edycje → Hasło edycji) */
+.gd-edycja-haslo { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 34px); line-height: 1.1; font-weight: 600; color: var(--accent); }
