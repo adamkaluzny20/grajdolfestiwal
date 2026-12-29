@@ -218,7 +218,22 @@ main [id] { scroll-margin-top: 130px; }
 .hp-hero-in { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding-block: var(--space-12) clamp(120px, 13vw, 200px); }
 .hp-hero-title { margin: 0; display: flex; flex-direction: column; align-items: flex-end; width: min(100%, 440px); }
 .hp-hero-title img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 14px rgba(30, 16, 26, .45)); }
-.hp-hero-title span { margin-top: -.25em; margin-right: 4%; font-size: clamp(34px, 4vw, 54px); }
+.hp-hero-title > span { margin-top: -.25em; margin-right: 4%; font-size: clamp(34px, 4vw, 54px); }
+/* Odręczne napisy Pawiego: widać grafikę, a tekst jest dla czytników ekranu */
+.gd-napis { display: block; position: relative; font-family: var(--font-display); font-weight: 600; line-height: 1.05; color: var(--zolc); }
+.gd-napis img { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 3px rgba(30, 16, 26, .55)); }
+.gd-napis > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hp-hero-title > .gd-napis-festiwal { width: 39%; margin-top: -5%; margin-right: 3%; }
+.hp-hero-title .gd-napis img { filter: drop-shadow(0 2px 3px rgba(30, 16, 26, .55)); }
+.hp-hero-meta.hp-hero-meta-napisy { flex-direction: row; align-items: flex-start; gap: 7%; width: min(100%, 460px); }
+.hp-hero-meta-napisy .gd-napis-miejsce { flex: 922 1 0; min-width: 0; }
+.hp-hero-meta-napisy .gd-napis-data { flex: 516 1 0; min-width: 0; }
+/* czytelna czcionka i wysoki kontrast: zamiast grafiki zwykły tekst */
+:is(html.dost-czcionka, html.dost-kontrast-jasny, html.dost-kontrast-ciemny) .gd-napis img { display: none; }
+:is(html.dost-czcionka, html.dost-kontrast-jasny, html.dost-kontrast-ciemny) .gd-napis > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+:is(html.dost-czcionka, html.dost-kontrast-jasny, html.dost-kontrast-ciemny) .hp-hero-meta-napisy { flex-direction: column; gap: var(--space-1); width: auto; }
+:is(html.dost-czcionka, html.dost-kontrast-jasny, html.dost-kontrast-ciemny) .hp-hero-meta-napisy .gd-napis { flex: none; }
+:is(html.dost-czcionka, html.dost-kontrast-jasny, html.dost-kontrast-ciemny) .hp-hero-title > .gd-napis-festiwal { width: auto; margin-top: 0; }
 /* Napisy „odręczne” – do czasu plików od Pawiego: Ojuju w żółci */
 .gd-reczne { font-family: var(--font-display); font-weight: 600; color: var(--zolc); line-height: 1.05; text-transform: lowercase; }
 .hp-hero-meta { margin: 0; display: flex; flex-direction: column; gap: var(--space-1); font-size: clamp(26px, 2.6vw, 38px); text-shadow: 0 2px 10px rgba(30, 16, 26, .5); }
@@ -960,7 +975,7 @@ html.dost-tekst-2 body { zoom: 1.3; }
 html.dost-tekst-3 body { zoom: 1.5; }
 /* Czytelna czcionka: zwykła bezszeryfowa zamiast ozdobnej i maszynowej */
 html.dost-czcionka { --font-display: Verdana, "Segoe UI", Arial, sans-serif; --font-body: Verdana, "Segoe UI", Arial, sans-serif; }
-html.dost-czcionka body, html.dost-czcionka .gd-reczne, html.dost-czcionka .hp-hero-meta { font-family: Verdana, "Segoe UI", Arial, sans-serif !important; }
+html.dost-czcionka body, html.dost-czcionka .gd-reczne, html.dost-czcionka .gd-napis, html.dost-czcionka .hp-hero-meta { font-family: Verdana, "Segoe UI", Arial, sans-serif !important; }
 /* Większe odstępy (WCAG 1.4.12) */
 html.dost-odstepy body :where(p, li, dd, dt, summary, a, span, label, td, th, blockquote) { letter-spacing: .12em !important; word-spacing: .16em !important; line-height: 1.6 !important; }
 html.dost-odstepy body p { margin-bottom: 1.5em; }
