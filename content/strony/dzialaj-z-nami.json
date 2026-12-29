@@ -9,14 +9,14 @@
     "wideo": "/assets/media/wideo/dzialaj.mp4",
     "wideo_telefon": "/assets/media/wideo/dzialaj-m.mp4",
     "wideo_kadr": "/assets/media/zdjecia/2023-warsztat.jpg",
-    "nadtytul": "Działaj z nami",
-    "tytul": "grajdół to inicjatywa otwarta",
+    "nadtytul": "Grajdół jest inicjatywą otwartą!",
+    "tytul": "Działaj z nami!",
     "akapit": "Grajdół nie odbędzie się bez magicznego składnika „X” – czyli Was. <span data-makieta=\"tekst\">Zobacz, jak możesz go z nami współtworzyć.</span>"
   },
   "praca": {
     "nadtytul": "Jak wygląda nasza praca?",
     "tytul": "cały rok, po godzinach",
-    "tresc": "\n      <p data-makieta=\"tekst\">Grajdół robimy społecznie, obok naszych prac i studiów. Przygotowania zaczynają się latem, rok przed festiwalem: harmonogram, spotkania zespołów, jesienny zjazd ekipy, budżet, nabory. Wiosną zamówienia i projekty, latem budowa scen, a po festiwalu – rozbiórka i rozliczenia.</p>\n      <h3>czemu potrzebujemy wsparcia</h3>\n      <p data-makieta=\"parafraza\">Chcemy, żeby Grajdół był dostępny cenowo, uczciwie płacił artystom, zachował kameralny klimat, był bezpieczny i został w miejscu, z którym się zrośliśmy. Wszystkie nasze wyliczenia prowadzą do jednego wniosku: taka impreza nie zarobi na siebie samymi biletami. Przez pierwsze edycje dokładaliśmy do niej z własnych, studenckich kieszeni.</p>\n      <p data-makieta=\"parafraza\">Dlatego stawiamy na wiele „nóg”: dotacje, współpracę z partnerami, sprzedaż na festiwalu – i przede wszystkim na społeczność, która widzi w tym wartość.</p>\n    "
+    "tresc": "<p>Grajdół jest inicjatywą oddolną i opiera się wyłącznie na pracy wolontariackiej - stałej lub akcyjnej.</p><p>Przygotowania zaczynają się zaraz po poprzedniej edycji i trwają cały rok. Nasz zespół pracuje</p><p>zdalnie we wszystkie dni robocze i zjeżdża się kilka razy do roku na spotkania organizacyjno-</p><p>integracyjne, a także na sam festiwal, zwykle kilkanaście dni przed otwarciem bram.</p><p>Czemu potrzebujemy wsparcia?</p><p>Chcemy, żeby Grajdół był dostępny cenowo, uczciwie płacił artystom, zachował kameralny klimat,</p><p>był bezpieczny i został w miejscu, z którym się zrośliśmy. Wszystkie nasze wyliczenia prowadzą do</p><p>jednego wniosku: taka impreza nie zarobi na siebie samymi biletami.</p><p>Dlatego stawiamy na wiele „nóg”: dotacje, współpracę z partnerami, sprzedaż na festiwalu i przede</p><p>wszystkim na społeczność, która widzi w tym wartość i chce dołożyć cegiełkę do organizacji</p><p>wydarzenia.</p><p>Możesz to zrobić na jeden z poniższych sposobów.</p>"
   },
   "wolontariat": {
     "nadtytul": "Wolontariat ",
