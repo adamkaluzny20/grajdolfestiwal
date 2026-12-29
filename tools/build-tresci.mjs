@@ -143,6 +143,23 @@ function wypelnij(html, dane, strona) {
   return html;
 }
 
+// --- guziki naborów -----------------------------------------------------------------------
+// <span data-cms-formularz="sekcja.karta"> → cały element zastępuje guzik: z linkiem z pola „formularz”
+// (EN/UK: puste pole = link z wersji polskiej), a bez linku – nieaktywny „Coming soon”.
+let danePL = null;
+function formularze(html, dane, strona) {
+  return html.replace(/<(a|span)\b[^>]*\sdata-cms-formularz="([^"]+)"[^>]*>[\s\S]*?<\/\1><!--\/formularz-->|<span data-cms-formularz="([^"]+)"><\/span>/g, (all, tag, k1, k2) => {
+    const klucz = k1 || k2;
+    const karta = get(dane, klucz);
+    if (!karta) { uwaga(`${strona}: brak „${klucz}” w content/strony/${strona}.json`); return all; }
+    let link = String(karta.formularz || get(danePL, klucz)?.formularz || '').trim();
+    if (link && !/^https?:\/\//i.test(link)) link = /^[\w-]+(\.[\w-]+)+(\/|$)/.test(link) ? `https://${link}` : (uwaga(`${strona}: ${klucz}: to nie jest link: ${link}`), '');
+    return link
+      ? `<a class="gd-btn gd-btn-primary gd-btn-maly" data-cms-formularz="${klucz}" href="${escAttr(link)}">${T.formularz}<span class="gd-sr">: ${esc(karta.tytul)}</span></a><!--/formularz-->`
+      : `<span class="gd-btn gd-btn-maly gd-btn-nieaktywny" data-cms-formularz="${klucz}"${T.formularzWkrotceLang ? ` lang="${T.formularzWkrotceLang}"` : ''}>${T.formularzWkrotce}</span><!--/formularz-->`;
+  });
+}
+
 // --- zdjęcia i filmy z panelu ----------------------------------------------------------
 // <div data-cms-zdjecie="sekcja.zdjecie" [data-cms-szer="2000"] [data-cms-brak="opis zaślepki"]>
 //   → w środku <img> z lekką wersją zdjęcia (alt z „sekcja.zdjecie_opis”, chyba że element jest aria-hidden);
@@ -303,10 +320,11 @@ for (const j of AKTYWNE) {
     let dane;
     try { dane = JSON.parse(await readFile(join(katTresci, f), 'utf8'), bezCR); } catch (e) { uwaga(`${j.tresci}/strony/${f}: zły plik (${e.message})`); continue; }
     const p = join(katalogStron(root, j), `${strona}.html`);
+    danePL = j.kod === 'pl' ? null : JSON.parse(await readFile(join(root, 'content/strony', f), 'utf8').catch(() => 'null'), bezCR);
     const html = await readFile(p, 'utf8').catch(() => null);
     if (html == null) { uwaga(`${j.tresci}/strony/${f}: nie ma strony ${nazwa}`); continue; }
     odlozone = [];
-    let gotowy = await media(wypelnij(html, dane, strona), dane, strona);
+    let gotowy = await media(formularze(wypelnij(html, dane, strona), dane, strona), dane, strona);
     for (const { klucz, v, i } of odlozone) gotowy = gotowy.replace(`${i}  <!--zdjecia:${klucz}-->`, await listaZdjec(v, i + '  '));
     const nowy = jakPlik(html, sciezkiDlaJezyka(gotowy, j));
     if (nowy !== html) await writeFile(p, nowy);

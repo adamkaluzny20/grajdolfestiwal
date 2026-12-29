@@ -41,22 +41,22 @@
     "karta": {
       "tytul": "Open call - muzyka",
       "opis": "Formularz zgłoszeniowy dla wykonawców chcących wystąpić na Festiwalu.",
-      "etykieta": "pierwszy nabór"
+      "formularz": ""
     },
     "karta_2": {
       "tytul": "Open call - warsztaty i spotkania",
       "opis": "Formularz zgłoszeniowy dla osób, które chcą poprowadzić warsztat lub prelekcję.",
-      "etykieta": "wkrótce"
+      "formularz": ""
     },
     "karta_3": {
       "tytul": "Open call - wystawy",
       "opis": "Formularz zgłoszeniowy dla artystów i artystek, którzy chcą pokazać swoje prace na festiwalu.",
-      "etykieta": "wkrótce"
+      "formularz": ""
     },
     "karta_4": {
       "tytul": "Open call - stoiska",
       "opis": "Formularz zgłoszeniowy dla rękodzielników i punktów gastronomicznych.",
-      "etykieta": "wkrótce"
+      "formularz": ""
     }
   },
   "wspolpraca": {

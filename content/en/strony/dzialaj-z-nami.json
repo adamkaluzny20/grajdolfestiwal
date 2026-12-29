@@ -41,22 +41,22 @@
     "karta": {
       "tytul": "music",
       "opis": "For bands playing music inspired by tradition – from Poland and abroad.",
-      "etykieta": "first call"
+      "formularz": ""
     },
     "karta_2": {
       "tytul": "workshops and meetings",
       "opis": "For people who want to lead a workshop, a talk or a conversation.",
-      "etykieta": "coming soon"
+      "formularz": ""
     },
     "karta_3": {
       "tytul": "art and exhibitions",
       "opis": "For artists who want to show their work at the festival.",
-      "etykieta": "coming soon"
+      "formularz": ""
     },
     "karta_4": {
       "tytul": "stalls",
       "opis": "For craftspeople and food and drink vendors.",
-      "etykieta": "coming soon"
+      "formularz": ""
     }
   },
   "wspolpraca": {

@@ -1033,3 +1033,9 @@ html.dost-kontrast-ciemny body .gd-jezyki a[aria-current], html.dost-kontrast-ci
 .gd-dok-tresc li { margin-block: .6em; }
 .gd-dok-tresc a { color: var(--sliwka); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
 .gd-newsletter-zgoda a { color: inherit; text-decoration: underline; }
+
+/* Guzik naboru bez aktywnego formularza („Coming soon”) – wygląda jak guzik, ale nie jest linkiem */
+.gd-btn.gd-btn-nieaktywny, .gd-btn.gd-btn-nieaktywny:hover { color: var(--krem); cursor: default; transform: none; }
+.gd-btn-nieaktywny::before { background: none; }
+.gd-btn-nieaktywny::after { background: rgba(237, 227, 181, .2); -webkit-mask: var(--blob-btn-1) center / 100% 100% no-repeat; mask: var(--blob-btn-1) center / 100% 100% no-repeat; }
+.pg-card [data-cms-formularz] { margin-inline: -4px; padding-inline: 18px; font-size: 13.5px; white-space: nowrap; }
