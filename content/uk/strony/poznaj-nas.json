@@ -39,29 +39,37 @@
     "nadtytul": "Інші проєкти",
     "tytul": "між фестивалями",
     "lead": "Grajdół — це не лише чотири дні в серпні. Ми зустрічаємося цілий рік — у горах і в містах.",
-    "karta": {
-      "tytul": "grajdołki",
-      "opis": "Концерти в місті та в горах. Різдвяний Grajdołek у краківському Клубі RE — це вже традиція."
-    },
-    "karta_2": {
-      "tytul": "грайдолівська вігілія",
-      "opis": "Спільний стіл, колядки, майстер-класи та розмови. Без поспіху і без 127 страв на столі."
-    },
-    "karta_3": {
-      "tytul": "пофолкуй собі",
-      "opis": "Відкриті зустрічі з традиційною музикою в краківській ŻyWej Pracowni."
-    },
-    "karta_4": {
-      "tytul": "вільні зльоти",
-      "opis": "Неформальні зустрічі друзів Grajdółu — природа, відпочинок і спільні заходи сонця."
-    },
-    "karta_5": {
-      "tytul": "зелена школа",
-      "opis": "Чотириденний виїзд у гори для дорослих: відпочинок, рух, майстер-класи та зустрічі в Bacówka nad Wierchomlą."
-    },
-    "karta_6": {
-      "tytul": "мистецтво мандрівки",
-      "opis": "Майстер-класи та інсталяції, натхненні спадщиною Долини Попраду та Бескиду Сондецького."
-    }
+    "projekty": [
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/sztuka-wedrowki.webp",
+        "nazwa": "Sztuka Wędrówki",
+        "opis": "Майстер-класи та інсталяції, натхненні спадщиною Долини Попраду та Бескиду Сондецького.",
+        "link": "https://sztukawedrowki.pl"
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/grajdolek.webp",
+        "nazwa": "Grajdołek",
+        "opis": "Концерти в місті та в горах. Різдвяний Grajdołek у краківському Клубі RE — це вже традиція.",
+        "link": ""
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/pofolkuj-sobie.webp",
+        "nazwa": "Pofolkuj sobie!",
+        "opis": "Відкриті зустрічі з традиційною музикою в краківській ŻyWej Pracowni.",
+        "link": ""
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/zielona-szkola.webp",
+        "nazwa": "Grajdołowa Zielona Szkoła",
+        "opis": "Чотириденний виїзд у гори для дорослих: відпочинок, рух, майстер-класи та зустрічі в Bacówka nad Wierchomlą.",
+        "link": ""
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/luzny-zlot.webp",
+        "nazwa": "Luźny Zlot Przyjaciół Grajdołu",
+        "opis": "Неформальні зустрічі друзів Grajdółu — природа, відпочинок і спільні заходи сонця.",
+        "link": ""
+      }
+    ]
   }
 }

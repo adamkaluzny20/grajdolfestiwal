@@ -121,7 +121,7 @@ function wypelnij(html, dane, strona) {
       const i = wciecie(html, m.index);
       const rodzaj = klucz.split('.').pop();
       // listę zdjęć wstawia potem media() (zdjęcia trzeba najpierw przeliczyć, a to trwa)
-      if (rodzaj === 'zdjecia') { odlozone.push({ klucz, v, i }); srodek = `\n${i}  <!--zdjecia:${klucz}-->\n${i}`; }
+      if (rodzaj === 'zdjecia' || rodzaj === 'projekty') { odlozone.push({ klucz, v, i }); srodek = `\n${i}  <!--zdjecia:${klucz}-->\n${i}`; }
       else srodek = `\n${LISTY[rodzaj](v || [], i + '  ')}\n${i}`;
     } else if (v && typeof v === 'object') { // przycisk: napis + link
       srodek = esc(v.tekst);
@@ -227,6 +227,19 @@ async function listaZdjec(items, i) {
   return out.join('\n');
 }
 
+// pasek projektów (Poznaj nas → „Inne projekty”): same grafiki, nazwa i opis są w alt
+async function listaProjektow(items, i) {
+  const out = [];
+  for (const p of items || []) {
+    if (!p || !p.zdjecie) continue;
+    const o = await obraz(p.zdjecie, { folder: 'strony', szerokosci: [900] });
+    const img = `<img src="${escAttr(o.src)}" alt="${escAttr([p.nazwa, p.opis].filter(Boolean).join(' – '))}"${wym(o)} loading="lazy" decoding="async">`;
+    const link = String(p.link || '').trim();
+    out.push(`${i}<li class="gd-projekt">${/^https?:\/\//i.test(link) ? `<a href="${escAttr(link)}">${img}</a>` : img}</li>`);
+  }
+  return out.join('\n');
+}
+
 // --- bilety --------------------------------------------------------------------------
 // content/bilety.json – ustawienia sprzedaży (stan, link, zasłona) wspólne dla wszystkich języków
 // oraz polskie teksty biletów; content/<język>/bilety.json – teksty biletów i data startu w danym języku.
@@ -325,7 +338,10 @@ for (const j of AKTYWNE) {
     if (html == null) { uwaga(`${j.tresci}/strony/${f}: nie ma strony ${nazwa}`); continue; }
     odlozone = [];
     let gotowy = await media(formularze(wypelnij(html, dane, strona), dane, strona), dane, strona);
-    for (const { klucz, v, i } of odlozone) gotowy = gotowy.replace(`${i}  <!--zdjecia:${klucz}-->`, await listaZdjec(v, i + '  '));
+    for (const { klucz, v, i } of odlozone) {
+      const lista = await (klucz.endsWith('.projekty') ? listaProjektow : listaZdjec)(v, i + '  ');
+      gotowy = gotowy.replace(`${i}  <!--zdjecia:${klucz}-->`, () => lista);
+    }
     const nowy = jakPlik(html, sciezkiDlaJezyka(gotowy, j));
     if (nowy !== html) await writeFile(p, nowy);
     console.log(`✓ ${nazwa}${nowy === html ? ' (bez zmian)' : ''}`);

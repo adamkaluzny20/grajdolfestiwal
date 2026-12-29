@@ -169,6 +169,7 @@ Ceny wpisuje się w polu „Cena” przy każdym bilecie, a pulę chowa się, od
   - sekcje ze zdjęciem w tle (O festiwalu, Edycja 2027, Poznaj nas, „po co to robimy” na głównej) → zdjęcie,
   - „tak było” na głównej → lista zdjęć (pierwsze jest szerokie),
   - Poznaj nas → ekipa → zdjęcie grupowe (puste = zaślepka),
+  - Poznaj nas → „Inne projekty” → pasek grafik przewijany w poziomie (grafika, nazwa, opis do `alt`, link),
   - Galeria → każda edycja: lista zdjęć i filmy z YouTube (z opcjonalnym własnym kadrem okładki).
 - **Opis zdjęcia** w panelu trafia tylko do atrybutu `alt` (dla czytników ekranu) – na stronie nie ma widocznych podpisów.
 - **Rozmiary:** zdjęcia można wgrywać prosto z aparatu. `tools/obrazy.mjs` (przez ffmpeg) robi z nich lekkie webp w `assets/img/_auto/` – tła do 2000 px, galeria 1600 px + miniatury 640 px, aktualności 1600 + 800 px. Nazwa pliku zawiera skrót zawartości, więc niezmienione zdjęcia nie są przeliczane, a nieużywane wersje są usuwane. Filmy nie są przeliczane: poziome mp4 ok. 1280 px, pionowe ok. 540 px, bez dźwięku, najlepiej do 15 MB.

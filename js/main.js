@@ -212,3 +212,39 @@ var GD_T = GD_TT[GD_JEZYK] || GD_TT.pl;
   }, { passive: true });
   h.addEventListener('focusin', function () { if (h.querySelector(':focus-visible')) schowaj(false); });
 })();
+
+// „Inne projekty”: strzałki przewijają pasek grafik; na końcach paska przygasają, a gdy wszystko się mieści – znikają
+(function () {
+  document.querySelectorAll('[data-projekty]').forEach(function (blok) {
+    var pasek = blok.querySelector('.gd-projekty-pasek'), strzalki = blok.querySelector('.gd-projekty-strzalki');
+    if (!pasek || !strzalki) return;
+    var spokojnie = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function stan() {
+      var max = pasek.scrollWidth - pasek.clientWidth;
+      strzalki.hidden = max < 8;
+      strzalki.querySelectorAll('button').forEach(function (b) {
+        var koniec = b.dataset.kierunek < 0 ? pasek.scrollLeft < 8 : pasek.scrollLeft > max - 8;
+        b.setAttribute('aria-disabled', koniec ? 'true' : 'false');
+      });
+    }
+    strzalki.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      // w prawo: do pierwszej karty, której nie widać w całości; w lewo: o tyle samo wstecz
+      var teraz = pasek.scrollLeft, szer = blok.clientWidth;
+      var karty = Array.prototype.map.call(pasek.children, function (k) {
+        var x = k.offsetLeft - pasek.children[0].offsetLeft;
+        return { od: x, do: x + k.offsetWidth };
+      });
+      var cel = b.dataset.kierunek > 0
+        ? karty.filter(function (k) { return k.od > teraz + 8 && k.do > teraz + szer + 8; })[0]
+        : karty.filter(function (k) { return k.od >= teraz - szer - 8 && k.od < teraz - 8; })[0];
+      if (!cel) cel = { od: b.dataset.kierunek > 0 ? pasek.scrollWidth : 0 };
+      pasek.scrollTo({ left: cel.od, behavior: spokojnie.matches ? 'auto' : 'smooth' });
+    });
+    pasek.addEventListener('scroll', stan, { passive: true });
+    window.addEventListener('resize', stan);
+    window.addEventListener('load', stan);
+    stan();
+  });
+})();

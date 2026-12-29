@@ -1039,3 +1039,18 @@ html.dost-kontrast-ciemny body .gd-jezyki a[aria-current], html.dost-kontrast-ci
 .gd-btn-nieaktywny::before { background: none; }
 .gd-btn-nieaktywny::after { background: rgba(237, 227, 181, .2); -webkit-mask: var(--blob-btn-1) center / 100% 100% no-repeat; mask: var(--blob-btn-1) center / 100% 100% no-repeat; }
 .pg-card [data-cms-formularz] { margin-inline: -4px; padding-inline: 18px; font-size: 13.5px; white-space: nowrap; }
+
+/* Inne projekty: pasek grafik przewijany w poziomie (palcem, kółkiem, strzałkami) */
+.gd-projekty { margin-top: var(--space-8); --do-krawedzi: calc(50vw - 50%); }
+.gd-projekty-pasek { list-style: none; margin: 0 calc(-1 * var(--do-krawedzi)) 0 -6px; padding: 10px var(--do-krawedzi) 22px 6px; /* wychodzi do prawej krawędzi ekranu, żeby było widać, że jest coś dalej */ display: flex; gap: clamp(14px, 2vw, 24px); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 6px; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--sliwka) transparent; }
+.gd-projekty-pasek:focus-visible { outline: 3px solid var(--sliwka); outline-offset: 2px; }
+.gd-projekt { flex: none; height: clamp(320px, 34vw, 440px); max-width: 84%; scroll-snap-align: start; border-radius: var(--obly); overflow: hidden; box-shadow: 0 10px 14px rgba(67, 40, 58, .22); }
+.gd-projekt a { display: block; height: 100%; }
+.gd-projekt img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: cover; }
+.gd-projekt:focus-within { outline: 3px solid var(--sliwka); outline-offset: 3px; }
+.gd-projekt a:focus-visible { outline: none; }
+.gd-projekty-strzalki { display: flex; gap: 12px; justify-content: flex-end; margin-top: 6px; }
+.gd-projekty-strzalki[hidden] { display: none; }
+.gd-projekty-strzalka { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--sliwka); color: var(--krem); font-size: 20px; line-height: 1; cursor: pointer; transition: opacity .2s ease; }
+.gd-projekty-strzalka:focus-visible { outline: 3px solid var(--sliwka); outline-offset: 3px; }
+.gd-projekty-strzalka[aria-disabled="true"] { opacity: .35; cursor: default; }

@@ -39,29 +39,37 @@
     "nadtytul": "Other projects",
     "tytul": "between festivals",
     "lead": "Grajdół is not just four days in August. We meet all year round – in the mountains and in cities.",
-    "karta": {
-      "tytul": "grajdołki",
-      "opis": "Concerts in the city and in the mountains. The Christmas Grajdołek at Kraków's Klub RE is already a tradition."
-    },
-    "karta_2": {
-      "tytul": "grajdół christmas eve",
-      "opis": "A shared table, carols, workshops and conversations. No rush and no 127 dishes on the table."
-    },
-    "karta_3": {
-      "tytul": "pofolkuj sobie",
-      "opis": "Open meetings with traditional music at Kraków's ŻyWa Pracownia."
-    },
-    "karta_4": {
-      "tytul": "casual gatherings",
-      "opis": "Informal meetings of Grajdół's friends – nature, rest and shared sunsets."
-    },
-    "karta_5": {
-      "tytul": "green school",
-      "opis": "A four-day trip to the mountains for adults: rest, movement, workshops and meetings at the Bacówka nad Wierchomlą."
-    },
-    "karta_6": {
-      "tytul": "sztuka wędrówki",
-      "opis": "Workshops and installations inspired by the heritage of the Poprad Valley and the Beskid Sądecki range."
-    }
+    "projekty": [
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/sztuka-wedrowki.webp",
+        "nazwa": "Sztuka Wędrówki",
+        "opis": "Workshops and installations inspired by the heritage of the Poprad Valley and the Beskid Sądecki range.",
+        "link": "https://sztukawedrowki.pl"
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/grajdolek.webp",
+        "nazwa": "Grajdołek",
+        "opis": "Concerts in the city and in the mountains. The Christmas Grajdołek at Kraków's Klub RE is already a tradition.",
+        "link": ""
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/pofolkuj-sobie.webp",
+        "nazwa": "Pofolkuj sobie!",
+        "opis": "Open meetings with traditional music at Kraków's ŻyWa Pracownia.",
+        "link": ""
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/zielona-szkola.webp",
+        "nazwa": "Grajdołowa Zielona Szkoła",
+        "opis": "A four-day trip to the mountains for adults: rest, movement, workshops and meetings at the Bacówka nad Wierchomlą.",
+        "link": ""
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/luzny-zlot.webp",
+        "nazwa": "Luźny Zlot Przyjaciół Grajdołu",
+        "opis": "Informal meetings of Grajdół's friends – nature, rest and shared sunsets.",
+        "link": ""
+      }
+    ]
   }
 }

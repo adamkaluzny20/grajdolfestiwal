@@ -39,29 +39,37 @@
     "nadtytul": "Inne projekty",
     "tytul": "między festiwalami",
     "lead": "Grajdół to nie tylko cztery dni w sierpniu. Spotykamy się przez cały rok – w górach i w miastach.",
-    "karta": {
-      "tytul": "grajdołki",
-      "opis": "Koncerty w mieście i w górach. Grajdołek Świąteczny w krakowskim Klubie RE to już tradycja."
-    },
-    "karta_2": {
-      "tytul": "grajdołowa wigilia",
-      "opis": "Wspólny stół, kolędy, warsztaty i rozmowy. Bez pośpiechu i bez 127 dań na stole."
-    },
-    "karta_3": {
-      "tytul": "pofolkuj sobie",
-      "opis": "Otwarte spotkania z muzyką tradycyjną w krakowskiej ŻyWej Pracowni."
-    },
-    "karta_4": {
-      "tytul": "luźne zloty",
-      "opis": "Nieformalne spotkania przyjaciół Grajdołu – natura, odpoczynek i wspólne zachody słońca."
-    },
-    "karta_5": {
-      "tytul": "zielona szkoła",
-      "opis": "Czterodniowy wyjazd w góry dla dorosłych: odpoczynek, ruch, warsztaty i spotkania w Bacówce nad Wierchomlą."
-    },
-    "karta_6": {
-      "tytul": "sztuka wędrówki",
-      "opis": "Warsztaty i instalacje inspirowane dziedzictwem Doliny Popradu i Beskidu Sądeckiego."
-    }
+    "projekty": [
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/sztuka-wedrowki.webp",
+        "nazwa": "Sztuka Wędrówki",
+        "opis": "Warsztaty i instalacje inspirowane dziedzictwem Doliny Popradu i Beskidu Sądeckiego.",
+        "link": "https://sztukawedrowki.pl"
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/grajdolek.webp",
+        "nazwa": "Grajdołek",
+        "opis": "Koncerty w mieście i w górach. Grajdołek Świąteczny w krakowskim Klubie RE to już tradycja.",
+        "link": ""
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/pofolkuj-sobie.webp",
+        "nazwa": "Pofolkuj sobie!",
+        "opis": "Otwarte spotkania z muzyką tradycyjną w krakowskiej ŻyWej Pracowni.",
+        "link": ""
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/zielona-szkola.webp",
+        "nazwa": "Grajdołowa Zielona Szkoła",
+        "opis": "Czterodniowy wyjazd w góry dla dorosłych: odpoczynek, ruch, warsztaty i spotkania w Bacówce nad Wierchomlą.",
+        "link": ""
+      },
+      {
+        "zdjecie": "/assets/media/zdjecia/projekty/luzny-zlot.webp",
+        "nazwa": "Luźny Zlot Przyjaciół Grajdołu",
+        "opis": "Nieformalne spotkania przyjaciół Grajdołu – natura, odpoczynek i wspólne zachody słońca.",
+        "link": ""
+      }
+    ]
   }
 }

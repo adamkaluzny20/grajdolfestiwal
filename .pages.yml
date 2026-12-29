@@ -1116,66 +1116,28 @@ content:
               - name: lead
                 label: 'Lead (zdanie pod tytułem)'
                 type: text
-              - name: karta
-                label: Karta
+              - name: projekty
+                label: 'Projekty (pasek przewijany w poziomie, kolejność jak na liście)'
                 type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{nazwa}'
                 fields:
-                  - name: tytul
-                    label: 'Tytuł'
+                  - name: zdjecie
+                    label: 'Grafika projektu (najlepiej pionowa 1080 × 1350, z nazwą, bez daty)'
+                    type: image
+                    options:
+                      media: zdjecia
+                  - name: nazwa
+                    label: 'Nazwa projektu'
                     type: string
                   - name: opis
-                    label: Opis
+                    label: 'Krótki opis (czytają go niewidomi – na stronie się nie wyświetla)'
                     type: text
-              - name: karta_2
-                label: 'Karta 2'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
+                  - name: link
+                    label: 'Link do strony projektu (puste = grafika bez linku)'
                     type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: karta_3
-                label: 'Karta 3'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: karta_4
-                label: 'Karta 4'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: karta_5
-                label: 'Karta 5'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: karta_6
-                label: 'Karta 6'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
       - name: strona_dzialaj_z_nami
         label: 'Działaj z nami'
         type: file
@@ -2634,66 +2596,28 @@ content:
               - name: lead
                 label: 'Lead (zdanie pod tytułem)'
                 type: text
-              - name: karta
-                label: Karta
+              - name: projekty
+                label: 'Projekty (pasek przewijany w poziomie, kolejność jak na liście)'
                 type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{nazwa}'
                 fields:
-                  - name: tytul
-                    label: 'Tytuł'
+                  - name: zdjecie
+                    label: 'Grafika projektu (najlepiej pionowa 1080 × 1350, z nazwą, bez daty)'
+                    type: image
+                    options:
+                      media: zdjecia
+                  - name: nazwa
+                    label: 'Nazwa projektu'
                     type: string
                   - name: opis
-                    label: Opis
+                    label: 'Krótki opis (czytają go niewidomi – na stronie się nie wyświetla)'
                     type: text
-              - name: karta_2
-                label: 'Karta 2'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
+                  - name: link
+                    label: 'Link do strony projektu (puste = grafika bez linku)'
                     type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: karta_3
-                label: 'Karta 3'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: karta_4
-                label: 'Karta 4'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: karta_5
-                label: 'Karta 5'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: karta_6
-                label: 'Karta 6'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
       - name: strona_dzialaj_z_nami_en
         label: 'Działaj z nami'
         type: file
@@ -4152,66 +4076,28 @@ content:
               - name: lead
                 label: 'Lead (zdanie pod tytułem)'
                 type: text
-              - name: karta
-                label: Karta
+              - name: projekty
+                label: 'Projekty (pasek przewijany w poziomie, kolejność jak na liście)'
                 type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{nazwa}'
                 fields:
-                  - name: tytul
-                    label: 'Tytuł'
+                  - name: zdjecie
+                    label: 'Grafika projektu (najlepiej pionowa 1080 × 1350, z nazwą, bez daty)'
+                    type: image
+                    options:
+                      media: zdjecia
+                  - name: nazwa
+                    label: 'Nazwa projektu'
                     type: string
                   - name: opis
-                    label: Opis
+                    label: 'Krótki opis (czytają go niewidomi – na stronie się nie wyświetla)'
                     type: text
-              - name: karta_2
-                label: 'Karta 2'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
+                  - name: link
+                    label: 'Link do strony projektu (puste = grafika bez linku)'
                     type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: karta_3
-                label: 'Karta 3'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: karta_4
-                label: 'Karta 4'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: karta_5
-                label: 'Karta 5'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
-              - name: karta_6
-                label: 'Karta 6'
-                type: object
-                fields:
-                  - name: tytul
-                    label: 'Tytuł'
-                    type: string
-                  - name: opis
-                    label: Opis
-                    type: text
       - name: strona_dzialaj_z_nami_uk
         label: 'Działaj z nami'
         type: file
