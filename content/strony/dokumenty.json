@@ -6,44 +6,37 @@
   },
   "hero": {
     "nadtytul": "Fundacja KarpatArt",
-    "tytul": "dokumenty",
-    "akapit": "Statut, regulaminy i informacje formalne w jednym miejscu."
+    "tytul": "Dokumenty do pobrania",
+    "akapit": "Statut, regulaminy i informacje w jednym miejscu."
   },
   "lista": {
     "dokumenty": [
       {
-        "nazwa": "Statut fundacji",
-        "opis": "Cele, zasady działania i władze Fundacji „KarpatArt”.",
-        "plik": "",
-        "strona": "",
+        "nazwa": "Statut Fundacji \"KarpatArt\"",
+        "opis": "organizatora wydarzenia Grajdół Festiwal",
+        "plik": "/assets/media/dokumenty/statut-fundacji-karpatart-podpisany-elektronicznie.pdf",
         "kotwica": "statut"
       },
       {
         "nazwa": "Regulamin festiwalu",
         "opis": "Zasady udziału w Grajdole 2027.",
-        "plik": "",
-        "strona": "",
         "kotwica": "regulamin"
       },
       {
-        "nazwa": "Przetwarzanie danych",
+        "nazwa": "Przetwarzanie danych osobowych",
         "opis": "Jakie dane zbieramy, po co i jakie masz prawa.",
-        "plik": "",
         "strona": "polityka-prywatnosci.html",
         "kotwica": "prywatnosc"
       },
       {
         "nazwa": "Deklaracja dostępności",
         "opis": "Co jest dostępne na stronie, co jeszcze nie i jak zgłosić problem.",
-        "plik": "",
         "strona": "deklaracja-dostepnosci.html",
         "kotwica": "dostepnosc"
       },
       {
         "nazwa": "Oferta sponsorska",
         "opis": "Dla firm i instytucji, które chcą wesprzeć festiwal.",
-        "plik": "",
-        "strona": "",
         "kotwica": "oferta"
       }
     ]
