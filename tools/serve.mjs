@@ -1,7 +1,7 @@
 // Mini serwer do podglądu strony lokalnie: node tools/serve.mjs [--pobieraj]
-//   --pobieraj  co minutę pobiera z GitHuba zmiany zapisane w panelu Pages CMS (gałąź main),
+//   --pobieraj  co 20 sekund pobiera z GitHuba zmiany zapisane w panelu Pages CMS (bieżąca gałąź),
 //               żeby podgląd pokazywał aktualne teksty. Pomija pobieranie, gdy w plikach są
-//               niezapisane zmiany albo gałąź rozjechała się z main (wtedy trzeba scalić ręcznie).
+//               niezapisane zmiany albo gałąź ma własne niewypchnięte commity (wtedy trzeba scalić ręcznie).
 // Tylko do pracy na komputerze – nie wgrywać na hosting.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -24,6 +24,7 @@ const types = {
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.mp4': 'video/mp4',
+  '.pdf': 'application/pdf',
 };
 
 createServer(async (req, res) => {
@@ -48,22 +49,23 @@ if (process.argv.includes('--pobieraj')) {
     try {
       await git('fetch', '-q', 'origin');
       const head = await git('rev-parse', 'HEAD');
-      const main = await git('rev-parse', 'origin/main');
+      const zdalna = `origin/${await git('rev-parse', '--abbrev-ref', 'HEAD')}`;
+      const main = await git('rev-parse', zdalna);
       if (head === main || await czyPotomek(main, head)) return; // nic nowego
       if (await git('status', '--porcelain', '--untracked-files=no')) {
         console.log('Są nowe zmiany z panelu, ale w plikach są niezapisane zmiany – pomijam pobieranie.');
         return;
       }
       if (!(await czyPotomek(head, main))) {
-        console.log('Są nowe zmiany z panelu, ale ta gałąź ma własne commity – trzeba ją scalić z main ręcznie.');
+        console.log('Są nowe zmiany z panelu, ale ta gałąź ma własne commity – trzeba je scalić ręcznie.');
         return;
       }
-      await git('merge', '-q', '--ff-only', 'origin/main');
-      console.log(`${new Date().toLocaleTimeString('pl-PL')} pobrano zmiany z panelu: ${await git('log', '-1', '--format=%s', 'origin/main')}`);
+      await git('merge', '-q', '--ff-only', zdalna);
+      console.log(`${new Date().toLocaleTimeString('pl-PL')} pobrano zmiany z panelu: ${await git('log', '-1', '--format=%s', zdalna)}`);
     } catch (e) {
       console.log(`Nie udało się pobrać zmian: ${e.message.split('\n')[0]}`);
     }
   }
   pobierz();
-  setInterval(pobierz, 60_000);
+  setInterval(pobierz, 20_000);
 }
