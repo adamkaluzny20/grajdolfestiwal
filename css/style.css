@@ -900,6 +900,18 @@ html.naglowek-schowany .gd-edycje-pasek { top: 0; }
 .hp-header-in > .gd-jezyki { margin-left: auto; }
 .hp-header-in > .gd-jezyki ~ .hp-header-cta { margin-left: 0; }
 @media (max-width: 560px) { .gd-jezyki a { min-width: 34px; padding: 0 5px; font-size: 12px; } }
+/* Telefon: logo, języki, dostępność, bilety i menu muszą zmieścić się w jednym rzędzie */
+.hp-logo { flex: none; }
+@media (max-width: 560px) {
+  html.ma-js .hp-header-in { flex-wrap: wrap; gap: 6px; padding-inline: 12px; }
+  .hp-logo img { height: 34px; }
+  .gd-jezyki ul { gap: 0; }
+  .gd-jezyki a { min-width: 28px; min-height: 36px; padding: 0 3px; }
+  .gd-dost-btn { width: 40px; height: 40px; }
+  .hp-header-in > .hp-header-cta { padding: 8px 10px; font-size: 13px; }
+  html.ma-js .hp-menu-btn { width: 40px; height: 44px; }
+}
+@media (max-width: 380px) { .hp-header-in > .hp-header-cta { display: none; } }
 
 /* =====================================================================
    MENU DOSTĘPNOŚCI: przycisk w nagłówku + rozwijany panel (js/dostepnosc.js)
