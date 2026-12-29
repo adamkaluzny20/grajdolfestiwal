@@ -42,13 +42,22 @@
   --radius-0: 0; --radius-sm: 3px; --radius-pill: 999px;
 
   /* grafiki z identyfikacji 2027 (assets/img/2027) */
-  --tlo-papier: url("../assets/img/2027/tlo-papier.jpg");
+  --tlo-papier: url("../assets/img/2027/tlo-papier-hq.webp");
+  --tlo-naglowek: url("../assets/img/2027/tlo-naglowek-hq.webp");   /* pas papieru w pełnej rozdzielczości skanu */
   --tlo-papier-plamy: url("../assets/img/2027/tlo-papier-obrobiony.jpg");
-  --tlo-akwarela: url("../assets/img/2027/tlo-akwarela.jpg");
+  --tlo-akwarela: url("../assets/img/2027/tlo-akwarela-hq.webp");
   --sloje: url("../assets/img/2027/sloje-pien.png");
-  --trawa: url("../assets/img/2027/trawa-kafel.webp");   /* zieleń z górek */
+  --trawa: url("../assets/img/2027/trawa-hq.webp");   /* zieleń z „kamienia czystego” Pawiego (Dysk) */
   --sloje-labirynt: url("../assets/img/2027/sloje-labirynt.png");
   /* ozdobnik ludowy jako maska – kolor nadaje background-color; 9 wzorów: ozdobnik-1 … ozdobnik-9 */
   --orn: url("../assets/img/2027/ozdobnik-1.png");
   --orn-2: url("../assets/img/2027/ozdobnik-9.png");
+}
+
+/* Na telefonach te same tła w mniejszych plikach (ostrość bez zmian, mniej danych) */
+@media (max-width: 720px) {
+  :root {
+    --tlo-papier: url("../assets/img/2027/tlo-papier-hq-m.webp");
+    --tlo-akwarela: url("../assets/img/2027/tlo-akwarela-hq-m.webp");
+  }
 }

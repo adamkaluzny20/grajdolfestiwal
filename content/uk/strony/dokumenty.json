@@ -1,0 +1,51 @@
+{
+  "strona": {
+    "tytul": "Документи – Grajdół Festiwal",
+    "opis": "Статут Фундації KarpatArt, правила фестивалю Grajdół, політика приватності, декларація доступності та спонсорська пропозиція.",
+    "tytul_udostepnienia": "Документи – Grajdół"
+  },
+  "hero": {
+    "nadtytul": "Фундація KarpatArt",
+    "tytul": "документи",
+    "akapit": "Статут, правила та офіційна інформація в одному місці."
+  },
+  "lista": {
+    "dokumenty": [
+      {
+        "nazwa": "Статут фундації",
+        "opis": "Цілі, правила діяльності та органи Фундації «KarpatArt». Польською мовою.",
+        "plik": "",
+        "strona": "",
+        "kotwica": "statut"
+      },
+      {
+        "nazwa": "Правила фестивалю",
+        "opis": "Правила участі в Grajdół 2027.",
+        "plik": "",
+        "strona": "",
+        "kotwica": "regulamin"
+      },
+      {
+        "nazwa": "Обробка даних",
+        "opis": "Які дані ми збираємо, навіщо і які права ти маєш.",
+        "plik": "",
+        "strona": "polityka-prywatnosci.html",
+        "kotwica": "prywatnosc"
+      },
+      {
+        "nazwa": "Декларація доступності",
+        "opis": "Що на сайті доступне, що ще ні та як повідомити про проблему.",
+        "plik": "",
+        "strona": "deklaracja-dostepnosci.html",
+        "kotwica": "dostepnosc"
+      },
+      {
+        "nazwa": "Спонсорська пропозиція",
+        "opis": "Для компаній та установ, які хочуть підтримати фестиваль.",
+        "plik": "",
+        "strona": "",
+        "kotwica": "oferta"
+      }
+    ]
+  }
+}

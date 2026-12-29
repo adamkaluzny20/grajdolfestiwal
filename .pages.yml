@@ -12,11 +12,27 @@ media:
     input: assets/media/zdjecia
     output: /assets/media/zdjecia
     extensions: [jpg, jpeg, png, webp, avif]
+    rename: safe
+    maxsize: 20MB
   - name: wideo
     label: Wideo
     input: assets/media/wideo
     output: /assets/media/wideo
     extensions: [mp4, webm]
+    rename: safe
+    maxsize: 20MB
+  - name: dokumenty
+    label: Dokumenty (PDF)
+    input: assets/media/dokumenty
+    output: /assets/media/dokumenty
+    extensions: [pdf]
+    rename: safe
+    maxsize: 20MB
+
+# W historii zmian widać, kto z zespołu co zapisał (imię i e-mail z konta w panelu).
+settings:
+  commit:
+    identity: user
 
 content:
   - name: aktualnosci
@@ -1409,6 +1425,151 @@ content:
                   - name: opis
                     label: Opis
                     type: text
+      - name: strona_dokumenty
+        label: 'Dokumenty'
+        type: file
+        path: 'content/strony/dokumenty.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Mały napis nad tytułem'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: 'Akapit'
+                type: text
+          - name: lista
+            label: 'Dokumenty'
+            type: object
+            fields:
+              - name: dokumenty
+                label: 'Lista dokumentów'
+                type: object
+                list: true
+                fields:
+                  - name: nazwa
+                    label: 'Nazwa'
+                    type: string
+                  - name: opis
+                    label: 'Krótki opis'
+                    type: text
+                  - name: plik
+                    label: 'Plik PDF (puste i bez podstrony = „wkrótce”)'
+                    type: file
+                    options:
+                      media: dokumenty
+                  - name: strona
+                    label: 'Podstrona z treścią, np. polityka-prywatnosci.html (zwykle puste)'
+                    type: string
+                  - name: kotwica
+                    label: 'Skrót w adresie (nie zmieniaj – prowadzi tu link ze stopki)'
+                    type: string
+      - name: strona_polityka_prywatnosci
+        label: 'Polityka prywatności'
+        type: file
+        path: 'content/strony/polityka-prywatnosci.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Mały napis nad tytułem'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: 'Akapit'
+                type: text
+          - name: tresc
+            label: 'Treść'
+            type: object
+            fields:
+              - name: tresc
+                label: 'Treść'
+                type: rich-text
+      - name: strona_deklaracja_dostepnosci
+        label: 'Deklaracja dostępności'
+        type: file
+        path: 'content/strony/deklaracja-dostepnosci.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Mały napis nad tytułem'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: 'Akapit'
+                type: text
+          - name: tresc
+            label: 'Treść'
+            type: object
+            fields:
+              - name: braki
+                label: 'Niedostępne treści'
+                type: rich-text
+              - name: ulatwienia
+                label: 'Ułatwienia na stronie'
+                type: rich-text
+              - name: procedura
+                label: 'Jak zgłosić problem'
+                type: rich-text
+              - name: architektura
+                label: 'Dostępność architektoniczna'
+                type: rich-text
   # ---------- wersja EN (osobne treści: content/en/…; zdjęcia i filmy wspólne) ----------
   - name: aktualnosci_en
     label: 'Aktualności (EN)'
@@ -2782,6 +2943,151 @@ content:
                   - name: opis
                     label: Opis
                     type: text
+      - name: strona_dokumenty_en
+        label: 'Dokumenty'
+        type: file
+        path: 'content/en/strony/dokumenty.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Mały napis nad tytułem'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: 'Akapit'
+                type: text
+          - name: lista
+            label: 'Dokumenty'
+            type: object
+            fields:
+              - name: dokumenty
+                label: 'Lista dokumentów'
+                type: object
+                list: true
+                fields:
+                  - name: nazwa
+                    label: 'Nazwa'
+                    type: string
+                  - name: opis
+                    label: 'Krótki opis'
+                    type: text
+                  - name: plik
+                    label: 'Plik PDF (puste i bez podstrony = „wkrótce”)'
+                    type: file
+                    options:
+                      media: dokumenty
+                  - name: strona
+                    label: 'Podstrona z treścią, np. polityka-prywatnosci.html (zwykle puste)'
+                    type: string
+                  - name: kotwica
+                    label: 'Skrót w adresie (nie zmieniaj – prowadzi tu link ze stopki)'
+                    type: string
+      - name: strona_polityka_prywatnosci_en
+        label: 'Polityka prywatności'
+        type: file
+        path: 'content/en/strony/polityka-prywatnosci.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Mały napis nad tytułem'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: 'Akapit'
+                type: text
+          - name: tresc
+            label: 'Treść'
+            type: object
+            fields:
+              - name: tresc
+                label: 'Treść'
+                type: rich-text
+      - name: strona_deklaracja_dostepnosci_en
+        label: 'Deklaracja dostępności'
+        type: file
+        path: 'content/en/strony/deklaracja-dostepnosci.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Mały napis nad tytułem'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: 'Akapit'
+                type: text
+          - name: tresc
+            label: 'Treść'
+            type: object
+            fields:
+              - name: braki
+                label: 'Niedostępne treści'
+                type: rich-text
+              - name: ulatwienia
+                label: 'Ułatwienia na stronie'
+                type: rich-text
+              - name: procedura
+                label: 'Jak zgłosić problem'
+                type: rich-text
+              - name: architektura
+                label: 'Dostępność architektoniczna'
+                type: rich-text
   # ---------- wersja UK (osobne treści: content/uk/…; zdjęcia i filmy wspólne) ----------
   - name: aktualnosci_uk
     label: 'Aktualności (УКР)'
@@ -4155,3 +4461,148 @@ content:
                   - name: opis
                     label: Opis
                     type: text
+      - name: strona_dokumenty_uk
+        label: 'Dokumenty'
+        type: file
+        path: 'content/uk/strony/dokumenty.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Mały napis nad tytułem'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: 'Akapit'
+                type: text
+          - name: lista
+            label: 'Dokumenty'
+            type: object
+            fields:
+              - name: dokumenty
+                label: 'Lista dokumentów'
+                type: object
+                list: true
+                fields:
+                  - name: nazwa
+                    label: 'Nazwa'
+                    type: string
+                  - name: opis
+                    label: 'Krótki opis'
+                    type: text
+                  - name: plik
+                    label: 'Plik PDF (puste i bez podstrony = „wkrótce”)'
+                    type: file
+                    options:
+                      media: dokumenty
+                  - name: strona
+                    label: 'Podstrona z treścią, np. polityka-prywatnosci.html (zwykle puste)'
+                    type: string
+                  - name: kotwica
+                    label: 'Skrót w adresie (nie zmieniaj – prowadzi tu link ze stopki)'
+                    type: string
+      - name: strona_polityka_prywatnosci_uk
+        label: 'Polityka prywatności'
+        type: file
+        path: 'content/uk/strony/polityka-prywatnosci.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Mały napis nad tytułem'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: 'Akapit'
+                type: text
+          - name: tresc
+            label: 'Treść'
+            type: object
+            fields:
+              - name: tresc
+                label: 'Treść'
+                type: rich-text
+      - name: strona_deklaracja_dostepnosci_uk
+        label: 'Deklaracja dostępności'
+        type: file
+        path: 'content/uk/strony/deklaracja-dostepnosci.json'
+        format: json
+        fields:
+          - name: strona
+            label: 'Tytuł i opis strony (Google, Facebook)'
+            type: object
+            fields:
+              - name: tytul
+                label: 'Tytuł karty przeglądarki i w Google'
+                type: string
+              - name: opis
+                label: 'Opis w Google (ok. 150 znaków)'
+                type: text
+              - name: tytul_udostepnienia
+                label: 'Tytuł podglądu linku (Facebook, Messenger)'
+                type: string
+          - name: hero
+            label: 'Nagłówek strony'
+            type: object
+            fields:
+              - name: nadtytul
+                label: 'Mały napis nad tytułem'
+                type: string
+              - name: tytul
+                label: 'Tytuł'
+                type: string
+              - name: akapit
+                label: 'Akapit'
+                type: text
+          - name: tresc
+            label: 'Treść'
+            type: object
+            fields:
+              - name: braki
+                label: 'Niedostępne treści'
+                type: rich-text
+              - name: ulatwienia
+                label: 'Ułatwienia na stronie'
+                type: rich-text
+              - name: procedura
+                label: 'Jak zgłosić problem'
+                type: rich-text
+              - name: architektura
+                label: 'Dostępność architektoniczna'
+                type: rich-text

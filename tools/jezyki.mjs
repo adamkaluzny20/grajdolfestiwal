@@ -41,7 +41,7 @@ export const NAPISY = {
     zobacz: 'Zobacz', kupBilet: 'Kup bilet', kup: 'Kup', sprawdzCene: 'sprawdź cenę', od: (d) => `od ${d}`, wkrotce: 'wkrótce',
     odtworzFilm: 'Odtwórz film:', aftermovie: 'Aftermovie', zdjeciaZRoku: (r, n) => `Zdjęcia z ${r} roku (${n})`,
     inneEdycje: 'Inne edycje', wybierzEdycje: 'Wybierz edycję', powiekszone: 'Powiększone zdjęcie', zamknij: 'Zamknij',
-    poprzednie: 'Poprzednie zdjęcie', nastepne: 'Następne zdjęcie', jezyk: 'Język strony',
+    poprzednie: 'Poprzednie zdjęcie', nastepne: 'Następne zdjęcie', jezyk: 'Język strony', pobierzPdf: 'Pobierz PDF', czytajDok: 'Przeczytaj',
   },
   en: {
     miesiace: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -51,7 +51,7 @@ export const NAPISY = {
     zobacz: 'See more', kupBilet: 'Buy a ticket', kup: 'Buy', sprawdzCene: 'check the price', od: (d) => `from ${d}`, wkrotce: 'coming soon',
     odtworzFilm: 'Play video:', aftermovie: 'Aftermovie', zdjeciaZRoku: (r, n) => `Photos from ${r} (${n})`,
     inneEdycje: 'Other editions', wybierzEdycje: 'Choose an edition', powiekszone: 'Enlarged photo', zamknij: 'Close',
-    poprzednie: 'Previous photo', nastepne: 'Next photo', jezyk: 'Site language',
+    poprzednie: 'Previous photo', nastepne: 'Next photo', jezyk: 'Site language', pobierzPdf: 'Download PDF', czytajDok: 'Read',
   },
   uk: {
     miesiace: ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'],
@@ -61,7 +61,7 @@ export const NAPISY = {
     zobacz: 'Детальніше', kupBilet: 'Купити квиток', kup: 'Купити', sprawdzCene: 'перевір ціну', od: (d) => `з ${d}`, wkrotce: 'незабаром',
     odtworzFilm: 'Відтворити відео:', aftermovie: 'Афтемуві', zdjeciaZRoku: (r, n) => `Фото з ${r} року (${n})`,
     inneEdycje: 'Інші випуски', wybierzEdycje: 'Обери випуск', powiekszone: 'Збільшене фото', zamknij: 'Закрити',
-    poprzednie: 'Попереднє фото', nastepne: 'Наступне фото', jezyk: 'Мова сайту',
+    poprzednie: 'Попереднє фото', nastepne: 'Наступне фото', jezyk: 'Мова сайту', pobierzPdf: 'Завантажити PDF', czytajDok: 'Прочитати',
   },
 };
 

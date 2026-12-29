@@ -117,19 +117,20 @@ Miejsca do uzupełnienia są oznaczone w kodzie komentarzami `TODO(...)`. Lista 
 
 Wygląd opiera się na tablicy Pawiego w Canvie („Grajdół 2027 – Elementy graficzne, identyfikacja”), a kompozycja hero na planszy „zasłona_info_2027”.
 
+- **Łączenia teł** – między sekcjami o różnych tłach i nad stopką zawsze stoi `<div class="gd-pas" aria-hidden="true"></div>` (fioletowy pasek z żółtym wzorkiem). Między sekcjami o tym samym tle paska nie ma.
 - **Kolory, fonty, ścieżki do grafik** – tylko w `css/tokens.css`.
 - **Grafiki** – `assets/img/2027/`:
-  - `tlo-papier.jpg`, `tlo-papier-obrobiony.jpg`, `tlo-akwarela.jpg` – tła,
+  - `tlo-papier-hq.webp`, `tlo-akwarela-hq.webp` (na telefon: `…-hq-m.webp`), `trawa-hq.webp`, `trawa-kafel-hq.webp` – tła zrobione z dużych plików Pawiego z Dysku (12.2026), z kolorami dopasowanymi do poprzednich; starsze, mniejsze wersje (`tlo-*.jpg`, `trawa-kafel.webp`) nie są już używane,
   - `pagorek-*.jpg` + `pagorek-*-maska.png` – pagórki (kolor + kształt),
   - `ozdobnik-1…9.png` – ozdobniki ludowe jako maski (kolor nadaje CSS); zmiana wzoru: `--orn` w tokens.css,
-  - `sloje-*.png` – słoje drewna jako maski.
+  - `sloj-luk-hq.png`, `sloj-fala-hq.png` – słoje drewna jako maski.
 - Żeby podmienić grafikę na lepszą wersję od Pawiego, wgraj plik o tej samej nazwie.
 
 ## Aktualności (panel Pages CMS)
 
 Artykuły dodaje się w panelu https://app.pagescms.org – bez znajomości kodu, jak wpis w WordPressie.
 
-- **Dostęp:** Adam (właściciel repozytorium) loguje się do Pages CMS przez GitHub, instaluje aplikację Pages CMS na repozytorium i zaprasza osoby z zespołu w zakładce **Collaborators**, podając ich e-mail. Zaproszeni nie potrzebują konta na GitHubie.
+- **Dostęp:** Adam (właściciel repozytorium) loguje się do Pages CMS przez GitHub, instaluje aplikację Pages CMS na repozytorium i zaprasza osoby z zespołu w zakładce **Collaborators**, podając ich adres @karpatart.org. Zaproszeni nie potrzebują konta na GitHubie: na https://app.pagescms.org wybierają „Sign in with Google” albo kod na e-mail, zawsze tym adresem, na który przyszło zaproszenie. Całej domeny nie da się wpuścić naraz – każdą osobę zaprasza się osobno i tak samo osobno usuwa.
 - **Pisanie:** Aktualności → nowy wpis: tytuł, data, zajawka, zdjęcie, opis zdjęcia (tylko dla niewidomych, na stronie się nie wyświetla), treść. Pole „Opublikowany” chowa wpis bez usuwania.
 - **Co się dzieje po zapisie:** wpis trafia do `content/aktualnosci/*.json`, zdjęcia do biblioteki „Zdjęcia” (`assets/media/zdjecia/`). GitHub Action (`.github/workflows/panel.yml`) uruchamia `tools/build-aktualnosci.mjs`, który buduje `aktualnosci.html`, `aktualnosci/<adres>.html` i trzy najnowsze wpisy na stronie głównej (między znacznikami `<!-- @aktualnosci -->`). Potem Hostinger pobiera zmiany jak każdy inny commit.
 - **Konfiguracja panelu:** `.pages.yml`.
@@ -161,7 +162,7 @@ Ceny wpisuje się w polu „Cena” przy każdym bilecie, a pulę chowa się, od
 
 Żadne zdjęcie ani film nie jest wpisane na sztywno w HTML – wszystkie wybiera się w panelu.
 
-- **Biblioteki:** w panelu są dwie – **Zdjęcia** (`assets/media/zdjecia/`) i **Wideo** (`assets/media/wideo/`). Plik wgrywa się w bibliotece albo prosto z pola przy sekcji. Zdjęcia galerii trzymamy w podfolderach `galeria/<rok>/`.
+- **Biblioteki:** w panelu są trzy – **Zdjęcia** (`assets/media/zdjecia/`), **Wideo** (`assets/media/wideo/`) i **Dokumenty (PDF)** (`assets/media/dokumenty/`). Limit to 20 MB na plik; polskie znaki i spacje w nazwach panel zamienia sam. PDF podpina się w Strony → Dokumenty, w polu „Plik PDF”. Plik wgrywa się w bibliotece albo prosto z pola przy sekcji. Zdjęcia galerii trzymamy w podfolderach `galeria/<rok>/`.
 - **Gdzie są pola:** w każdej stronie (grupa **Strony**):
   - „Tytuł i opis strony” → obrazek podglądu linku (Facebook, Messenger),
   - nagłówek każdej strony i pas „bądź na bieżąco” → wideo w tle (poziome), wideo na telefon (pionowe, opcjonalne) i kadr, który widać, zanim film się załaduje,

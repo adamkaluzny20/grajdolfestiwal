@@ -1,0 +1,51 @@
+{
+  "strona": {
+    "tytul": "Documents – Grajdół Festiwal",
+    "opis": "KarpatArt Foundation statute, Grajdół festival terms, privacy policy, accessibility statement and sponsorship offer.",
+    "tytul_udostepnienia": "Documents – Grajdół"
+  },
+  "hero": {
+    "nadtytul": "KarpatArt Foundation",
+    "tytul": "documents",
+    "akapit": "Statute, terms and formal information in one place."
+  },
+  "lista": {
+    "dokumenty": [
+      {
+        "nazwa": "Foundation statute",
+        "opis": "Aims, rules and governing bodies of the KarpatArt Foundation. In Polish.",
+        "plik": "",
+        "strona": "",
+        "kotwica": "statut"
+      },
+      {
+        "nazwa": "Festival terms and conditions",
+        "opis": "Rules for taking part in Grajdół 2027.",
+        "plik": "",
+        "strona": "",
+        "kotwica": "regulamin"
+      },
+      {
+        "nazwa": "Data processing",
+        "opis": "What data we collect, why, and what your rights are.",
+        "plik": "",
+        "strona": "polityka-prywatnosci.html",
+        "kotwica": "prywatnosc"
+      },
+      {
+        "nazwa": "Accessibility statement",
+        "opis": "What is accessible on this site, what is not yet, and how to report a problem.",
+        "plik": "",
+        "strona": "deklaracja-dostepnosci.html",
+        "kotwica": "dostepnosc"
+      },
+      {
+        "nazwa": "Sponsorship offer",
+        "opis": "For companies and institutions that want to support the festival.",
+        "plik": "",
+        "strona": "",
+        "kotwica": "oferta"
+      }
+    ]
+  }
+}

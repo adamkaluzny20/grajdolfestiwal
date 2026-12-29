@@ -11,7 +11,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 
 
 /* ---------- Nagłówek ---------- */
-.hp-header { position: sticky; top: 0; z-index: 5; background: var(--krem) var(--tlo-papier) center / cover; border-bottom: 1.5px solid rgba(94, 92, 45, .35); }
+.hp-header { position: sticky; top: 0; z-index: 5; background: var(--krem) var(--tlo-naglowek) center / max(100%, 1200px) auto; border-bottom: 1.5px solid rgba(94, 92, 45, .35); }
 .hp-header-in { display: flex; align-items: center; gap: var(--space-6); padding-block: var(--space-3); flex-wrap: wrap; }
 .hp-logo { display: block; }
 .hp-logo img { display: block; height: 56px; width: auto; }
@@ -23,9 +23,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 /* ---------- Hero (strona główna) ---------- */
 
 /* ---------- Aktualność ---------- */
-.hp-news { margin-top: calc(var(--space-12) * -1); position: relative; z-index: 2; }
-.hp-news-text { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
-.hp-news-text p:last-child { margin: 0; max-width: 60ch; }
 
 /* ---------- O festiwalu ---------- */
 .hp-about-body { max-width: 65ch; margin-top: var(--space-8); }
@@ -135,9 +132,6 @@ main [id] { scroll-margin-top: 130px; }
 @media (max-width: 720px) {
   .hp-section { padding-block: var(--space-18); }
   .hp-logo img { height: 38px; }
-  .hp-news { margin-top: 0; padding-inline: 0; }
-  .hp-news .gd-news { padding: var(--space-6) var(--space-4); }
-  .hp-news .gd-heading { font-size: 26px; }
   .hp-stats dd { font-size: 44px; }
   .hp-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; }
   .hp-contact { padding: var(--space-6) var(--space-4); }
@@ -200,8 +194,8 @@ main [id] { scroll-margin-top: 130px; }
 :root {
   --gorka-kwiatki: url("../assets/img/2027/gorka-kwiatki.webp"); /* 1080×573, przezroczyste tło */
   --gorka-trawa: url("../assets/img/2027/gorka-trawa.webp");     /* 1080×884 */
-  --sloj-luk: url("../assets/img/2027/sloj-luk.png");            /* 520×533, maska */
-  --sloj-fala: url("../assets/img/2027/sloj-fala.png");          /* 260×755, maska */
+  --sloj-luk: url("../assets/img/2027/sloj-luk-hq.png");        /* 1011×1036, maska */
+  --sloj-fala: url("../assets/img/2027/sloj-fala-hq.png");      /* 480×1394, maska */
 
   --ksztalt: 30px 22px 28px 20px / 22px 28px 20px 30px;          /* „kamyk” – przyciski */
 }
@@ -239,7 +233,6 @@ main [id] { scroll-margin-top: 130px; }
 .gd-gorka::before, .gd-gorka::after { content: ""; position: absolute; top: 0; height: 250%; aspect-ratio: 1080 / 573; background: var(--gorka-kwiatki) center top / 100% auto no-repeat; }
 .gd-gorka::before { left: -14%; top: 8%; transform: scaleX(-1); }
 .gd-gorka::after { right: -16%; }
-.hp-news { z-index: 3; }
 
 /* Podstrony – fioletowa nakładka i nowa górka zamiast starej */
 
@@ -318,10 +311,6 @@ main [id] { scroll-margin-top: 130px; }
 
 /* ---------- Wzorki ---------- */
 /* pas ze wzorkiem między nagłówkiem podstrony a treścią (rozdziela zdjęcia) */
-.gd-wzorek { height: 56px; background: var(--krem) var(--tlo-papier) center / cover; display: flex; align-items: center; border-bottom: 1.5px solid rgba(94, 92, 45, .25); }
-.gd-wzorek::before { content: ""; flex: 1; height: 30px; background-color: var(--oliwka-ciemna); -webkit-mask: var(--wzor-poziomy) left center / auto 100% repeat-x; mask: var(--wzor-poziomy) left center / auto 100% repeat-x; }
-/* pasy akwarelowe na podstronach: wzorek u góry */
-.pg-band::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 26px; background-color: var(--oliwka-ciemna); opacity: .7; -webkit-mask: var(--wzor-poziomy-2) left center / auto 100% repeat-x; mask: var(--wzor-poziomy-2) left center / auto 100% repeat-x; pointer-events: none; z-index: 1; }
 /* bilety: wzorek nad ceną */
 .pg-ticket-price { position: relative; padding-top: var(--space-4); }
 .pg-ticket-price::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background-color: var(--ochra); opacity: .7; -webkit-mask: var(--wzor-poziomy) left center / auto 100% repeat-x; mask: var(--wzor-poziomy) left center / auto 100% repeat-x; }
@@ -334,9 +323,6 @@ main [id] { scroll-margin-top: 130px; }
 }
 @media (max-width: 720px) {
   :root { --obly: 22px; --obly-duzy: 30px; }
-  .gd-wzorek { height: 44px; }
-  .gd-wzorek::before { height: 22px; }
-  .hp-news .gd-news { border-radius: 0; }
 }
 
 /* =====================================================================
@@ -372,10 +358,9 @@ main [id] { scroll-margin-top: 130px; }
 
 @media (max-width: 720px) {
   .pg-panel { padding: var(--space-12) var(--space-6); }
-  .hp-news .gd-news { -webkit-mask: none; mask: none; }
 }
 /* cień po kształcie bloba: filtr na rodzicu (maska na dziecku zabiera mu box-shadow) */
-.pg-cards, .pg-tickets, .gd-news-grid, .hp-news { filter: drop-shadow(0 14px 16px rgba(67, 40, 58, .2)); }
+.pg-cards, .pg-tickets, .gd-news-grid { filter: drop-shadow(0 14px 16px rgba(67, 40, 58, .2)); }
 /* telefon: wysokie, wąskie panele – blob rozciągnięty w pionie wchodziłby w tekst,
    więc nieregularne zaokrąglenia w pikselach (dalej amorficzne, ale bez cięcia treści) */
 @media (max-width: 720px) {
@@ -740,9 +725,9 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
 .pg-ekipa-foto figcaption { margin-top: var(--space-3); font-size: 15px; color: var(--ink-muted); }
 
 /* Górka na dole hero głównej: krawędź to wektor (SVG jako maska + jasna linia), faktura trawy to kafel
-   w naturalnej skali (trawa-kafel.webp, odbity w poziomie – bez szwu przy powtarzaniu) */
+   w naturalnej skali (trawa-kafel-hq.webp, odbity w poziomie – bez szwu przy powtarzaniu) */
 .gd-gorka { background: none; }
-.gd-gorka-trawa { position: absolute; inset: 0; z-index: 0; background: url("../assets/img/2027/trawa-kafel.webp") center 35% / auto repeat-x;
+.gd-gorka-trawa { position: absolute; inset: 0; z-index: 0; background: url("../assets/img/2027/trawa-kafel-hq.webp") center 35% / auto repeat-x;
   -webkit-mask: url("../assets/img/2027/gorka-hero-maska.svg") center bottom / 100% 100% no-repeat; mask: url("../assets/img/2027/gorka-hero-maska.svg") center bottom / 100% 100% no-repeat; }
 .gd-gorka-trawa::after { content: ""; position: absolute; inset: 0; background: url("../assets/img/2027/gorka-hero-linia.svg") center bottom / 100% 100% no-repeat; }
 .gd-gorka::before, .gd-gorka::after { z-index: 1; }
@@ -778,12 +763,11 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
 @media (prefers-reduced-motion: reduce) { .gd-edycje-pasek, .gd-edycje-pasek.is-widoczny { transition: none; } }
 
 /* =====================================================================
-   PASEK ZE WZORKIEM MIĘDZY SEKCJAMI (strona główna) – osobny element,
+   PASEK ZE WZORKIEM – na każdym łączeniu dwóch różnych teł (wszystkie strony, też nad stopką); osobny element,
    nie nakładka na sąsiednią sekcję ani na bloba.
    ===================================================================== */
 .gd-pas { position: relative; z-index: 2; height: 40px; background: var(--sliwka); }
 .gd-pas::before { content: ""; position: absolute; inset: 8px 0; background-color: var(--ochra); -webkit-mask: var(--wzor-poziomy-3) center / auto 100% repeat-x; mask: var(--wzor-poziomy-3) center / auto 100% repeat-x; }
-.hp-news { margin-bottom: var(--space-12); }
 
 /* =====================================================================
    KALENDARIUM NA STRONIE GŁÓWNEJ – zieleń z górek, fioletowe bloby
@@ -794,23 +778,29 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
 .hp-kal .gd-ornament { background-color: var(--zolc); }
 
 /* =====================================================================
-   STOPKA – zielony pasek w jednym rzędzie: loga, menu, maile, social
+   STOPKA – zielony pasek w jednym rzędzie: loga, dokumenty, maile, social
    ===================================================================== */
 .gd-footer { background: #5d5e39; color: var(--on-band); }
 .gd-footer-main { padding: var(--space-6) max(24px, 4vw); }
 .gd-footer-rzad { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-evenly; gap: var(--space-4) clamp(14px, 1.6vw, 32px); font-size: 13px; }
 .gd-footer ul { list-style: none; margin: 0; padding: 0; display: flex; }
 .gd-footer a { color: var(--on-band); text-decoration: none; }
+.gd-footer .gd-footer-maile a { color: #f19d00; } /* kolor logo */
 .gd-footer a:hover { text-decoration: underline; }
 .gd-footer a:focus-visible { outline: 2px solid var(--zolc); outline-offset: 2px; }
 .gd-footer-loga { display: flex; align-items: center; gap: var(--space-4); flex: none; }
 .hp-footer-logo { display: block; height: 44px; width: auto; }
-.hp-footer-ka { display: block; background: var(--krem); padding: 3px 7px; }
-.hp-footer-ka img { display: block; height: 22px; width: auto; }
+.hp-footer-ka { display: flex; align-items: center; min-height: 40px; padding-left: var(--space-4); border-left: 1.5px solid rgba(237, 227, 181, .5); }
+.hp-footer-ka img { display: block; height: 28px; width: auto; }
 .gd-footer-nav ul, .gd-footer-maile { gap: var(--space-2) clamp(10px, 1.1vw, 18px); white-space: nowrap; }
+@media (min-width: 861px) {
+  .gd-footer-nav ul { display: grid; grid-template-columns: auto auto; gap: 6px 28px; }
+  .gd-footer-maile { flex-direction: column; gap: 6px; }
+}
 .gd-footer-social { gap: var(--space-2); flex: none; }
 .gd-footer-social a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(237, 227, 181, .5); transition: background-color .15s ease, color .15s ease; }
 .gd-footer-social a:hover { background: var(--ochra); border-color: var(--ochra); color: var(--sliwka); text-decoration: none; }
+@media (max-width: 860px) { .gd-footer .gd-footer-nav ul { flex-direction: column; align-items: center; } }
 .gd-footer-social svg { width: 18px; height: 18px; }
 @media (max-width: 860px) {
   .gd-footer-rzad { justify-content: center; }
@@ -863,9 +853,8 @@ html:not(.ma-wpisy) .gd-wpis:target { display: block; position: static; margin: 
 /* telefon: wysokie, wąskie panele zostają przy nieregularnych zaokrągleniach (blob musiałby wyjść poza ekran) */
 @media (max-width: 720px) {
   .pg-panel { --by: var(--space-12); --bx: var(--space-6); }
-  .pg-panel::before, .hp-news .gd-news::before { inset: 0; -webkit-mask: none; mask: none; border-radius: 56px 30px 64px 34px / 40px 58px 34px 52px; }
+  .pg-panel::before { inset: 0; -webkit-mask: none; mask: none; border-radius: 56px 30px 64px 34px / 40px 58px 34px 52px; }
   .pg-foto-prawo .pg-panel::before { border-radius: 34px 60px 30px 58px / 54px 36px 60px 32px; }
-  .hp-news .gd-news::before { border-radius: var(--obly-duzy); }
 }
 
 
@@ -994,3 +983,22 @@ html.dost-kontrast-ciemny .hp-logo img, html.dost-kontrast-ciemny .gd-footer img
 html.dost-kontrast-ciemny :focus-visible { outline: 3px solid #ffeb3b !important; outline-offset: 2px !important; }
 html.dost-kontrast-ciemny body .gd-dost-opcja[aria-pressed="true"], html.dost-kontrast-ciemny body .gd-dost-opcja[aria-checked="true"],
 html.dost-kontrast-ciemny body .gd-jezyki a[aria-current], html.dost-kontrast-ciemny body .gd-jezyki a[aria-current] * { background-color: #ffeb3b !important; color: #000 !important; }
+
+/* =====================================================================
+   DOKUMENTY: lista plików, polityka prywatności, deklaracja dostępności
+   ===================================================================== */
+.gd-dok { padding-block: clamp(56px, 7vw, 96px) clamp(80px, 9vw, 128px); }
+.gd-dok-lista { list-style: none; margin: var(--space-12) 0 0; padding: 0; max-width: 900px; }
+.gd-dok-lista li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding: 24px 0; border-top: 1.5px solid rgba(67, 40, 58, .3); scroll-margin-top: 110px; }
+.gd-dok-lista li:last-child { border-bottom: 1.5px solid rgba(67, 40, 58, .3); }
+.gd-dok-lista li:target h2 { text-decoration: underline; text-underline-offset: .2em; }
+.gd-dok-lista li > div:first-child { flex: 1 1 340px; }
+.gd-dok-lista h2 { margin: 0; font-family: var(--font-display); font-size: 26px; line-height: 1.15; font-weight: 600; text-transform: lowercase; color: var(--sliwka); }
+.gd-dok-lista p { margin: 6px 0 0; }
+.gd-dok-linki { display: flex; flex-wrap: wrap; gap: 10px; }
+.gd-dok-tresc { max-width: 760px; margin-top: var(--space-12); }
+.gd-dok-tresc h2 { margin: 1.8em 0 .5em; font-family: var(--font-display); font-size: 26px; line-height: 1.2; font-weight: 600; text-transform: lowercase; color: var(--sliwka); }
+.gd-dok-tresc ul { padding-left: 1.3em; }
+.gd-dok-tresc li { margin-block: .6em; }
+.gd-dok-tresc a { color: var(--sliwka); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.gd-newsletter-zgoda a { color: inherit; text-decoration: underline; }

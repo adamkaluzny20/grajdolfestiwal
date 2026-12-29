@@ -1,0 +1,18 @@
+{
+  "strona": {
+    "tytul": "Deklaracja dostępności – Grajdół Festiwal",
+    "opis": "Co jest dostępne na stronie, co jeszcze nie i jak zgłosić problem.",
+    "tytul_udostepnienia": "Deklaracja dostępności – Grajdół"
+  },
+  "hero": {
+    "nadtytul": "Dokumenty",
+    "tytul": "deklaracja dostępności",
+    "akapit": "Co jest dostępne na stronie, co jeszcze nie i jak zgłosić problem."
+  },
+  "tresc": {
+    "braki": "<ul><li>Filmy na YouTube mogą nie mieć pełnych napisów ani audiodeskrypcji.</li><li>Nie wszystkie teksty w wersji angielskiej i ukraińskiej zostały sprawdzone przez tłumacza.</li><li>Strona nie przeszła jeszcze pełnego badania z użytkownikami czytników ekranu.</li></ul>",
+    "ulatwienia": "<p>Przycisk z ludzikiem w nagłówku otwiera menu, w którym można powiększyć tekst, włączyć wysoki kontrast, czytelną czcionkę i większe odstępy, podkreślić linki oraz zatrzymać ruch. Ze strony można korzystać za pomocą klawiatury.</p>",
+    "procedura": "<p>Każdy ma prawo zgłosić uwagi dotyczące dostępności cyfrowej strony lub jej elementu oraz zażądać zapewnienia dostępności. W zgłoszeniu podaj swoje dane kontaktowe, adres strony lub elementu, opis problemu i wygodny dla Ciebie sposób udostępnienia informacji.</p><p>Odpowiemy niezwłocznie, nie później niż w ciągu 7 dni. Jeśli to za krótko, poinformujemy Cię o nowym terminie, nie dłuższym niż 2 miesiące. Gdy nie możemy zapewnić dostępności, zaproponujemy alternatywny dostęp do informacji.</p><p>Jeśli odmówimy albo nie dotrzymamy terminu, możesz złożyć skargę na ten adres e-mail. Po wyczerpaniu tej drogi możesz wystąpić do <a href=\"https://bip.brpo.gov.pl\">Rzecznika Praw Obywatelskich</a>.</p>",
+    "architektura": "<p>Festiwal odbywa się przy Bacówce nad Wierchomlą, w terenie górskim. Na miejsce trzeba dojść szlakiem. Jeśli masz szczególne potrzeby, napisz do nas przed przyjazdem: ustalimy, jak możemy pomóc.</p>"
+  }
+}

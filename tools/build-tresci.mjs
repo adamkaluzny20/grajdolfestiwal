@@ -6,6 +6,7 @@
 //
 // Nowe pole: dodaj data-cms="sekcja.pole" w HTML, wartość w content/strony/<strona>.json i opis pola w .pages.yml.
 import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { obraz, sprzataj, sciezka } from './obrazy.mjs';
@@ -62,6 +63,20 @@ const PINEZKA = '<svg class="gd-wyd-pin" width="12" height="12" viewBox="0 0 24 
 const LISTY = {
   faq: (items, i) => items.map((f) =>
     `${i}<details class="gd-faq"><summary>${esc(f.pytanie)}</summary>${blok(f.odpowiedz)}</details>`).join('\n'),
+  // dokumenty: plik PDF z panelu i/lub podstrona; bez obu – znacznik „wkrótce”
+  dokumenty: (items, i) => items.map((d) => {
+    const plik = d.plik ? sciezka(d.plik) : '';
+    let mb = '';
+    if (plik) { try { const kb = statSync(join(root, plik)).size / 1024; mb = ` (${kb < 1000 ? `${Math.max(1, Math.round(kb))} KB` : `${(kb / 1024).toFixed(1)} MB`})`; } catch { uwaga(`dokumenty: nie ma pliku ${plik}`); } }
+    const linki = [
+      d.strona ? `<a class="gd-btn gd-btn-band gd-btn-maly" href="${escAttr(d.strona)}">${T.czytajDok}<span class="gd-sr">: ${esc(d.nazwa)}</span></a>` : '',
+      plik ? `<a class="gd-btn gd-btn-primary gd-btn-maly" href="${escAttr(plik)}" download>${T.pobierzPdf}${mb}<span class="gd-sr">: ${esc(d.nazwa)}</span></a>` : '',
+    ].filter(Boolean).join(' ');
+    return `${i}<li${d.kotwica ? ` id="${escAttr(d.kotwica)}"` : ''}>
+${i}  <div><h2>${esc(d.nazwa)}</h2>${d.opis ? `<p>${esc(d.opis)}</p>` : ''}</div>
+${i}  <div class="gd-dok-linki">${linki || `<span class="gd-tag">${T.wkrotce}</span>`}</div>
+${i}</li>`;
+  }).join('\n'),
   // karta: data, tytuł, opis, stopka z miejscem i „Zobacz →” (status tylko jako klasa is-…)
   kalendarium: (items, i) => items.map((e) => {
     const st = STATUSY[e.status] ? e.status : 'nadchodzace';

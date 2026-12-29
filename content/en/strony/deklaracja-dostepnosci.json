@@ -1,0 +1,18 @@
+{
+  "strona": {
+    "tytul": "Accessibility statement – Grajdół Festiwal",
+    "opis": "What is accessible on this site, what is not yet, and how to report a problem.",
+    "tytul_udostepnienia": "Accessibility statement – Grajdół"
+  },
+  "hero": {
+    "nadtytul": "Documents",
+    "tytul": "accessibility statement",
+    "akapit": "What is accessible on this site, what is not yet, and how to report a problem."
+  },
+  "tresc": {
+    "braki": "<ul><li>Videos on YouTube may lack full captions or audio description.</li><li>Not all English and Ukrainian texts have been checked by a translator.</li><li>The site has not yet been fully tested with screen reader users.</li></ul>",
+    "ulatwienia": "<p>The button with a person icon in the header opens a menu where you can enlarge text, turn on high contrast, a readable font and wider spacing, underline links and stop motion. The site can be used with a keyboard.</p>",
+    "procedura": "<p>Everyone has the right to report digital accessibility issues with the site or any part of it and to request that it be made accessible. Please include your contact details, the address of the page or element, a description of the problem and the way you would like to receive the information.</p><p>We will reply without delay, within 7 days at the latest. If that is not enough time, we will give you a new date, no later than 2 months. If we cannot make something accessible, we will offer another way to access the information.</p><p>If we refuse or miss the deadline, you can file a complaint at the same email address. After that, you can contact the <a href=\"https://bip.brpo.gov.pl\">Polish Commissioner for Human Rights</a>.</p>",
+    "architektura": "<p>The festival takes place at Bacówka nad Wierchomlą, in mountain terrain. You need to walk up a trail to get there. If you have specific needs, write to us before you come and we will work out how we can help.</p>"
+  }
+}
