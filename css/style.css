@@ -900,7 +900,7 @@ html.naglowek-schowany .gd-edycje-pasek { top: 0; }
   .hp-header-in > .hp-header-cta { padding: 8px 10px; font-size: 13px; }
   html.ma-js .hp-menu-btn { width: 40px; height: 44px; }
 }
-@media (max-width: 380px) { .hp-header-in > .hp-header-cta { display: none; } }
+@media (max-width: 380px) { html:not(.menu-zbiorcze) .hp-header-in > .hp-header-cta { display: none; } }
 
 /* =====================================================================
    MENU DOSTĘPNOŚCI: przycisk w nagłówku + rozwijany panel (js/dostepnosc.js)
@@ -936,6 +936,22 @@ html.naglowek-schowany .gd-edycje-pasek { top: 0; }
 .gd-dost-k-ciemny { background: #000 !important; color: #ffeb3b !important; border-color: #000; }
 .gd-dost-k-ciemny[aria-checked="true"] { outline: 3px solid var(--sliwka); outline-offset: 2px; }
 .gd-dost-reset { width: 100%; min-height: 44px; border: 0; border-radius: 10px; background: none; color: var(--sliwka); font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+/* --- Telefon: języki i ułatwienia dostępu wewnątrz rozwijanego menu (przenosi je js/main.js) --- */
+html.menu-zbiorcze .hp-header-in { flex-wrap: nowrap; gap: 10px; padding-inline: 16px 10px; }
+html.menu-zbiorcze .hp-logo img { height: 42px; }
+html.menu-zbiorcze .hp-header-in > .hp-header-cta { margin-left: auto; padding: 10px 18px; font-size: 15px; }
+html.menu-zbiorcze .hp-menu-btn { width: 48px; height: 48px; }
+html.menu-zbiorcze .hp-nav .gd-jezyki { align-self: stretch; margin-top: 16px; padding-top: 16px; border-top: 1.5px solid rgba(94, 92, 45, .35); }
+html.menu-zbiorcze .hp-nav .gd-jezyki ul { flex-wrap: wrap; gap: 6px; margin-left: -14px; }
+html.menu-zbiorcze .hp-nav .gd-jezyki a { min-height: 44px; padding: 0 14px; font-family: var(--font-body); font-size: 15px; font-weight: 700; line-height: 1.2; letter-spacing: 0; text-transform: none; }
+/* pełne nazwy zamiast skrótów i ikony bez podpisu */
+html.menu-zbiorcze .hp-nav .gd-jezyki a > [aria-hidden] { display: none; }
+html.menu-zbiorcze .hp-nav .gd-jezyki .gd-sr, html.menu-zbiorcze .hp-nav .gd-dost-btn .gd-sr { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; }
+html.menu-zbiorcze .hp-nav .gd-dost { align-self: stretch; }
+html.menu-zbiorcze .hp-nav .gd-dost-btn { width: auto; height: auto; min-height: 48px; gap: 10px; padding: 4px 14px 4px 0; border: 0; border-radius: 12px; background: none; color: var(--ink); font: 700 15px/1.2 var(--font-body); }
+html.menu-zbiorcze .hp-nav .gd-dost.is-otwarte .gd-dost-btn { color: var(--sliwka); }
+html.menu-zbiorcze .hp-nav .gd-dost-panel { position: static; width: auto; margin-top: 8px; box-shadow: none; }
 
 /* --- Tryby (klasy dost-* na <html>, nakłada je skrypt w <head>) --- */
 /* Wielkość tekstu: powiększenie całej treści (strona używa stałych rozmiarów w px) */

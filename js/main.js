@@ -116,14 +116,28 @@ var GD_T = GD_TT[GD_JEZYK] || GD_TT.pl;
     else if (wrocFokus) btn.focus();
   }
   btn.addEventListener('click', function () { ustaw(btn.getAttribute('aria-expanded') !== 'true'); });
+  // faza capture: gdy w menu rozwinięte są ułatwienia dostępu, Escape zwija najpierw tylko je (js/dostepnosc.js)
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && nav.classList.contains('is-otwarte')) ustaw(false, true);
-  });
+    if (e.key === 'Escape' && nav.classList.contains('is-otwarte') && !nav.querySelector('.gd-dost.is-otwarte')) ustaw(false, true);
+  }, true);
   document.addEventListener('click', function (e) {
     if (nav.classList.contains('is-otwarte') && !nav.contains(e.target) && !btn.contains(e.target)) ustaw(false);
   });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) ustaw(false); });
   waski.addEventListener('change', function () { if (!waski.matches) ustaw(false); });
+
+  // Telefon: języki i ułatwienia dostępu przechodzą z paska do rozwijanego menu (klasa .menu-zbiorcze na <html>).
+  // W trybie startowym (html.zaslona) menu jest schowane, więc zostają w pasku.
+  var telefon = window.matchMedia('(max-width: 760px)');
+  var dodatki = ['.gd-jezyki', '.gd-dost'].map(function (s) { return document.querySelector('.hp-header ' + s); }).filter(Boolean);
+  function przenies() {
+    var doMenu = telefon.matches && !document.documentElement.classList.contains('zaslona');
+    if (doMenu) dodatki.forEach(function (d) { nav.appendChild(d); });
+    else nav.after.apply(nav, dodatki);
+    document.documentElement.classList.toggle('menu-zbiorcze', doMenu);
+  }
+  przenies();
+  telefon.addEventListener('change', przenies);
 })();
 
 // --- Aktualności: wpis otwiera się w okienku na stronie głównej -----------------
